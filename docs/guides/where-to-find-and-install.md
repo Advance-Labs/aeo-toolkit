@@ -13,7 +13,7 @@ AEO Toolkit runs two public MCP servers. Both are hosted, so nothing installs lo
 
 The trailing `/mcp` is required. The registry entry for aeo-toolkit keeps the name `aeo-search` because it kept the original URL.
 
-![The two MCP servers: aeo-research with 12 tools and no sign-in, and aeo-toolkit with 40 tools and an AEO Toolkit account sign-in, with what each reaches.](../assets/diagram-mcp-servers.svg)
+![The two MCP servers: aeo-research with 12 tools and no sign-in, and aeo-toolkit with 45 tools and an AEO Toolkit account sign-in, with what each reaches.](../assets/diagram-mcp-servers.svg)
 
 ## Where it is listed
 

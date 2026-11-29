@@ -9,7 +9,7 @@ The AEO Toolkit runs two hosted MCP servers. They are listed in the official
 There is nothing to install locally: each server is a Streamable-HTTP endpoint, and you point your
 client at its URL.
 
-**aeo-research has 12 tools and AEO Toolkit has 40 (41 distinct).** No tool edits your site. Every
+**aeo-research has 12 tools and AEO Toolkit has 45 (46 distinct).** No tool edits your site. Every
 research tool is read-only. Six AEO Toolkit tools act on your account and are annotated
 `readOnlyHint: false`: three visibility tools save to your dashboard, `submit_indexnow` and
 `submit_to_bing` submit URLs, and `install_ai_crawler_collector` creates a collector key if you have none.
