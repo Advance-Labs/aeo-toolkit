@@ -24,6 +24,7 @@ function isBlockedV4(ip: string): boolean {
   if (a === 10) return true; // 10/8 private
   if (a === 127) return true; // loopback
   if (a === 169 && b === 254) return true; // link-local (incl. 169.254.169.254 metadata)
+  if (a === 168 && b === 63 && c === 129 && o[3] === 16) return true; // Azure WireServer / host metadata
   if (a === 172 && b >= 16 && b <= 31) return true; // 172.16/12 private
   if (a === 192 && b === 168) return true; // 192.168/16 private
   if (a === 100 && b >= 64 && b <= 127) return true; // 100.64/10 CGNAT
@@ -38,15 +39,13 @@ function isBlockedV6(ip: string): boolean {
   if (!groups) return true;
   const [g0, g1, g2, g3, g4, g5, g6, g7] = groups;
 
-  // IPv4-mapped (::ffff:a.b.c.d) — classify the embedded v4
-  if (g0 === 0 && g1 === 0 && g2 === 0 && g3 === 0 && g4 === 0 && g5 === 0xffff) {
-    const v4 = `${g6 >> 8}.${g6 & 0xff}.${g7 >> 8}.${g7 & 0xff}`;
-    return isBlockedV4(v4);
-  }
-
-  const allZeroButLast = g0 === 0 && g1 === 0 && g2 === 0 && g3 === 0 && g4 === 0 && g5 === 0 && g6 === 0;
-  if (allZeroButLast && g7 === 0) return true; // :: unspecified
-  if (allZeroButLast && g7 === 1) return true; // ::1 loopback
+  // Forms that embed an IPv4 address in the last 32 bits — classify the embedded v4:
+  // IPv4-mapped ::ffff:a.b.c.d, IPv4-compatible ::a.b.c.d (also covers :: and ::1, which map
+  // to 0.0.0.0/8), and NAT64 64:ff9b::a.b.c.d (RFC 6052), which a NAT64 gateway forwards to v4.
+  const v4 = `${g6 >> 8}.${g6 & 0xff}.${g7 >> 8}.${g7 & 0xff}`;
+  const zero4 = g0 === 0 && g1 === 0 && g2 === 0 && g3 === 0;
+  if (zero4 && g4 === 0 && (g5 === 0xffff || g5 === 0)) return isBlockedV4(v4);
+  if (g0 === 0x64 && g1 === 0xff9b && g2 === 0 && g3 === 0 && g4 === 0 && g5 === 0) return isBlockedV4(v4);
   if ((g0 & 0xfe00) === 0xfc00) return true; // fc00::/7 unique-local
   if ((g0 & 0xffc0) === 0xfe80) return true; // fe80::/10 link-local
   if ((g0 & 0xff00) === 0xff00) return true; // ff00::/8 multicast

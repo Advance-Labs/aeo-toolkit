@@ -75,3 +75,28 @@ describe('isBlockedAddress — malformed input is blocked (fail closed)', () => 
     expect(isBlockedAddress('999.999.999.999')).toBe(true);
   });
 });
+
+describe('isBlockedAddress — metadata and embedded-IPv4 forms (reported by Vishal Suwalka)', () => {
+  it('blocks the Azure WireServer 168.63.129.16 but not its neighbours', () => {
+    expect(isBlockedAddress('168.63.129.16')).toBe(true);
+    expect(isBlockedAddress('168.63.129.17')).toBe(false);
+  });
+
+  it('blocks IPv4-compatible IPv6 that embeds a blocked v4', () => {
+    expect(isBlockedAddress('::7f00:1')).toBe(true);
+    expect(isBlockedAddress('::127.0.0.1')).toBe(true);
+    expect(isBlockedAddress('::a9fe:a9fe')).toBe(true);
+  });
+
+  it('blocks NAT64 64:ff9b::/96 that embeds a blocked v4, allows a public one', () => {
+    expect(isBlockedAddress('64:ff9b::7f00:1')).toBe(true);
+    expect(isBlockedAddress('64:ff9b::a9fe:a9fe')).toBe(true);
+    expect(isBlockedAddress('64:ff9b::808:808')).toBe(false);
+  });
+
+  it('still blocks :: and ::1, still allows public v6', () => {
+    expect(isBlockedAddress('::')).toBe(true);
+    expect(isBlockedAddress('::1')).toBe(true);
+    expect(isBlockedAddress('2606:4700:4700::1111')).toBe(false);
+  });
+});
