@@ -1,5 +1,11 @@
 # @advance-labs/net-guard
 
+## 0.3.1
+
+### Patch Changes
+
+- fc34aa6: Block the Azure WireServer address 168.63.129.16, and IPv4-compatible (`::a.b.c.d`) and NAT64 (`64:ff9b::/96`) IPv6 forms that embed a blocked IPv4 address. Reported by Vishal Suwalka.
+
 ## 0.3.0
 
 ### Minor Changes
