@@ -1,11 +1,11 @@
 ---
 title: Tool reference
 description: >-
-  The hosted platform (six browser tools, two MCP servers with 41 distinct tools, a content agent) and the open Chrome extension, and which parts live in this repo.
+  The hosted platform (six browser tools, two MCP servers with 46 distinct tools, a content agent) and the open Chrome extension, and which parts live in this repo.
 ---
 
 The hosted platform is proprietary and moved to a private repository on 2026-10-20: **six browser
-tools**, **two MCP servers** with 41 distinct tools, and a scheduled content agent, all served from
+tools**, **two MCP servers** with 46 distinct tools, and a scheduled content agent, all served from
 advancelabs.dev. This repo holds the open core: the six npm packages, the Chrome extension
 (`apps/chrome-extension`) and the skills. Routes and engines below describe the hosted platform; its
 code is not in this repo.
@@ -30,12 +30,13 @@ Free, no sign-up, hosted at [advancelabs.dev/tools](https://advancelabs.dev/tool
 ## MCP servers — 2
 
 Served by the hosted platform as Streamable-HTTP route handlers via the `mcp-handler` adapter.
-**Research has 12 tools and AEO Toolkit has 40; 41 distinct tools in total.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
-Every research tool is **read-only**. No tool edits your site. Six AEO Toolkit tools act on your
+**Research has 12 tools and AEO Toolkit has 45; 46 distinct tools in total.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
+Every research tool is **read-only**. No tool edits your site. Eight AEO Toolkit tools act on your
 account and say so in their annotations (`readOnlyHint: false`): `check_ai_visibility`,
 `get_visibility_report` and `discover_ranking_prompts` save to your dashboard and use your plan's
-quota, `submit_indexnow` and `submit_to_bing` submit URLs to IndexNow and Bing, and
-`install_ai_crawler_collector` creates your collector key if you have none (it never rotates one).
+quota, `submit_indexnow` and `submit_to_bing` submit URLs to IndexNow and Bing,
+`install_ai_crawler_collector` creates your collector key if you have none (it never rotates one),
+`create_project` adds a site to your workspace, and `set_project_sources` chooses a project's Search Console, GA4 and Bing sources.
 
 Research needs no login. **AEO Toolkit has one**: an anonymous request gets a 401
 whose `WWW-Authenticate` names `/.well-known/oauth-protected-resource/api/mcp/search/mcp`, and the
@@ -62,7 +63,7 @@ is required — the bare `/api/mcp/<slug>` returns the adapter's own "Not found"
 | Server | Endpoint | Auth | Tools |
 |---|---|---|---|
 | Research | `/api/mcp/research/mcp` | none | `analyze_website_aeo`, `check_ai_visibility`, `discover_ranking_prompts`, `get_visibility_report`, `compare_competitor_visibility`, `find_prospects`, `find_mentions`, `extract_contact_info`, `check_page_history`, `generate_outreach_email`, `verify_page_links`, `find_competitor_link_sources` |
-| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 40: the 23 search tools below; `list_workspaces`, `check_ai_visibility`, `get_visibility_report`, `discover_ranking_prompts`, `analyze_website_aeo`, `get_keyword_volumes`, `suggest_keywords` (saved to your workspace); `indexing_status`, `submit_indexnow`, `submit_to_bing`; and the 7 backlink tools |
+| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 45: the 24 search tools below; the 4 project tools below plus `list_workspaces`; `check_ai_visibility`, `get_visibility_report`, `discover_ranking_prompts`, `analyze_website_aeo`, `get_keyword_volumes`, `suggest_keywords` (saved to your workspace); `indexing_status`, `submit_indexnow`, `submit_to_bing`; and the 7 backlink tools |
 
 The account server kept the search server's URL. `/api/mcp/toolkit/mcp` (the old signed-in server) and
 `/api/mcp/ga-gsc/mcp` still work as compatibility aliases, so existing client configs need no change.
@@ -71,7 +72,7 @@ The research server replaced two servers on 2026-11-14: `aeo-visibility` (`/api/
 and `aeo-backlink` (`/api/mcp/backlink/mcp`). Both URLs still work and serve their own tools, so
 existing configs need no change.
 
-### Search tools (on the AEO Toolkit server): 23 tools
+### Search tools (on the AEO Toolkit server): 24 tools
 
 | Tool | Engine | Notes |
 |---|---|---|
@@ -83,6 +84,7 @@ existing configs need no change.
 | `gsc_ctr_gaps` | Google | |
 | `compare_periods` | Google | |
 | `gsc_traffic_drop` | Google | |
+| `gsc_search_appearance` | Google | Search Console performance by Search appearance, such as rich results. Not AI citation visibility |
 | `gsc_cannibalization` | Google | |
 | `gsc_decay` | Google | |
 | `gsc_url_inspect` | Google | up to 25 URLs per call; read-only, cannot request indexing |
@@ -101,7 +103,7 @@ existing configs need no change.
 
 On the signed-in server, Bing uses the Webmaster key saved on your project. The legacy path is an
 `X-Bing-Api-Key` request header, or a static `BING_API_KEY` environment variable as a fallback. A missing Bing key does not fail the server: Bing tools return
-their own credential error, but the eleven Google tools keep working, and the server degrades to
+their own credential error, but the twelve Google tools keep working, and the server degrades to
 Google-only rather than failing outright.
 
 > **`engine_divergence` and the two engines' date windows.** Bing's `GetQueryStats` takes no date
@@ -113,6 +115,25 @@ Google-only rather than failing outright.
 > `distinctDates=6`). When an engine cannot answer a half, that key is reported as
 > `insufficient_data` — never as zero clicks, which would manufacture a confident verdict out of
 > an API failure.
+
+### Project tools (on the AEO Toolkit server): 4 tools
+
+These manage the sites a workspace tracks. None of them uses checks.
+
+| Tool | Notes |
+|---|---|
+| `list_projects` | The sites a workspace tracks, with brand terms, competitors and how many of the plan's project slots are used. Read-only |
+| `create_project` | Starts tracking a site, as New project does in the dashboard. Uses one project slot. Brand terms are read from the home page when it can be fetched. Search Console, GA4 and Bing sources are still picked in Project settings, or with `set_project_sources` |
+| `get_project_sources` | Which Search Console site, GA4 property and Bing site a project uses, whether Google and Bing are connected, and the sites and properties you can choose from. Read-only |
+| `set_project_sources` | Chooses the Search Console site, GA4 property or Bing site for a project, as Project settings does. Only values Google or Bing lists for the workspace are accepted. Workspace owners only. Fields you leave out stay as they are |
+
+### Limits of the link and mention tools
+
+`find_mentions` and `find_competitor_link_sources` (on both servers) get their results from web search. The results are approximate. They are not a full backlink index and will miss links that search does not surface. Use them to find leads, then check each page yourself.
+
+### Audit crawl sizes
+
+The free SEO audit tool crawls up to 50 pages. The MCP `analyze_website_aeo` tool and the dashboard Audits page crawl up to 10 pages from the URL you give.
 
 ### Skills
 

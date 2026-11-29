@@ -46,7 +46,7 @@ Two things cost you money outside the plan. On the aeo-research server, citation
 It depends on where you run the check.
 
 - **aeo-research server tools** (`check_ai_visibility`, `get_visibility_report`, `compare_competitor_visibility`, `discover_ranking_prompts`) query **Perplexity Sonar only**, with your own Perplexity key. A result means "cited by Perplexity".
-- **The dashboard** asks each question of Perplexity, GPT with live web search and Gemini. These are API answers, not screenshots of the consumer apps.
+- **The dashboard** asks each question of Perplexity, GPT with live web search and Gemini. It also measures Google AI Overviews and Google AI Mode. These are API answers, not screenshots of the consumer apps. GPT and Gemini answer through a Perplexity web-search tool, so they show whether those models name you when they have search results, not what the ChatGPT or Gemini apps show. Claude is not measured as an engine. [How visibility is calculated](how-visibility-is-calculated.md) has the detail.
 - **The aeo-toolkit server's** visibility tools run against the engines configured for your workspace and save the result to your dashboard.
 
 None of them measures whether a human sees your brand in the ChatGPT or Claude apps.
