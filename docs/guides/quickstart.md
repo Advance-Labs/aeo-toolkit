@@ -58,7 +58,7 @@ If the connection fails, see [Troubleshooting MCP connections](troubleshooting-m
 /plugin install aeo-toolkit --marketplace Advance-Labs/aeo-toolkit
 ```
 
-The plugin adds 24 skills that tell an agent how to fix what an audit finds. Ask it to "do AEO on" your site and the `aeo` skill orders the work. The plugin registers its own copies of both servers, so remove any you added by hand first, or you will see duplicate tools.
+The plugin adds 25 skills that tell an agent how to fix what an audit finds. Ask it to "do AEO on" your site and the `aeo` skill orders the work. The plugin registers its own copies of both servers, so remove any you added by hand first, or you will see duplicate tools.
 
 ## Where next
 

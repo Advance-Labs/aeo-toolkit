@@ -1,6 +1,6 @@
 # AEO Toolkit plugin
 
-Answer Engine Optimization for coding agents. This plugin gives Claude Code 24 skills that make a
+Answer Engine Optimization for coding agents. This plugin gives Claude Code 25 skills that make a
 website reachable, understandable and citable by AI answer engines (ChatGPT, Claude, Perplexity,
 Gemini, Google AI Overviews, Copilot). It also connects the two hosted AEO Toolkit MCP servers,
 which the skills use to detect problems and verify fixes.
@@ -22,7 +22,7 @@ added these servers by hand with `claude mcp add`, remove those entries to avoid
 
 ## What it contains
 
-- `skills/`: 24 skills. Markdown instructions and per-stack recipes only. **No scripts, hooks, binaries
+- `skills/`: 25 skills. Markdown instructions and per-stack recipes only. **No scripts, hooks, binaries
   or local commands.** The skills edit files in your project only through Claude Code's normal,
   permissioned editing tools.
 - `.claude-plugin/plugin.json`: two remote MCP servers over HTTPS. Nothing runs locally.

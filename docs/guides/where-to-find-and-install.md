@@ -47,7 +47,7 @@ claude mcp add --transport http --scope user aeo-toolkit https://aeo.advancelabs
 
 Drop `--scope user` to register a server for the current project only. Check with `claude mcp list`. For aeo-toolkit, run `/mcp`, select it and choose **Authenticate**. A browser opens for AEO Toolkit sign-in.
 
-### Claude Code, servers plus 24 skills
+### Claude Code, servers plus 25 skills
 
 ```bash
 /plugin install aeo-toolkit --marketplace Advance-Labs/aeo-toolkit
