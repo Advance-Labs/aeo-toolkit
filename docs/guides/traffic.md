@@ -34,7 +34,13 @@ The competitor table lists each competitor you track, and your own site on the s
 
 **These are model estimates, not measured traffic.** A data provider estimates visits from the keywords a site ranks for. It refreshes the model roughly every 30 to 90 days. For a small site the number can be far off, and it will not match another tool's model. Lead with the ranked-keyword counts and the trend. The page, the CSV and every MCP answer label the numbers as a model.
 
-The estimates use your project's country market.
+### Which market the estimates use
+
+Estimates follow your project's market. The market is set once, from the countries of the keywords the project tracks. The most common country wins. If the project has no tracked keywords yet, the site's own country is used. After that the market stays put, so adding or removing keywords later does not move it.
+
+Each market is fetched and stored on its own, so figures for one market never mix with another's.
+
+The two competitor tools take an optional `market` argument, a lowercase country code such as `ca`. It fetches that one market without changing the project's market. On Free, only the project's own market is allowed. Pro and Agency can ask for any supported market.
 
 ### Plan limits
 
@@ -59,8 +65,8 @@ Three MCP tools on the [AEO Toolkit server](../reference/tools.md) read this pag
 | Tool | What it does |
 |---|---|
 | `get_traffic_overview` | Search Console weekly clicks and impressions, plus Google Analytics sessions, engaged rate, channels, landing pages and AI visits when connected. `weeks` sets the Search Console history, from 1 to 52. The default is 12. |
-| `get_competitor_traffic` | Estimated visits and ranked-keyword counts for competitors and your own site, with up to 13 months of history. |
-| `refresh_competitor_traffic` | Fetches this month's estimates, and the history on Pro and Agency, now. Once a month per figure. |
+| `get_competitor_traffic` | Estimated visits and ranked-keyword counts for competitors and your own site, with up to 13 months of history. Optional `market` picks a country. |
+| `refresh_competitor_traffic` | Fetches this month's estimates, and the history on Pro and Agency, now. Once a month per figure. Optional `market` picks a country. On Free it must be the project's own market. |
 
 ## See also
 

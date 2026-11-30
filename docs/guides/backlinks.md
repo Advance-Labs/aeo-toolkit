@@ -39,6 +39,7 @@ Free has no competitor comparison. Pro tracks 3 competitors and Agency tracks 5.
 - **Your site.** Every 7 days on Pro and Agency, and every 30 days on Free.
 - **Competitors and the link gap.** Monthly.
 - **Refresh links.** The button pulls your data now. You can use it once a day.
+- **If a refresh fails partway.** You can try again the same day. The parts that already arrived are kept, so the retry fetches only the missing parts.
 
 
 ## Lost-link emails
