@@ -28,6 +28,8 @@ Seven backlink tools on the **aeo-research** server, no sign-in:
 
 **Limits.** `find_mentions` and `find_competitor_link_sources` get their results from web search. The results are approximate and are not a full backlink index. They will miss links that search does not surface, so treat what they return as leads and check each page yourself.
 
+**Want index data instead?** If you have an AEO Toolkit account, the Links page and five link-index tools read a stored backlink index with history, including new and lost links and the sites that link to a competitor but not to you. See [Backlinks and the Links page](../guides/backlinks.md). Run `get_link_gap`, then pass those sites to `find_prospects`.
+
 The search-backed tools draw on a small daily search budget per caller. When it runs out, the tool says to try again tomorrow, so choose targets before you spend it.
 
 The method is in the [`aeo-citation-earning` skill](../../skills/aeo-citation-earning/SKILL.md).

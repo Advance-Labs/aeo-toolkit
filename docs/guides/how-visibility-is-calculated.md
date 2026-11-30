@@ -82,8 +82,31 @@ The Keywords page is not part of the visibility calculation. It shows weekly sea
 - **You can track up to 50 keywords per project.**
 - **You do not need to connect your own Bing Webmaster account** to see the Bing column. The numbers come from Bing's keyword data for the market you pick. Connecting Bing Webmaster is for the Indexing page and the Bing tools in the MCP server.
 
+## See how a number was worked out
+
+Every number on the Overview and Visibility pages has an **i** that shows its formula. Next to the **i** is a small list button, **Show the numbers behind** that number. It opens a drawer called **How this is calculated**. The drawer shows:
+
+- The formula, filled in with your own counts, such as "21 of 54 answers named or linked you".
+- The run it used, and which engines were counted.
+- How many checks were left out because an engine errored.
+- A note when the sample is small. Under 20 answers, one answer moves a rate by 5 points or more.
+- The edge rules for that number, and the method version.
+
+The same drawer opens from the competitor share in the Standings panel. It reads the latest finished run unless the page is showing a different one.
+
+The Audits page has a **Why this score** list on each report. It lists the rules that failed, grouped by severity.
+
+In an MCP client, the `explain_metric` tool on the [AEO Toolkit server](../reference/tools.md) returns the same breakdown. Give it a `domain` and a `metric`: `visibility`, `cited`, `position`, `winRate` or `competitorShare`. It is read-only and uses no checks.
+
+## Changelog
+
+The method version is shown in the drawer and in `explain_metric`. It changes when the meaning of a number changes.
+
+- **2026-11-29.** Added the "How this is calculated" drawer and `explain_metric`. The five formulas are the same. One edge rule now works the same on every page: a check whose error is empty counts as an answer.
+
 ## See also
 
 - [Dashboard tour](dashboard-tour.md) for what each page contains.
+- [Google rankings](google-rankings.md) for the Google positions tab, which is separate from visibility.
 - [Buyer questions](buyer-questions.md) for what the engines are and are not.
 - The `aeo-visibility-tracking` agent skill for how to choose prompts and set a baseline.
