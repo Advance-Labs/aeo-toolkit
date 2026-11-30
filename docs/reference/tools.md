@@ -1,11 +1,11 @@
 ---
 title: Tool reference
 description: >-
-  The hosted platform (six browser tools, two MCP servers with 67 distinct tools, a content agent) and the open Chrome extension, and which parts live in this repo.
+  The hosted platform (six browser tools, two MCP servers with 72 distinct tools, a content agent) and the open Chrome extension, and which parts live in this repo.
 ---
 
 The hosted platform is proprietary and moved to a private repository on 2026-10-20: **six browser
-tools**, **two MCP servers** with 67 distinct tools, and a scheduled content agent, all served from
+tools**, **two MCP servers** with 72 distinct tools, and a scheduled content agent, all served from
 advancelabs.dev. This repo holds the open core: the six npm packages, the Chrome extension
 (`apps/chrome-extension`) and the skills. Routes and engines below describe the hosted platform; its
 code is not in this repo.
@@ -30,7 +30,7 @@ Free, no sign-up, hosted at [advancelabs.dev/tools](https://advancelabs.dev/tool
 ## MCP servers — 2
 
 Served by the hosted platform as Streamable-HTTP route handlers via the `mcp-handler` adapter.
-**Research has 12 tools and AEO Toolkit has 66; 67 distinct tools in total.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
+**Research has 12 tools and AEO Toolkit has 71; 72 distinct tools in total.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
 Every research tool is **read-only**. No tool edits your site. Some AEO Toolkit tools act on your
 account and say so in their annotations (`readOnlyHint: false`):
 
@@ -41,6 +41,10 @@ account and say so in their annotations (`readOnlyHint: false`):
 - `add_keywords` starts tracking keywords. `remove_keywords` stops tracking them and deletes their stored volume history.
 - `check_rank_now`, `refresh_link_profile` and `refresh_competitor_traffic` fetch fresh data from a data provider. They use a small data budget, not AI checks, and each is limited to once a day or once a month.
 - `run_site_crawl` starts a crawl and `set_auto_crawl` switches the weekly crawl. Both are for workspace owners.
+- `create_report` freezes a monthly report from your stored checks. It runs no new check and spends nothing. It needs Pro or higher.
+- `create_report_share_link` makes a public link to a report. The link is shown once. It needs Pro or higher.
+- `revoke_report_share_link` turns a share link off for good. It works on any plan, so a workspace that downgraded can still turn its links off.
+- `list_reports` and `get_report` only read. They need Pro or higher. `get_report` shows the report numbers and its share links (status, expiry and views, never the link itself). See [Reports and sharing](../guides/reports-and-sharing.md).
 
 Research needs no login. **AEO Toolkit has one**: an anonymous request gets a 401
 whose `WWW-Authenticate` names `/.well-known/oauth-protected-resource/api/mcp/search/mcp`, and the
@@ -67,7 +71,7 @@ is required — the bare `/api/mcp/<slug>` returns the adapter's own "Not found"
 | Server | Endpoint | Auth | Tools |
 |---|---|---|---|
 | Research | `/api/mcp/research/mcp` | none | `analyze_website_aeo`, `check_ai_visibility`, `discover_ranking_prompts`, `get_visibility_report`, `compare_competitor_visibility`, `find_prospects`, `find_mentions`, `extract_contact_info`, `check_page_history`, `generate_outreach_email`, `verify_page_links`, `find_competitor_link_sources` |
-| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 66: the 24 search tools; the 5 project tools plus `list_workspaces`; the 5 visibility and audit tools; the 6 keyword and rank tools; the 5 link-index tools; the 5 indexing tools; the 7 backlink and outreach tools; the 3 traffic tools; the 4 crawl tools; and one Search Console history tool that is switched off on the hosted service, so it is not listed here |
+| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 71: the 24 search tools; the 5 project tools plus `list_workspaces`; the 5 visibility and audit tools; the 6 keyword and rank tools; the 5 link-index tools; the 5 indexing tools; the 7 backlink and outreach tools; the 3 traffic tools; the 4 crawl tools; the 5 report tools; and one Search Console history tool that is switched off on the hosted service, so it is not listed here |
 
 The account server kept the search server's URL. `/api/mcp/toolkit/mcp` (the old signed-in server) and
 `/api/mcp/ga-gsc/mcp` still work as compatibility aliases, so existing client configs need no change.

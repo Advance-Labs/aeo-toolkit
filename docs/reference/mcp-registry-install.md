@@ -9,7 +9,7 @@ The AEO Toolkit runs two hosted MCP servers. They are listed in the official
 There is nothing to install locally: each server is a Streamable-HTTP endpoint, and you point your
 client at its URL.
 
-**aeo-research has 12 tools and AEO Toolkit has 66 (67 distinct).** No tool edits your site. Every
+**aeo-research has 12 tools and AEO Toolkit has 71 (72 distinct).** No tool edits your site. Every
 research tool is read-only. Some AEO Toolkit tools act on your account and are annotated
 `readOnlyHint: false`, such as the tools that save to your dashboard, submit URLs, change a project,
 start a crawl or fetch fresh data. The [tool reference](tools.md) lists them.
@@ -19,7 +19,7 @@ start a crawl or fetch fresh data. The [tool reference](tools.md) lists them.
 | Registry name | Endpoint | Tools | Sign-in |
 |---|---|---|---|
 | `dev.advancelabs/aeo-research` | `https://aeo.advancelabs.dev/api/mcp/research/mcp` | 12 | None |
-| `dev.advancelabs/aeo-search` (title "AEO Toolkit") | `https://aeo.advancelabs.dev/api/mcp/search/mcp` | 66 | OAuth 2.1 with the AEO Toolkit account |
+| `dev.advancelabs/aeo-search` (title "AEO Toolkit") | `https://aeo.advancelabs.dev/api/mcp/search/mcp` | 71 | OAuth 2.1 with the AEO Toolkit account |
 
 **aeo-research** has the five visibility tools (`analyze_website_aeo`, `check_ai_visibility`,
 `discover_ranking_prompts`, `get_visibility_report`, `compare_competitor_visibility`) and the seven
