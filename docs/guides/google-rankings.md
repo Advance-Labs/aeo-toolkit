@@ -70,7 +70,7 @@ Three MCP tools on the [AEO Toolkit server](../reference/tools.md) cover ranking
 |---|---|
 | `add_keywords` | Adds up to 20 keywords. With `google: true` it also tracks them on Google and checks them now. `location` takes a city such as "London, Ontario", or "Whole country". |
 | `get_rank_history` | Position now, change, ranking page, rival positions and history. `keyword` limits it to one keyword. `weeks` sets how many checks to return, from 1 to 26. The default is 8. |
-| `check_rank_now` | Runs one check for a keyword you track on Google. Once a day per keyword. |
+| `check_rank_now` | Runs one check for a keyword you track on Google. Once a day per keyword. It uses the market the keyword is tracked in. If the keyword is tracked in more than one market, pass `market`. |
 
 ## See also
 

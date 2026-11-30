@@ -71,7 +71,7 @@ is required — the bare `/api/mcp/<slug>` returns the adapter's own "Not found"
 | Server | Endpoint | Auth | Tools |
 |---|---|---|---|
 | Research | `/api/mcp/research/mcp` | none | `analyze_website_aeo`, `check_ai_visibility`, `discover_ranking_prompts`, `get_visibility_report`, `compare_competitor_visibility`, `find_prospects`, `find_mentions`, `extract_contact_info`, `check_page_history`, `generate_outreach_email`, `verify_page_links`, `find_competitor_link_sources` |
-| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 71: the 24 search tools; the 5 project tools plus `list_workspaces`; the 5 visibility and audit tools; the 6 keyword and rank tools; the 5 link-index tools; the 5 indexing tools; the 7 backlink and outreach tools; the 3 traffic tools; the 4 crawl tools; the 5 report tools; and one Search Console history tool that is switched off on the hosted service, so it is not listed here |
+| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 71: the 21 search tools and the 3 AI crawler tools; the 5 project tools plus `list_workspaces`; the 5 visibility, audit and explanation tools; the 6 keyword and rank tools; the 5 link-index tools; the 5 indexing tools; the 7 backlink and outreach tools; the 3 traffic tools; the 4 crawl tools; the 5 report tools; and `get_gsc_query_history`, which may be switched off on the hosted server |
 
 The account server kept the search server's URL. `/api/mcp/toolkit/mcp` (the old signed-in server) and
 `/api/mcp/ga-gsc/mcp` still work as compatibility aliases, so existing client configs need no change.
@@ -80,7 +80,7 @@ The research server replaced two servers on 2026-11-14: `aeo-visibility` (`/api/
 and `aeo-backlink` (`/api/mcp/backlink/mcp`). Both URLs still work and serve their own tools, so
 existing configs need no change.
 
-### Search tools (on the AEO Toolkit server): 24 tools
+### Search tools (on the AEO Toolkit server): 21 tools
 
 | Tool | Engine | Notes |
 |---|---|---|
@@ -105,6 +105,11 @@ existing configs need no change.
 | `bing_keyword_research` | Bing | no Google Search Console equivalent exists |
 | `compare_engines` | Google + Bing | merged rows with an explicit coverage block |
 | `engine_divergence` | Google + Bing | classifies each query as google_specific / bing_specific / broad |
+
+### AI crawler tools (on the AEO Toolkit server): 3 tools
+
+| Tool | Engine | Notes |
+|---|---|---|
 | `get_ai_demand` | AI crawler collector | measured AI-assistant fetches per page and day beside search and training crawls, verified vs unverified split, change on the previous period; needs the collector installed; read-only, uses no checks |
 | `verify_ai_crawler` | AI crawler registry | is this User-Agent and IP a real AI crawler: claimed bot, vendor, kind, and whether the IP is in the vendor's published ranges; read-only, uses no checks |
 | `install_ai_crawler_collector` | AI crawler collector | install steps and code for counting AI-assistant requests (Next.js, Cloudflare, WordPress, Vercel drain or other); creates the collector key if none exists, never rotates one; uses no checks |
@@ -136,7 +141,7 @@ These manage the sites a workspace tracks. None of them uses checks.
 | `get_project_sources` | Which Search Console site, GA4 property and Bing site a project uses, whether Google and Bing are connected, and the sites and properties you can choose from. Read-only |
 | `set_project_sources` | Chooses the Search Console site, GA4 property or Bing site for a project, as Project settings does. Only values Google or Bing lists for the workspace are accepted. Workspace owners only. Fields you leave out stay as they are |
 
-### Visibility and audit tools (on the AEO Toolkit server): 5 tools
+### Visibility, audit and explanation tools (on the AEO Toolkit server): 5 tools
 
 | Tool | Notes |
 |---|---|
@@ -157,7 +162,7 @@ None of them uses AI checks. See [Google rankings](../guides/google-rankings.md)
 | `add_keywords` | Starts tracking up to 20 keywords per call. With `google: true` it also tracks their Google positions, in the `location` you give (a Canadian city or "Whole country"), and checks them now. Google keywords count against your plan |
 | `remove_keywords` | Stops tracking keywords. Their stored volume history is deleted |
 | `get_rank_history` | Where each Google-tracked keyword ranks: position now, change, ranking page, rival positions and weekly history. A keyword that was not found reads "Not in top N", never 0. Read-only |
-| `check_rank_now` | Runs one Google position check for a keyword you track on Google. Once per keyword per day |
+| `check_rank_now` | Runs one Google position check for a keyword you track on Google. Once per keyword per day. It uses the market the keyword is tracked in; pass `market` if it is tracked in more than one |
 
 ### Link-index tools (on the AEO Toolkit server): 5 tools
 
@@ -188,8 +193,8 @@ None of them uses AI checks. See [Traffic](../guides/traffic.md).
 | Tool | Notes |
 |---|---|
 | `get_traffic_overview` | Search Console weekly clicks and impressions, and with Google Analytics connected, sessions, engaged rate, channels, landing pages and AI visits. Read-only |
-| `get_competitor_traffic` | Estimated visits and ranked-keyword counts for competitors and your own site, with up to 13 months of history. **A model, not measured traffic.** Read-only |
-| `refresh_competitor_traffic` | Fetches this month's estimates now. Once per figure per month |
+| `get_competitor_traffic` | Estimated visits and ranked-keyword counts for competitors and your own site, with up to 13 months of history. **A model, not measured traffic.** The estimates follow the project's market, set once from the countries of its tracked keywords. Optional `market` picks another country. Read-only |
+| `refresh_competitor_traffic` | Fetches this month's estimates now. Once per figure per month. Optional `market` picks another country. On Free, only the project's own market |
 
 ### Crawl tools (on the AEO Toolkit server): 4 tools
 
@@ -201,6 +206,24 @@ None of them uses AI checks. They use your plan's monthly crawl pages. See [Full
 | `get_crawl` | Status and results of a crawl: pages crawled, issue counts, and what is new or fixed since the previous crawl. Read-only |
 | `list_crawl_pages` | The URLs a crawl found one issue on, paged, up to 200 a call. Read-only |
 | `set_auto_crawl` | Turns the weekly auto crawl on or off. Pro and Agency, owners only |
+
+### Report tools (on the AEO Toolkit server): 5 tools
+
+They need Pro or higher, except `revoke_report_share_link`. None of them runs a new check. See [Reports and sharing](../guides/reports-and-sharing.md).
+
+| Tool | Notes |
+|---|---|
+| `create_report` | Freezes a monthly report from your stored checks. It runs no new check and spends nothing |
+| `list_reports` | The reports a workspace has made. Read-only |
+| `get_report` | The numbers in one report, and its share links (status, expiry and views, never the link itself). Read-only |
+| `create_report_share_link` | Makes a public link to a report. The link is shown once |
+| `revoke_report_share_link` | Turns a share link off for good. Works on any plan, so a downgraded workspace can still turn its links off |
+
+### Search Console history tool (on the AEO Toolkit server): 1 tool
+
+| Tool | Notes |
+|---|---|
+| `get_gsc_query_history` | Weekly Search Console clicks, impressions and average position for one query or the whole site, kept beyond Google's 16 month window. It is Google's own average, not a rank check. **It may be switched off on the hosted server.** When it is, the tool is still listed but returns "unavailable". Read-only, uses no checks |
 
 ### Limits of the link and mention tools
 
