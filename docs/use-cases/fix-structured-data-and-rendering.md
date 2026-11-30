@@ -17,7 +17,7 @@ Turn a list of failing rules into code changes in your stack, then prove each ch
 ## Tools and skills
 
 - `analyze_website_aeo` on the **aeo-research** server. It crawls 10 pages and returns at most the top 8 fixes.
-- The Claude Code plugin, which installs 24 skills and both servers: `/plugin install aeo-toolkit --marketplace Advance-Labs/aeo-toolkit`.
+- The Claude Code plugin, which installs 25 skills and both servers: `/plugin install aeo-toolkit --marketplace Advance-Labs/aeo-toolkit`.
 - Every audit rule has exactly one owning skill. The ones you will use most for code:
   - [`aeo-structured-data-validation`](../../skills/aeo-structured-data-validation/SKILL.md) for invalid, duplicate or conflicting JSON-LD
   - [`aeo-server-rendering`](../../skills/aeo-server-rendering/SKILL.md) for content that only exists after JavaScript runs

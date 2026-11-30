@@ -138,7 +138,7 @@ The free SEO audit tool crawls up to 50 pages. The MCP `analyze_website_aeo` too
 ### Skills
 
 The MCP tools detect and measure; the [agent skills](../../skills/README.md) carry the method for
-fixing what they find. 24 skills cover every one of the 58 scoring rules (each rule has exactly one
+fixing what they find. 25 skills cover every one of the 58 scoring rules (each rule has exactly one
 owning skill, see the [audit rules](https://advancelabs.dev/docs/aeo-toolkit/rules/aeo)) plus measurement workflows on top of the
 search and visibility tools. One command installs the skills together with these two servers:
 

@@ -1,7 +1,7 @@
 {
   "name": "aeo-toolkit",
-  "version": "0.2.0",
-  "description": "Answer Engine Optimization for coding agents: 24 skills that fix every AEO Toolkit audit rule in your stack, plus the hosted AI-visibility, backlink and search MCP servers.",
+  "version": "0.2.1",
+  "description": "Answer Engine Optimization for coding agents: 25 skills that fix every AEO Toolkit audit rule in your stack, plus the hosted AI-visibility, backlink and search MCP servers.",
   "author": {
     "name": "Advance Labs",
     "url": "https://advancelabs.dev"
