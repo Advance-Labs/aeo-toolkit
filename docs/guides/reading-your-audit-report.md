@@ -63,7 +63,7 @@ Each fix names the rule ID, such as `aeo.article-author-schema`, the affected UR
 - **Noindex pages are left out.** Rules that judge page quality skip pages you have asked search engines not to index.
 - **Not applicable means no weight.** A rule that does not apply to your site adds no pass and no fail. It does not inflate the score.
 - **Single-page mode.** The Chrome extension audits one page. Rules that need a crawl, such as title uniqueness across pages, are skipped instead of failing.
-- **The crawl limit.** The hosted audit reads up to 50 pages. A large site is sampled. Fix the pages the crawl reached, then re-run.
+- **The crawl limit.** The hosted audit reads up to 50 pages. A large site is sampled. Fix the pages the crawl reached, then re-run. To check every page, use the Full crawl tab on the dashboard Audits page. It finds broken links, redirect chains and duplicate titles across the whole site, and it does not change this score. See [Full site crawl](full-site-crawl.md).
 
 ## What a score does not tell you
 

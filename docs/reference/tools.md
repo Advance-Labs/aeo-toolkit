@@ -1,11 +1,11 @@
 ---
 title: Tool reference
 description: >-
-  The hosted platform (six browser tools, two MCP servers with 46 distinct tools, a content agent) and the open Chrome extension, and which parts live in this repo.
+  The hosted platform (six browser tools, two MCP servers with 67 distinct tools, a content agent) and the open Chrome extension, and which parts live in this repo.
 ---
 
 The hosted platform is proprietary and moved to a private repository on 2026-10-20: **six browser
-tools**, **two MCP servers** with 46 distinct tools, and a scheduled content agent, all served from
+tools**, **two MCP servers** with 67 distinct tools, and a scheduled content agent, all served from
 advancelabs.dev. This repo holds the open core: the six npm packages, the Chrome extension
 (`apps/chrome-extension`) and the skills. Routes and engines below describe the hosted platform; its
 code is not in this repo.
@@ -30,13 +30,17 @@ Free, no sign-up, hosted at [advancelabs.dev/tools](https://advancelabs.dev/tool
 ## MCP servers — 2
 
 Served by the hosted platform as Streamable-HTTP route handlers via the `mcp-handler` adapter.
-**Research has 12 tools and AEO Toolkit has 45; 46 distinct tools in total.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
-Every research tool is **read-only**. No tool edits your site. Eight AEO Toolkit tools act on your
-account and say so in their annotations (`readOnlyHint: false`): `check_ai_visibility`,
-`get_visibility_report` and `discover_ranking_prompts` save to your dashboard and use your plan's
-quota, `submit_indexnow` and `submit_to_bing` submit URLs to IndexNow and Bing,
-`install_ai_crawler_collector` creates your collector key if you have none (it never rotates one),
-`create_project` adds a site to your workspace, and `set_project_sources` chooses a project's Search Console, GA4 and Bing sources.
+**Research has 12 tools and AEO Toolkit has 66; 67 distinct tools in total.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
+Every research tool is **read-only**. No tool edits your site. Some AEO Toolkit tools act on your
+account and say so in their annotations (`readOnlyHint: false`):
+
+- `check_ai_visibility`, `get_visibility_report` and `discover_ranking_prompts` save to your dashboard and use your plan's quota.
+- `submit_indexnow` and `submit_to_bing` submit URLs to IndexNow and Bing.
+- `install_ai_crawler_collector` creates your collector key if you have none (it never rotates one).
+- `create_project`, `update_project` and `set_project_sources` change a project in your workspace.
+- `add_keywords` starts tracking keywords. `remove_keywords` stops tracking them and deletes their stored volume history.
+- `check_rank_now`, `refresh_link_profile` and `refresh_competitor_traffic` fetch fresh data from a data provider. They use a small data budget, not AI checks, and each is limited to once a day or once a month.
+- `run_site_crawl` starts a crawl and `set_auto_crawl` switches the weekly crawl. Both are for workspace owners.
 
 Research needs no login. **AEO Toolkit has one**: an anonymous request gets a 401
 whose `WWW-Authenticate` names `/.well-known/oauth-protected-resource/api/mcp/search/mcp`, and the
@@ -63,7 +67,7 @@ is required — the bare `/api/mcp/<slug>` returns the adapter's own "Not found"
 | Server | Endpoint | Auth | Tools |
 |---|---|---|---|
 | Research | `/api/mcp/research/mcp` | none | `analyze_website_aeo`, `check_ai_visibility`, `discover_ranking_prompts`, `get_visibility_report`, `compare_competitor_visibility`, `find_prospects`, `find_mentions`, `extract_contact_info`, `check_page_history`, `generate_outreach_email`, `verify_page_links`, `find_competitor_link_sources` |
-| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 45: the 24 search tools below; the 4 project tools below plus `list_workspaces`; `check_ai_visibility`, `get_visibility_report`, `discover_ranking_prompts`, `analyze_website_aeo`, `get_keyword_volumes`, `suggest_keywords` (saved to your workspace); `indexing_status`, `submit_indexnow`, `submit_to_bing`; and the 7 backlink tools |
+| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 66: the 24 search tools; the 5 project tools plus `list_workspaces`; the 5 visibility and audit tools; the 6 keyword and rank tools; the 5 link-index tools; the 5 indexing tools; the 7 backlink and outreach tools; the 3 traffic tools; the 4 crawl tools; and one Search Console history tool that is switched off on the hosted service, so it is not listed here |
 
 The account server kept the search server's URL. `/api/mcp/toolkit/mcp` (the old signed-in server) and
 `/api/mcp/ga-gsc/mcp` still work as compatibility aliases, so existing client configs need no change.
@@ -116,7 +120,7 @@ Google-only rather than failing outright.
 > `insufficient_data` — never as zero clicks, which would manufacture a confident verdict out of
 > an API failure.
 
-### Project tools (on the AEO Toolkit server): 4 tools
+### Project tools (on the AEO Toolkit server): 5 tools
 
 These manage the sites a workspace tracks. None of them uses checks.
 
@@ -124,16 +128,85 @@ These manage the sites a workspace tracks. None of them uses checks.
 |---|---|
 | `list_projects` | The sites a workspace tracks, with brand terms, competitors and how many of the plan's project slots are used. Read-only |
 | `create_project` | Starts tracking a site, as New project does in the dashboard. Uses one project slot. Brand terms are read from the home page when it can be fetched. Search Console, GA4 and Bing sources are still picked in Project settings, or with `set_project_sources` |
+| `update_project` | Renames a project or sets its brand terms and competitors, as Project settings does. Uses no checks |
 | `get_project_sources` | Which Search Console site, GA4 property and Bing site a project uses, whether Google and Bing are connected, and the sites and properties you can choose from. Read-only |
 | `set_project_sources` | Chooses the Search Console site, GA4 property or Bing site for a project, as Project settings does. Only values Google or Bing lists for the workspace are accepted. Workspace owners only. Fields you leave out stay as they are |
+
+### Visibility and audit tools (on the AEO Toolkit server): 5 tools
+
+| Tool | Notes |
+|---|---|
+| `check_ai_visibility` | Asks the AI engines a prompt and shows whether your site is cited, and at what rank. Counts against your monthly checks and is saved to your dashboard |
+| `get_visibility_report` | Checks 1 to 5 prompts across the AI engines for a site. Counts against your monthly checks and is saved to your dashboard |
+| `discover_ranking_prompts` | Suggests prompts a site should aim to be cited for. Uses one prompt suggestion. Nothing is run or saved |
+| `analyze_website_aeo` | Crawls a URL and scores it with prioritized fixes. Uses one audit. A tracked site's home page is saved to its project's Audits |
+| `explain_metric` | How one visibility number was calculated: the formula with your own counts, the run and engines used, and the errored checks left out. Metrics are `visibility`, `cited`, `position`, `winRate` and `competitorShare`. Read-only, uses no checks. See [How visibility is calculated](../guides/how-visibility-is-calculated.md#see-how-a-number-was-worked-out) |
+
+### Keyword and rank tools (on the AEO Toolkit server): 6 tools
+
+None of them uses AI checks. See [Google rankings](../guides/google-rankings.md).
+
+| Tool | Notes |
+|---|---|
+| `get_keyword_volumes` | Weekly Bing search volume and estimated AI-assistant demand for the keywords tracked on a site, with history. Read-only |
+| `suggest_keywords` | Keyword ideas for a site, seeded from its brand, prompts and competitors, ranked by weekly volume. Read-only |
+| `add_keywords` | Starts tracking up to 20 keywords per call. With `google: true` it also tracks their Google positions, in the `location` you give (a Canadian city or "Whole country"), and checks them now. Google keywords count against your plan |
+| `remove_keywords` | Stops tracking keywords. Their stored volume history is deleted |
+| `get_rank_history` | Where each Google-tracked keyword ranks: position now, change, ranking page, rival positions and weekly history. A keyword that was not found reads "Not in top N", never 0. Read-only |
+| `check_rank_now` | Runs one Google position check for a keyword you track on Google. Once per keyword per day |
+
+### Link-index tools (on the AEO Toolkit server): 5 tools
+
+These read stored backlink snapshots, the same data as the Links page. None of them uses AI checks. See [Backlinks and the Links page](../guides/backlinks.md).
+
+| Tool | Notes |
+|---|---|
+| `get_link_profile` | Summary for your site or a tracked competitor: referring domains, backlinks, dofollow share, vendor rank, change since last time. Read-only |
+| `list_referring_domains` | Top referring domains, best vendor rank first. Read-only |
+| `get_link_changes` | New and lost backlinks over the last 1 to 90 days, as seen at each refresh. Read-only |
+| `get_link_gap` | Sites that link to a tracked competitor but not to you. Feed them to `find_prospects`. Read-only |
+| `refresh_link_profile` | Fetches your site's backlink data now. Once a day |
+
+### Indexing tools (on the AEO Toolkit server): 5 tools
+
+| Tool | Notes |
+|---|---|
+| `indexing_status` | Indexing setup and recent runs for a project: the IndexNow key file, whether Bing is connected, auto on or off, and the Bing daily URL quota. Read-only |
+| `submit_indexnow` | Pushes a project sitemap or up to 100 URLs to IndexNow (Bing, Yandex, Naver, Seznam). Google does not take IndexNow |
+| `submit_to_bing` | Asks Bing to crawl a sitemap or up to 100 URLs, within the Bing daily quota |
+| `brave_coverage` | A project's saved Brave Search coverage history: indexed counts and pages not found. Read-only, runs no Brave query |
+| `brave_index_check` | Checks whether up to 10 of a project's pages are in Brave Search's index. Read-only |
+
+### Traffic tools (on the AEO Toolkit server): 3 tools
+
+None of them uses AI checks. See [Traffic](../guides/traffic.md).
+
+| Tool | Notes |
+|---|---|
+| `get_traffic_overview` | Search Console weekly clicks and impressions, and with Google Analytics connected, sessions, engaged rate, channels, landing pages and AI visits. Read-only |
+| `get_competitor_traffic` | Estimated visits and ranked-keyword counts for competitors and your own site, with up to 13 months of history. **A model, not measured traffic.** Read-only |
+| `refresh_competitor_traffic` | Fetches this month's estimates now. Once per figure per month |
+
+### Crawl tools (on the AEO Toolkit server): 4 tools
+
+None of them uses AI checks. They use your plan's monthly crawl pages. See [Full site crawl](../guides/full-site-crawl.md).
+
+| Tool | Notes |
+|---|---|
+| `run_site_crawl` | Starts a background crawl of the whole site, up to your plan's page limit. Workspace owners only. Above 500 pages it needs `confirm: "crawl-large-site"` |
+| `get_crawl` | Status and results of a crawl: pages crawled, issue counts, and what is new or fixed since the previous crawl. Read-only |
+| `list_crawl_pages` | The URLs a crawl found one issue on, paged, up to 200 a call. Read-only |
+| `set_auto_crawl` | Turns the weekly auto crawl on or off. Pro and Agency, owners only |
 
 ### Limits of the link and mention tools
 
 `find_mentions` and `find_competitor_link_sources` (on both servers) get their results from web search. The results are approximate. They are not a full backlink index and will miss links that search does not surface. Use them to find leads, then check each page yourself.
 
+For index-backed data, use the five link-index tools above on the account server. They read a stored backlink index and keep history. `get_link_gap` is the index-backed version of `find_competitor_link_sources`. The two kinds of tool answer different questions. [Backlinks and the Links page](../guides/backlinks.md) compares them.
+
 ### Audit crawl sizes
 
-The free SEO audit tool crawls up to 50 pages. The MCP `analyze_website_aeo` tool and the dashboard Audits page crawl up to 10 pages from the URL you give.
+The free SEO audit tool crawls up to 50 pages. The MCP `analyze_website_aeo` tool and the AEO audit tab on the dashboard Audits page crawl up to 10 pages from the URL you give. The Full crawl tab on Audits crawls the whole site, up to 50 pages on Free, 500 on Pro and 1,000 on Agency per crawl. It is a separate report and does not change the AEO score. See [Full site crawl](../guides/full-site-crawl.md). The crawler's user agent is `Mozilla/5.0 (compatible; RSiteAuditor)`. Allow it in a firewall if your site blocks bots. It follows `robots.txt`.
 
 ### Skills
 

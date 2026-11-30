@@ -25,7 +25,7 @@ The browser audit tools need no account and no card. The Free plan is $0 with no
 | Pro | $29 a month | 2 | 5 | 950 | 100 | Daily |
 | Agency | $99 a month | 10 | 3 | 2,800 | 500 | Daily |
 
-Prices are in US dollars, per workspace. One check is one question asked of one engine. Agency adds white-label client reports, prospect workspaces and a Clients page. The Free plan includes the MCP servers.
+Prices are in US dollars, per workspace. One check is one question asked of one engine. Pro adds shareable reports and PDF. Agency adds white-label client reports, ROI scorecards, prospect workspaces and a Clients page. Limits for Google rankings, backlinks, traffic estimates and full crawls are in the [dashboard tour](dashboard-tour.md#plans-and-limits). The Free plan includes the MCP servers.
 
 Two things cost you money outside the plan. On the aeo-research server, citation checks use your own Perplexity API key, and outreach drafts use your own model provider key. Done-for-you AI search maintenance is a separate service, scoped on a call.
 
@@ -75,7 +75,7 @@ Deleting a project in Settings deletes its questions, runs, checks and audits. T
 
 ## How does it compare with Semrush, Ahrefs or Profound?
 
-It does not replace an SEO suite. It does not track rankings or index backlinks. Keep your suite for rankings and backlinks, and add AEO Toolkit for whether answer engines can read and quote the site and whether AI names you. The comparison pages say they did not compare feature lists or prices, because those change.
+It does not replace an SEO suite. It tracks Google positions for the keywords you choose and monitors backlinks from a third-party index, within [plan limits](dashboard-tour.md#plans-and-limits). Keep your suite if you need wider rankings or link data, and add AEO Toolkit for whether answer engines can read and quote the site and whether AI names you. The comparison pages say they did not compare feature lists or prices, because those change.
 
 - [AEO Toolkit and your SEO suite](https://advancelabs.dev/compare/seo-suite), which covers Semrush and Ahrefs
 - [Ahrefs Brand Radar](https://advancelabs.dev/compare/ahrefs-brand-radar): if you already use Ahrefs and want market-wide prompt data, Brand Radar is the closer fit.

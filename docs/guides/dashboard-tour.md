@@ -16,7 +16,7 @@ The frame below is from the walkthrough video on the MCP page. The workspace is 
 
 ### The sidebar
 
-The frame above is from an earlier layout, so its sidebar is shorter than the one below. The sidebar now has these groups. Pages marked Agency show only on the Agency plan.
+The frame above is from an earlier layout, so its sidebar is shorter than the one below. The sidebar now has these groups. A plan name in the last column means the page shows only on that plan and up.
 
 | Group | Page | What it is for | Plan |
 |---|---|---|---|
@@ -26,17 +26,19 @@ The frame above is from an earlier layout, so its sidebar is shorter than the on
 | Track | Visibility: Prompts | The buyer questions you track | All |
 | Track | Visibility: Competitors | The other domains you track against | All |
 | Track | Demand: AI demand | AI-assistant fetches of your pages, measured by the crawler collector | All |
-| Track | Demand: Keywords | Weekly search demand for keywords you choose | All |
-| Track | Site health: Audits | Saved site audits | All |
+| Track | Demand: Keywords | Two tabs: weekly search demand (Volume) and Google rankings | All |
+| Track | Demand: Traffic | Your Search Console and Google Analytics traffic, and estimated competitor traffic | All |
+| Track | Site health: Audits | Two tabs: the saved AEO audit and the Full crawl | All |
 | Track | Site health: Indexing | Tell search engines about pages the day they change | All |
+| Track | Links | Backlinks to your site and to competitors, with new and lost links | All |
 | Act | Schedule | Every scheduled check on one calendar, in UTC | All |
 | Act | Grow: Prospects | Prospect workspaces for one-off snapshots | Agency |
-| Act | Grow: Reports | Frozen monthly AI visibility reports to share with clients | Agency |
+| Act | Grow: Reports | Frozen monthly AI visibility reports, as a share link or a PDF | Pro |
 | Act | Grow: ROI | A monthly client scorecard: fees, claimed revenue and an AI session floor | Agency |
 | Act | Tools | The audit tools: SEO audit, E-E-A-T scanner, llms.txt generator, Authority checker, Backlink graph and GA4 + GSC chat | All |
 | Footer | Settings | Project, Connections, MCP, API, Team, Brand, Usage, Plan and billing, Account | All |
 
-On Free and Pro the Grow group is hidden, because all of its pages are Agency pages. How the numbers on Results are worked out is in [How visibility is calculated](how-visibility-is-calculated.md).
+On Free the Grow group is hidden. On Pro it shows only Reports, because Prospects and ROI are Agency pages. How the numbers on Results are worked out is in [How visibility is calculated](how-visibility-is-calculated.md).
 
 ### Results
 
@@ -48,14 +50,26 @@ The lower panel, **From your MCP client**, lists checks you ran from Claude or C
 
 ### Keywords
 
-The Keywords page tracks weekly search demand for the keywords you add.
+The Keywords page has two tabs. **Volume** tracks weekly search demand for the keywords you add. **Google rankings** tracks where your site ranks on Google for them, covered in [Google rankings](google-rankings.md).
 
 - **Bing** is real Bing search impressions for the keyword in its market, for the latest week, with the change against the week before.
 - **AI** is an estimate. It is built from the Bing number and the keyword's intent. No AI company publishes question volume, so read it as a rough size.
 - You can track up to 50 keywords per project. Keywords you add are saved even if volumes are not ready yet, and they fill in on the next refresh.
 - You do not need your own Bing Webmaster connection for this page.
 
-[How visibility is calculated](how-visibility-is-calculated.md#the-keywords-page) has the detail.
+[How visibility is calculated](how-visibility-is-calculated.md#the-keywords-page) has the detail on the Volume tab.
+
+### Links
+
+The Links page shows the sites that link to yours, with new and lost links and a comparison with your competitors. It reads from a backlink index, not from web search. See [Backlinks and the Links page](backlinks.md).
+
+### Traffic
+
+The Traffic page shows your Search Console clicks, your Google Analytics sessions and the visits that come from AI answers. It also estimates competitor traffic with a model. See [Traffic](traffic.md).
+
+### Reports
+
+Pro and Agency can freeze a report and share it as a link or a PDF. Pro reports carry the AEO Toolkit footer. See [Reports and sharing](reports-and-sharing.md).
 
 ## Plans and limits
 
@@ -70,11 +84,29 @@ Two ideas explain the table.
 - **One check is one question asked of one engine.** The engines are Perplexity, GPT and Gemini. A scheduled question uses three checks per run. Free runs weekly and Pro and Agency run daily.
 - **Allowances reset on the 1st of each month, UTC.**
 
-Agency adds white-label client reports, shared as a link or a PDF, prospect workspaces for one-off snapshots and a Clients page that lists every site in one place. Seats are shared across a workspace.
+Pro adds shareable reports and PDF, with the AEO Toolkit footer. Agency adds white-label branding, ROI scorecards, prospect workspaces for one-off snapshots and a Clients page that lists every site in one place. Seats are shared across a workspace.
+
+The table below lists the limits for the newer pages. The screenshots above were taken before these existed, so the pricing page is the authority.
+
+| | Free | Pro | Agency |
+|---|---|---|---|
+| Google keywords across the workspace | 10 | 100 | 500 |
+| Google results checked per keyword | 20 | 30 | 30 |
+| Competitors on the Links page | 0 | 3 | 5 |
+| Referring domains listed | 25 | 100 | 100 |
+| Competitors with traffic estimates | 1 | 3 | 5 |
+| Traffic estimate history | Current month | 12 months | 12 months |
+| Pages in one full crawl, up to | 50 | 500 | 1,000 |
+| Crawl pages a month | 100 | 3,000 | 10,000 |
+| Weekly auto crawl | No | Yes | Yes |
+| Reports, share links and PDF | No | Yes | Yes |
+| White-label branding, ROI, "No expiry" links | No | No | Yes |
+
+CSV downloads on Results, Competitors and Keywords work on every plan. The Managed plan has the same limits as Agency on these rows.
 
 ## Where the audit fits
 
-The dashboard keeps saved site audits, and each plan caps how many you can save a month. The free SEO audit tool on the Tools page crawls up to 50 pages. The Audits page crawls up to 10 pages from the URL you give it, the same as the MCP `analyze_website_aeo` tool. Both run the 44-check engine. The [sample report](https://aeo.advancelabs.dev/tools/audit/sample) shows the finished layout, including the before and after view. [Reading your audit report](reading-your-audit-report.md) explains the numbers on it.
+The dashboard keeps saved site audits, and each plan caps how many you can save a month. The free SEO audit tool on the Tools page crawls up to 50 pages. The **AEO audit** tab on Audits crawls up to 10 pages from the URL you give it, the same as the MCP `analyze_website_aeo` tool. Both run the 44-check engine. The **Full crawl** tab crawls the whole site, up to your plan's limit, for broken links, redirects, duplicate titles and similar problems. It does not change the AEO score. See [Full site crawl](full-site-crawl.md). The [sample report](https://aeo.advancelabs.dev/tools/audit/sample) shows the finished layout, including the before and after view. [Reading your audit report](reading-your-audit-report.md) explains the numbers on it.
 
 ## What this tour does not cover
 
