@@ -27,9 +27,9 @@ fit together.
 |---|---|---|
 | Question | Is the site *built* to be cited? | Is the site *actually* being cited, over time? |
 | Layer | On-page (the site itself) | Off-page (the AI engines' answers) |
-| Method | Crawl → 44-check score → PDF | Ask AI engines the questions customers ask → record cited / rank |
-| Cadence | Point-in-time (per audit) | Recurring (weekly time series) |
-| Output | Scorecard + prioritized fixes | `cited 0% → 67%`, `avg rank 4.0 → 1.5` deltas |
+| Method | Crawl → 44-check score → PDF | Ask AI engines the questions customers ask → record named, cited and rank |
+| Cadence | Point-in-time (per audit) | Recurring (weekly on Free, daily on Pro and Agency) |
+| Output | Scorecard + prioritized fixes | Visibility, cited, average position and win rate, with the change since the last run |
 | Role | Baseline + the fix list | Proof the fixes moved the needle |
 
 The **toolkit audit** sets the baseline score and the list of fixes; the **tracker** shows, week
@@ -40,20 +40,29 @@ over week, whether that work changed what the AI engines actually say.
 ## How the tracker works
 
 For each tracked site, question and engine, it asks an AI search engine the questions that site's
-customers type ("best HVAC in London Ontario"), then analyzes the answer:
+customers type ("best HVAC in London Ontario"), then reads the answer:
 
-- **cited**: did the business appear in the answer text or in the engine's cited sources?
-- **rank**: its 1-based position among named competitors in the prose (`null` if only matched
-  via a source URL, because a footnote citation is not a recommendation ranking).
-- **competitors_cited**: which tracked competitors won the slot instead.
+- **named or linked**: is the business named in the answer text, or is its site among the cited
+  sources? Either counts toward **visibility**.
+- **cited**: is the business's own site among the cited sources?
+- **rank**: its 1-based position among the tracked brands named in the text (`null` if it was only
+  matched by a source URL, because a footnote citation is not a recommendation ranking). The
+  average of this is **average position**, and the share of answers where it is 1 is the
+  **win rate**.
+- **competitors**: which tracked competitors were named instead.
 - **sources / excerpt**: evidence, meaning the citation URLs and a snippet around the mention.
 
 Each check is one timestamped row. Diffing the history yields the before and after.
 
-**Engines:** Perplexity, OpenAI (with web search) and Gemini, called through one gateway so
-results stay comparable across engines. Each row records which engine answered.
+**Engines:** Perplexity, GPT and Gemini, plus Google AI Overviews and Google AI Mode. GPT and Gemini
+answer through a Perplexity web-search tool, so they are not the consumer apps. Claude is not
+measured as an engine. Each row records which engine answered.
 
-**Cadence:** a weekly scheduled run, plus ad-hoc runs for backfills and reports.
+**Cadence:** a scheduled run (weekly on Free, daily on Pro and Agency), plus ad-hoc runs for
+backfills and reports.
+
+The formulas, and how the change since the last check and competitor share are worked out, are in
+[How visibility is calculated](guides/how-visibility-is-calculated.md).
 
 ---
 
@@ -61,12 +70,10 @@ results stay comparable across engines. Each row records which engine answered.
 
 The tracker's schema reserves an `audit_score` column to bridge the two systems. A planned
 enhancement runs this toolkit's `@advance-labs/scoring` on each tracked site per run and logs the
-**on-page score** next to the **off-page citation result**, so one table tells the whole story:
+**on-page score** next to the **off-page citation result**, so one table could tell the whole story,
+for example an AEO score that rises while visibility rises over the same weeks.
 
-> "The AEO score went from F (38) to A (91); over the same 6 weeks the ChatGPT citation rate went
-> 0% → 67% and the average rank 4.0 → 1.5."
-
-The audit explains *why*; the tracker proves *that*.
+The audit explains *why*; the tracker shows *whether*.
 
 ---
 

@@ -26,6 +26,8 @@ Seven backlink tools on the **aeo-research** server, no sign-in:
 - `generate_outreach_email` drafts a short email with your own model provider key.
 - `verify_page_links` checks whether a page links to your domain, with anchor text and `rel` values.
 
+**Limits.** `find_mentions` and `find_competitor_link_sources` get their results from web search. The results are approximate and are not a full backlink index. They will miss links that search does not surface, so treat what they return as leads and check each page yourself.
+
 The search-backed tools draw on a small daily search budget per caller. When it runs out, the tool says to try again tomorrow, so choose targets before you spend it.
 
 The method is in the [`aeo-citation-earning` skill](../../skills/aeo-citation-earning/SKILL.md).

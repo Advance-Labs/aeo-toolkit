@@ -35,7 +35,7 @@ Want the data underneath? **[DataForAEO](https://dataforaeo.dev)** is data for A
 
 The hosted side is **six browser tools** (technical audit, E-E-A-T scan, llms.txt generator,
 GA4 + GSC chat, backlink graph, authority) and **two MCP servers** (`research`, `toolkit`)
-exposing 41 distinct tools to Claude or any MCP client. They are proprietary and run on
+exposing 46 distinct tools to Claude or any MCP client. They are proprietary and run on
 advancelabs.dev. This repo is the open core: the audit engine packages, the
 [Chrome extension](apps/chrome-extension) and the [skills](skills). See
 [`docs/reference/tools.md`](docs/reference/tools.md) for the full map.
