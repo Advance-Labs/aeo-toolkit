@@ -34,6 +34,9 @@
     "typescript": "^5.7.2"
   },
   "pnpm": {
+    "overrides": {
+      "@upstash/redis": "^1.41.1"
+    },
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"
