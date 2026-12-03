@@ -84,10 +84,9 @@ Perplexity data, and they need the matching server.
 
 | Server | Endpoint | Auth |
 |---|---|---|
-| `aeo-research` | `https://aeo.advancelabs.dev/api/mcp/research/mcp` | none. Not bundled in the plugin; add it separately if you want its public research tools |
 | `aeo-toolkit` | `https://aeo.advancelabs.dev/api/mcp/search/mcp` | AEO Toolkit account sign-in. Google, Bing and AI keys are connected once in the account |
 
-Setup for each client is at [advancelabs.dev/mcp](https://advancelabs.dev/mcp).
+The plugin declares this server, so installing the plugin connects it.
 
 > **On "no API keys" claims.** Search Console requires OAuth. Anything promising GSC data with
 > no authentication is either reading an already-authenticated local session or not reading
@@ -101,8 +100,9 @@ Setup for each client is at [advancelabs.dev/mcp](https://advancelabs.dev/mcp).
   Perplexity, so their readings are Perplexity citations, not "AI" in general.
 - **They can't see competitors' Search Console data.** Competitor comparisons use public
   signals (citations, links) only.
-- **They don't change anything remotely.** Every MCP tool is read-only. Code changes happen in
-  your repo, where you can review them.
+- **They don't change your website remotely.** Most MCP tools read. The ones that write are
+  annotated (`readOnlyHint: false`) and change your AEO Toolkit workspace, or ask Bing and
+  IndexNow to recrawl your own URLs. Code changes happen in your repo, where you can review them.
 
 ## Contributing a skill
 
