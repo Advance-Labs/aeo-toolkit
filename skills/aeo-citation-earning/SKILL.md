@@ -1,6 +1,6 @@
 ---
 name: aeo-citation-earning
-description: Earn the off-site mentions and links that make a site more likely to be cited by AI answer engines - find where competitors are cited or linked, turn unlinked brand mentions into links, prospect relevant sites, draft honest outreach, and confirm links went live. Use when someone asks about "backlinks", "link building", "who links to my competitor", "unlinked mentions", "guest post prospects", "digital PR", "how do I get cited by ChatGPT or Perplexity", or "did my link go live". Uses the aeo-research MCP server (find_prospects, find_mentions, extract_contact_info, check_page_history, generate_outreach_email, verify_page_links, find_competitor_link_sources, check_ai_visibility, compare_competitor_visibility).
+description: Earn the off-site mentions and links that make a site more likely to be cited by AI answer engines - find where competitors are cited or linked, turn unlinked brand mentions into links, prospect relevant sites, draft honest outreach, and confirm links went live. Use when someone asks about "backlinks", "link building", "who links to my competitor", "unlinked mentions", "guest post prospects", "digital PR", "how do I get cited by ChatGPT or Perplexity", or "did my link go live". Uses the aeo-toolkit MCP server (find_prospects, find_mentions, extract_contact_info, check_page_history, generate_outreach_email, verify_page_links, find_competitor_link_sources, check_ai_visibility).
 ---
 
 # Earning citations and links off-site
@@ -33,13 +33,14 @@ not use the search budget.
 ## Detect and plan
 
 **1. Baseline.** Choose 5 to 10 prompts a customer would type. Run `check_ai_visibility` for each
-(prompt plus the site URL, plus a Perplexity API key). It reports whether the URL is cited and its
-rank. Note it uses **Perplexity Sonar only**, so it says nothing about ChatGPT or Gemini. One run
-is one sample; answers vary, so run each prompt a few times on different days and record a rate.
+(the prompt and the site's domain). It runs on the answer engines configured for the user's
+AEO Toolkit workspace and reports, per engine, whether the site is cited or mentioned and its
+rank. Quote only the engines it lists. One run is one sample; answers vary, so run each prompt a
+few times on different days and record a rate. Checks draw from the workspace's monthly allowance.
 `discover_ranking_prompts` can suggest prompts for a topic.
 
-**2. Find where rivals are cited.** `compare_competitor_visibility` takes one prompt and 2 or
-more URLs and ranks who is cited. For rivals that are cited, call `find_competitor_link_sources`
+**2. Find where rivals are cited.** Run the same prompts with `get_visibility_report` for each
+rival's domain and compare who is cited across the set. For rivals that are cited, call `find_competitor_link_sources`
 with the competitor URL. Be clear about its limits: it approximates linking pages from free web
 search and brand mentions; it is "not a complete backlink index" and excludes the rival's own
 domain. Treat the list as leads to read, not a full link profile.
@@ -74,8 +75,8 @@ embarrassed to name.
    Respect applicable anti-spam law (for example Canada's CASL, CAN-SPAM, GDPR): identify yourself,
    give a real way to opt out, and stop when asked.
 2. `generate_outreach_email` drafts a short email from contact and context (`fromBrand`, `reason`,
-   `targetUrl`, `notes`). It needs the user's own LLM provider, model and API key, which are
-   request-scoped. Never paste a key you were not given. Always edit the draft: add the specific
+   `targetUrl`, `notes`, `provider`, `model`). It uses the AI provider key the user saved in their
+   AEO Toolkit account; never ask for a key in chat. Always edit the draft: add the specific
    thing you liked on their page, remove flattery, and keep it short. Do not send the draft
    unreviewed, and do not send bulk identical emails.
 3. Offer value, not payment for links. Examples: a correction for a broken or outdated link, an
@@ -109,10 +110,10 @@ embarrassed to name.
 - Burning the daily search budget on broad queries before choosing targets.
 - Counting a nofollow or sponsored link as worthless: it can still send readers and mentions.
   Just do not misreport it as passing ranking credit.
-- Pasting API keys into chat logs or committing them.
+- Asking the user to paste an API key into chat. Keys belong in the AEO Toolkit account settings.
 
 ## Sources
 
 - Google spam policies, link spam: https://developers.google.com/search/docs/essentials/spam-policies (verified 2026-11-13)
 - Google, Qualify outbound links: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links (verified 2026-11-13)
-- Tool contracts and search budget: aeo-research MCP server source (visibility and backlink tools) (read 2026-11-13)
+- Tool contracts and search budget: AEO Toolkit MCP server source (visibility and backlink tools) (read 2026-12-03)

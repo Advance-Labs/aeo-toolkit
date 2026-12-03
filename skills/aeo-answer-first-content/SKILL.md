@@ -1,6 +1,6 @@
 ---
 name: aeo-answer-first-content
-description: Restructure existing pages so an answer engine can lift a clean answer out of them, without wrecking the author's voice. Use when someone asks why ChatGPT, Perplexity or Google AI Overviews don't quote their page, how to write for AI answers, how to structure a post for featured snippets, whether to add FAQ-style or question headings, why a page is flagged as thin, has no headings, has two H1s or skips heading levels, or when an audit fails aeo.question-headings, aeo.answerable-content, aeo.content-extractability, tech.content-not-thin, tech.single-h1 or tech.heading-hierarchy. Uses the aeo-research MCP server if connected; works without it.
+description: Restructure existing pages so an answer engine can lift a clean answer out of them, without wrecking the author's voice. Use when someone asks why ChatGPT, Perplexity or Google AI Overviews don't quote their page, how to write for AI answers, how to structure a post for featured snippets, whether to add FAQ-style or question headings, why a page is flagged as thin, has no headings, has two H1s or skips heading levels, or when an audit fails aeo.question-headings, aeo.answerable-content, aeo.content-extractability, tech.content-not-thin, tech.single-h1 or tech.heading-hierarchy. Uses the aeo-toolkit MCP server if connected; works without it.
 ---
 
 # Answer-first content
@@ -62,8 +62,8 @@ curl -sL https://example.com/guide | grep -oiE '<h[1-6][^>]*>.*?</h[1-6]>' | sed
 
 Look at the heading list the way a reader would. Then read the first paragraph under each heading.
 
-To decide *which* pages deserve this work, use `discover_ranking_prompts` (needs a Perplexity key
-passed to the tool). It returns the prompts people plausibly ask about a topic. Match each prompt
+To decide *which* pages deserve this work, use `discover_ranking_prompts` (`domain`, `topic`; on
+the signed-in `aeo-toolkit` server). It returns the prompts people plausibly ask about a topic. Match each prompt
 to the page that should answer it. A prompt with no page is a content gap, not a formatting problem.
 
 ## Decide
