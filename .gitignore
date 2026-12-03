@@ -45,3 +45,4 @@ apps/chrome-extension/*.zip
 # Vercel
 .vercel
 .env*.local
+.env*
