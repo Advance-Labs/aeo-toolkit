@@ -1,6 +1,6 @@
 {
   "name": "aeo-toolkit",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Answer Engine Optimization: audit a site for AI answer engines, track whether ChatGPT, Perplexity and Gemini cite it, and work its Search Console, GA4 and Bing data.",
   "mcpServers": {
     "research": {
