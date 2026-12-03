@@ -5,6 +5,108 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/docs/aeo-toolkit",
+      "destination": "https://advancelabs.dev/docs/aeo-toolkit",
+      "has": [
+        {
+          "type": "host",
+          "value": "aeo-toolkit-docs.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "via"
+        }
+      ],
+      "permanent": true
+    },
+    {
+      "source": "/docs/aeo-toolkit/:path+",
+      "destination": "https://advancelabs.dev/docs/aeo-toolkit/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "aeo-toolkit-docs.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "via"
+        }
+      ],
+      "permanent": true
+    },
+    {
+      "source": "/aeo-toolkit",
+      "destination": "https://advancelabs.dev/docs/aeo-toolkit",
+      "has": [
+        {
+          "type": "host",
+          "value": "aeo-toolkit-docs.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "via"
+        }
+      ],
+      "permanent": true
+    },
+    {
+      "source": "/aeo-toolkit/:path+",
+      "destination": "https://advancelabs.dev/docs/aeo-toolkit/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "aeo-toolkit-docs.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "via"
+        }
+      ],
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "destination": "https://advancelabs.dev/docs/aeo-toolkit",
+      "has": [
+        {
+          "type": "host",
+          "value": "aeo-toolkit-docs.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "via"
+        }
+      ],
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "destination": "https://advancelabs.dev/docs/aeo-toolkit/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "aeo-toolkit-docs.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "via"
+        }
+      ],
+      "permanent": true
+    },
+    {
       "source": "/aeo-toolkit/:page(self-hosting|deployment|activation)",
       "destination": "/aeo-toolkit/",
       "permanent": true
