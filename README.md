@@ -29,8 +29,13 @@ added these servers by hand with `claude mcp add`, remove those entries to avoid
 
 ## What it sends, and where
 
-Both MCP servers are hosted by Advance Labs at `aeo.advancelabs.dev`. Every tool is **read-only**:
-none of them writes to your site or to any third-party account.
+Both MCP servers are hosted by Advance Labs at `aeo.advancelabs.dev`. Every `research` tool is
+**read-only**. Most `toolkit` tools read too; the ones that write are annotated (`readOnlyHint: false`)
+and only change your own AEO Toolkit workspace (projects, tracked keywords, crawls, reports and share
+links, saved visibility checks, link and traffic refreshes), except two that act for you outside it:
+asking IndexNow or Bing to recrawl URLs on your own site. Removing keywords, revoking a share link and
+replacing the AI-crawler collector key are marked destructive. No tool changes your website or your
+Google or Bing account settings.
 
 | Server | Auth | What a call sends | What it does with it |
 |---|---|---|---|
