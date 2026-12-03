@@ -51,7 +51,7 @@ With the MCP servers:
 1. `analyze_website_aeo` for the rule results and affected URLs.
 2. `list_gsc_sites`, then `gsc_url_inspect` for **definitive Google status** (up to 25 URLs per
    call, about 2,000 inspections per property per day). It returns verdict, coverageState,
-   lastCrawlTime, googleCanonical and userCanonical. It is read-only: Google offers no API to
+   lastCrawlTime, googleCanonical and userCanonical. It only inspects: Google offers no API to
    request indexing. Compare `googleCanonical` with `userCanonical`; if Google chose a
    different canonical than you declared, that is the finding.
 3. For Bing, `bing_index_health` (crawl stats, issues, URL-submission quota, single-URL status

@@ -17,8 +17,8 @@ isn't ChatGPT citing my site", "add Organization schema", "is GPTBot blocked").
 /plugin install aeo-toolkit --marketplace Advance-Labs/aeo-toolkit
 ```
 
-The `toolkit` server asks you to sign in to your AEO Toolkit account on first use (`/mcp` → Authenticate). Connect Google and Bing on your project in the AEO Toolkit dashboard, and save AI provider keys under Settings; the server uses them, so you never paste a key into chat. If you previously
-added this server by hand with `claude mcp add`, remove those entries to avoid duplicate tools.
+The `toolkit` server asks you to sign in to your AEO Toolkit account on first use (`/mcp` → Authenticate). Connect Google and Bing on your project in the AEO Toolkit dashboard, and save AI provider keys under Settings; the server uses them, so you never paste a key into chat. If you already
+connected the AEO Toolkit connector another way, disconnect it to avoid duplicate tools.
 
 ## What it contains
 
@@ -39,7 +39,7 @@ Google or Bing account settings.
 
 | Server | Auth | What a call sends | What it does with it |
 |---|---|---|---|
-| `toolkit` | AEO Toolkit account (OAuth) | the Search Console, GA4 or Bing property and the report you ask for; visibility prompts and a domain; backlink research targets | Reads reporting data from Google Search Console, GA4 and Bing Webmaster Tools with read-only scopes, using the Google connection and Bing key on your AEO Toolkit project. Visibility checks run against the AI engines the dashboard uses and are saved to your workspace. Backlink research searches the web (Brave Search) and the Common Crawl index, fetches public pages to find mentions, link prospects and contact details published on the target's own site, and reads page history from the Wayback Machine; `generate_outreach_email` uses the AI provider key saved in your account. Google tokens, Bing keys and AI provider keys are stored encrypted in your account; reporting data is fetched on request and not kept in our database. |
+| `toolkit` | AEO Toolkit account (OAuth) | the Search Console, GA4 or Bing property and the report you ask for; visibility prompts and a domain; backlink research targets | Reads reporting data from Google Search Console, GA4 and Bing Webmaster Tools, using the Google connection and Bing key on your AEO Toolkit project. Visibility checks run against the AI engines the dashboard uses and are saved to your workspace. Backlink research searches the web (Brave Search) and the Common Crawl index, fetches public pages to find mentions, link prospects and contact details published on the target's own site, and reads page history from the Wayback Machine; `generate_outreach_email` uses the AI provider key saved in your account. Google tokens, Bing keys and AI provider keys are stored encrypted in your account; reporting data is fetched on request and not kept in our database. |
 
 The skills themselves send nothing anywhere. Without the MCP server they fall back to local checks
 (`curl`, view-source) described in each skill's **Detect** step.
