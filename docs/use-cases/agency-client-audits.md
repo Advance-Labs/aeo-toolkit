@@ -30,7 +30,7 @@ Find what stops each client's site from being read and quoted by answer engines.
 3. Run the hosted audit on the same URL when you need the full 44-check report. Keep the per-rule result as your baseline.
 4. Install the plugin so the agent has the skills: `/plugin install aeo-toolkit --marketplace Advance-Labs/aeo-toolkit`. Ask it to "do AEO on" the client site. The `aeo` skill orders the work and routes each failing rule to its owning skill.
 5. Ship the fixes. Re-run `analyze_website_aeo` and the hosted audit after each batch.
-6. Add the client's buyer questions to a project in the dashboard. It asks each question of Perplexity, GPT with live web search and Gemini on a schedule, and records whether the client is named.
+6. Add the client's buyer questions to a project in the dashboard. It asks each question of Perplexity, GPT and Claude with live web search, and Gemini, on a schedule, and records whether the client is named.
 7. On the Agency plan, the pricing page lists white-label client reports, shareable as a link or a PDF, and prospect workspaces for one-off snapshots when you pitch a new client. Check the page for current limits before you promise a client anything.
 
 ## What you get

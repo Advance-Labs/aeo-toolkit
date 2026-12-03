@@ -54,9 +54,9 @@ customers type ("best HVAC in London Ontario"), then reads the answer:
 
 Each check is one timestamped row. Diffing the history yields the before and after.
 
-**Engines:** Perplexity, GPT and Gemini, plus Google AI Overviews and Google AI Mode. GPT and Gemini
-answer through a Perplexity web-search tool, so they are not the consumer apps. Claude is not
-measured as an engine. Each row records which engine answered.
+**Engines:** Perplexity, GPT, Gemini and Claude, plus Google AI Overviews and Google AI Mode. GPT and
+Gemini answer through a Perplexity web-search tool and Claude through Anthropic's own web search, so
+they are not the consumer apps. Each row records which engine answered.
 
 **Cadence:** a scheduled run (weekly on Free, daily on Pro and Agency), plus ad-hoc runs for
 backfills and reports.

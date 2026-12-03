@@ -40,18 +40,17 @@ Two details change how you read these.
 | Perplexity | Perplexity's own search answer |
 | GPT | A GPT model that is given a Perplexity web-search tool |
 | Gemini | A Gemini model that is given a Perplexity web-search tool |
+| Claude | A Claude model that is given Anthropic's own web-search tool, the same search the Claude app uses |
 | Google AI Overviews | Google's AI summary at the top of search results |
 | Google AI Mode | Google's AI Mode answer |
 
-GPT and Gemini are not the ChatGPT and Gemini apps. Each one is a model run through an API, with a search tool to look up live pages before it answers. The number tells you whether that model names you when it has search results in front of it. It does not tell you what a person sees in the consumer app.
-
-Claude is not measured as an engine.
+GPT, Gemini and Claude are not the ChatGPT, Gemini and Claude apps. Each one is a model run through an API, with a search tool to look up live pages before it answers. The number tells you whether that model names you when it has search results in front of it. It does not tell you what a person sees in the consumer app.
 
 Which engines run on your workspace can change. The Visibility page shows the ones that answered. The filter at the top narrows every number on the page to one engine.
 
 ## One answer per question, per engine, per run
 
-Each run asks every active question once on every engine. One question on three engines is three answers.
+Each run asks every active question once on every engine. One question on four engines is four answers.
 
 Answers vary from one run to the next. Ask the same question twice and the engine may name different brands. So one run is a sample, not a fact. A move of a few points between two runs can be noise.
 
