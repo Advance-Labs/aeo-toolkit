@@ -57,7 +57,11 @@ export function registerAiVisibilityTools(server: McpServer, deps: ToolDeps = de
         `AEO analysis for ${url}\n` +
         `Overall: ${s.overall}/100 (grade ${s.grade}) · AEO category: ${s.aeoCategoryScore ?? 'n/a'}\n` +
         `Pages crawled: ${result.pagesCrawled} · Critical issues: ${s.criticalCount}\n` +
-        `Top fixes: ${s.topFixes.map((f) => f.title).join('; ') || 'none'}`;
+        `Top fixes: ${
+          s.topFixes
+            .map((f) => (f.affectedUrls?.length ? `${f.title} (${f.affectedUrls.join(', ')})` : f.title))
+            .join('; ') || 'none'
+        }`;
       return ok(text, result as unknown as Record<string, unknown>);
     },
   });

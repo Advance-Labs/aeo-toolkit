@@ -80,10 +80,14 @@ describe('listGscSites', () => {
 });
 
 describe('listGa4Properties', () => {
-  it('notes the upstream stub when empty', async () => {
+  // The listing is live (Admin API accountSummaries), so an empty result is a fact about the
+  // connected account. This test used to pin a "stub" note that had stopped being true.
+  it('says the account has no GA4 access when the list is empty, not that listing is stubbed', async () => {
     const { ctx } = makeCtx({});
     const res = await listGa4Properties(ctx);
-    expect(res.content[0]?.text).toContain('stub');
+    const text = res.content[0]?.text ?? '';
+    expect(text).toContain('no access to any GA4 property');
+    expect(text).not.toContain('stub');
   });
 });
 

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s — AEO Toolkit',
   },
   description:
-    'Audit, optimize, and track your visibility across AI answer engines. Technical SEO + AEO audits, E-E-A-T scoring, llms.txt generation, GA4/GSC chat, and a 3D backlink graph — one console.',
+    'Audit, optimize, and track visibility across AI answer engines: AEO and technical SEO audits, E-E-A-T scoring, llms.txt, GA4/GSC chat, and a backlink graph.',
   applicationName: 'AEO Toolkit',
   keywords: [
     'answer engine optimization',

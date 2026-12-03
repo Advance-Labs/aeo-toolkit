@@ -50,6 +50,63 @@ export async function detectSiteFiles(
   return presence;
 }
 
+// `<link ...>` tags and their rel/href attributes, in any attribute order. Regex rather than a
+// parse tree for the same reason as links.ts: the crawler takes no html-parser dependency.
+const LINK_TAG_RE = /<link\b[^>]*>/gi;
+const REL_ATTR_RE = /\brel\s*=\s*("([^"]*)"|'([^']*)'|([^\s"'>]+))/i;
+const HREF_ATTR_RE = /\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s"'>]+))/i;
+
+function attrValue(tag: string, re: RegExp): string | undefined {
+  const match = re.exec(tag);
+  return (match?.[2] ?? match?.[3] ?? match?.[4])?.trim();
+}
+
+/**
+ * The first icon a page declares — a `<link>` whose `rel` tokens include `icon` (so "shortcut
+ * icon" too) or `apple-touch-icon` — resolved against `pageUrl`. Returns http(s) and `data:`
+ * URLs; anything else, or no declared icon, is `undefined`.
+ */
+export function declaredIconHref(html: string, pageUrl: Url): Url | undefined {
+  for (const [tag] of html.matchAll(LINK_TAG_RE)) {
+    const rel = attrValue(tag, REL_ATTR_RE);
+    if (rel === undefined) continue;
+    const tokens = rel.toLowerCase().split(/\s+/);
+    if (!tokens.includes('icon') && !tokens.includes('apple-touch-icon')) continue;
+    const href = attrValue(tag, HREF_ATTR_RE);
+    if (href === undefined || href.length === 0) continue;
+    try {
+      const resolved = new URL(href, pageUrl);
+      if (['http:', 'https:', 'data:'].includes(resolved.protocol)) return resolved.href;
+    } catch {
+      // Unparseable href: try the next declared icon.
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Whether the icon a page DECLARES actually resolves.
+ *
+ * `/favicon.ico` is only the legacy fallback location. Most modern sites declare a PNG or SVG
+ * with `<link rel="icon">` and never serve the .ico, so probing the root path alone reported
+ * "no favicon" for them (advancelabs.dev, 2026-09-10). An inline `data:` icon needs no request.
+ */
+export async function detectDeclaredFavicon(
+  html: string,
+  pageUrl: Url,
+  opts: DetectSiteFilesOptions = {},
+): Promise<boolean> {
+  const href = declaredIconHref(html, pageUrl);
+  if (href === undefined) return false;
+  if (href.startsWith('data:')) return true;
+  return probe(
+    href,
+    opts.fetcher,
+    opts.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS,
+    opts.userAgent ?? DEFAULT_USER_AGENT,
+  );
+}
+
 /**
  * Whether a 2xx response is actually the requested file rather than an HTML page.
  *

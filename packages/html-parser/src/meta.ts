@@ -73,6 +73,18 @@ export function extractMeta($: CheerioAPI, pageUrl: string): MetaTags {
 
   const lang = clean($('html').first().attr('lang'));
 
+  // `rel` is a space-separated token list ("shortcut icon" is common), so match the `icon`
+  // token rather than the whole attribute. `apple-touch-icon` is a single token of its own.
+  let iconHref: string | undefined;
+  $('link[rel][href]').each((_, el) => {
+    if (iconHref !== undefined) return;
+    const tokens = ($(el).attr('rel') ?? '').toLowerCase().split(/\s+/);
+    if (tokens.includes('icon') || tokens.includes('apple-touch-icon')) {
+      iconHref = clean($(el).attr('href'));
+    }
+  });
+  const icon = iconHref !== undefined ? resolveUrl(iconHref, pageUrl) : undefined;
+
   return {
     title,
     titleLength: title?.length ?? 0,
@@ -84,6 +96,7 @@ export function extractMeta($: CheerioAPI, pageUrl: string): MetaTags {
     charset,
     lang,
     themeColor: metaByName($, 'theme-color'),
+    icon,
   };
 }
 

@@ -10,13 +10,14 @@ const TOOLS = [
   { href: '/tools/graph', label: 'Backlink Graph' },
 ];
 
-// Point humans at the `/mcp` connection page (anchored to each server). The machine endpoints
-// live at `/api/mcp/<slug>/mcp` and are for MCP clients only; the bare `/api/mcp/<slug>` always
-// 404s, which is mcp-handler's own response and not a routing fault.
+// Point humans at the `/mcp` connection page (anchored to each server), via its /tools/mcp alias
+// so the link also resolves when this footer is served through advancelabs.dev. The machine
+// endpoints live at `/api/mcp/<slug>/mcp` and are for MCP clients only; the bare
+// `/api/mcp/<slug>` always 404s, which is mcp-handler's own response and not a routing fault.
 const RESOURCES = [
-  { href: '/mcp#ai-visibility', label: 'AI Visibility MCP' },
-  { href: '/mcp#search', label: 'Search MCP' },
-  { href: '/mcp#backlink', label: 'Backlink MCP' },
+  { href: '/tools/mcp#ai-visibility', label: 'AI Visibility MCP' },
+  { href: '/tools/mcp#search', label: 'Search MCP' },
+  { href: '/tools/mcp#backlink', label: 'Backlink MCP' },
 ];
 
 export function Footer(): React.ReactElement {
@@ -42,7 +43,7 @@ export function Footer(): React.ReactElement {
           <FooterCol
             title="Company"
             links={[
-              { href: '/about', label: 'About' },
+              { href: '/tools/about', label: 'About' },
               { href: 'https://github.com/Advance-Labs', label: 'GitHub' },
               { href: 'https://advancelabs.dev', label: 'Advance Labs' },
             ]}

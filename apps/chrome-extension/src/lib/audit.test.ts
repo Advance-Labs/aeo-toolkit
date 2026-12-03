@@ -118,6 +118,22 @@ describe('buildSinglePageContext', () => {
   });
 });
 
+describe('buildSinglePageContext — favicon', () => {
+  it('counts an icon the live DOM declares even when /favicon.ico is absent', () => {
+    parseHtmlMock.mockImplementation((_h, u) => ({
+      ...fakeParsed(u),
+      meta: { titleLength: 0, descriptionLength: 0, icon: 'https://example.com/MoonAinBLs.png' },
+    }));
+    const { ctx } = buildSinglePageContext({
+      pageUrl: 'https://example.com/page',
+      html: '<html></html>',
+      startedAtMs: Date.now(),
+      siteFiles: siteFiles(),
+    });
+    expect(ctx.crawl.filePresence.favicon).toBe(true);
+  });
+});
+
 describe('runAudit', () => {
   it('runs buildAuditReport and returns a payload mirroring the fetched files', async () => {
     const report: AuditReport = {

@@ -24,6 +24,28 @@ function fakeSite(routes: Record<string, () => Response>): {
   return { fetcher, fetched };
 }
 
+describe('crawl — favicon fallback', () => {
+  const opts = { maxPages: 1, followSitemap: false, respectRobotsTxt: false, delay: instantDelay };
+  const rootWithIcon = (): Response =>
+    htmlResponse('<html><head><link rel="icon" href="/MoonAinBLs.png"></head><body></body></html>');
+
+  it('reports a favicon when /favicon.ico 404s but the root declares one that resolves', async () => {
+    const { fetcher } = fakeSite({
+      'https://example.com/': rootWithIcon,
+      'https://example.com/MoonAinBLs.png': () =>
+        makeResponse({ status: 200, headers: { 'content-type': 'image/png' } }),
+    });
+    const result = await crawl('https://example.com/', { ...opts, fetcher });
+    expect(result.filePresence.favicon).toBe(true);
+  });
+
+  it('stays false when the declared icon does not resolve either', async () => {
+    const { fetcher } = fakeSite({ 'https://example.com/': rootWithIcon });
+    const result = await crawl('https://example.com/', { ...opts, fetcher });
+    expect(result.filePresence.favicon).toBe(false);
+  });
+});
+
 describe('crawl', () => {
   it('follows links via BFS and respects the maxPages cap', async () => {
     const { fetcher, fetched } = fakeSite({

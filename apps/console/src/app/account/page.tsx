@@ -315,7 +315,7 @@ export default async function AccountPage(): Promise<JSX.Element> {
         ) : null}
 
         <p className="text-center text-xs leading-relaxed text-slate-500">
-          See all plans on the <a href="/pricing" className="text-brand-cyan hover:underline">pricing page</a>.
+          See all plans on the <a href="/tools/pricing" className="text-brand-cyan hover:underline">pricing page</a>.
         </p>
       </div>
     </Section>

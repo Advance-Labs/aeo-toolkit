@@ -49,7 +49,7 @@ const v2Serif = Instrument_Serif({
 export const metadata: Metadata = {
   title: 'AEO Toolkit — Get cited by ChatGPT, Claude & Perplexity',
   description:
-    'Audit, optimize, and track your visibility across AI answer engines. Technical SEO + AEO scoring, E-E-A-T scanning, llms.txt generation, GA4/GSC chat, and a 3D backlink graph — one free console.',
+    'Free AEO toolkit: audit AI-search readiness, score E-E-A-T, generate llms.txt, chat with GA4 and Search Console data, and map your backlinks in 3D.',
   alternates: { canonical: publicUrl('/') },
 };
 

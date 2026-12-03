@@ -5,20 +5,23 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import {
   ORG_LEGAL_NAME,
   ORG_NAME,
+  PUBLIC_ORIGIN,
   SITE_NAME,
-  SITE_URL,
-  absolute,
   breadcrumbSchema,
   organizationSchema,
+  publicUrl,
   websiteSchema,
 } from '@/lib/seo';
 import type { Crumb } from '@/lib/seo';
 
 const PAGE_PATH = '/about';
-const PAGE_URL = absolute(PAGE_PATH);
-const SITE_ORIGIN = SITE_URL.replace(/\/$/, '');
-const ORG_ID = `${SITE_ORIGIN}/#organization`;
-const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+// Canonical home is advancelabs.dev/tools/about (MIRRORED_PAGES in lib/seo.ts).
+const PAGE_URL = publicUrl(PAGE_PATH);
+// Both ids must match the nodes organizationSchema() and websiteSchema() emit. They were keyed
+// to this subdomain, so this page pointed at an Organization and a WebSite that did not exist:
+// the entity split the audit's own organization-id rule flags.
+const ORG_ID = `${PUBLIC_ORIGIN}/#organization`;
+const WEBSITE_ID = `${publicUrl('/')}#website`;
 
 const PAGE_DESCRIPTION =
   'Advance Labs is a Canadian software studio that builds open tools for AI search — the team behind the AEO Toolkit and Cartrix.';
@@ -36,9 +39,10 @@ const TRAIL: ReadonlyArray<Crumb> = [
  * supplies both `og:image` and `twitter:image`, so no `images` are set here.
  */
 export const metadata: Metadata = {
-  title: 'About Advance Labs — The studio behind AEO Toolkit',
+  // 40 chars + the layout's " — AEO Toolkit" = 54; the old title rendered at 63.
+  title: 'About Advance Labs, the studio behind it',
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_PATH },
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,

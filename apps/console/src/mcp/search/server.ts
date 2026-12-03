@@ -80,7 +80,7 @@ export function registerSearchTools(server: McpServer, ctx: ToolContext): void {
     title: 'List GA4 properties',
     description:
       'List the Google Analytics 4 properties the connected account can access. ' +
-      'Returns {propertyId, displayName}[]. (GA4 Admin listing is currently stubbed upstream.)',
+      'Returns {propertyId, displayName}[]. An empty list means the account has no GA4 access.',
     inputSchema: emptyShape,
     handler: () => listGa4Properties(ctx),
   });

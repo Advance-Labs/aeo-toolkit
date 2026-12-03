@@ -8,7 +8,14 @@
  * structure (lists, decent word count). All accessors are defensive.
  */
 import type { Rule, ScoringContext } from '@advance-labs/types';
-import { isSingleRootPage, KEY_AI_BOTS, firstStructured, meanOverPages, normalizeUrl } from './context-utils.js';
+import {
+  hasArticleCandidate,
+  isSingleRootPage,
+  KEY_AI_BOTS,
+  firstStructured,
+  meanOverPages,
+  normalizeUrl,
+} from './context-utils.js';
 
 const ANSWERABLE_MIN_WORDS = 300;
 
@@ -109,7 +116,9 @@ export const aeoRules: Rule[] = [
     weight: 5,
     // A homepage is not an article. Marking one up as `Article` to satisfy this rule would
     // be actively misleading markup, so the rule does not apply there. See ADV-175.
-    appliesTo: (ctx) => !isSingleRootPage(ctx),
+    // The same is true of a crawl containing no article-like page at all (a service site's
+    // home, services and about pages), so it waits until one is present. See hasArticleCandidate.
+    appliesTo: (ctx) => !isSingleRootPage(ctx) && hasArticleCandidate(ctx),
     title: 'Article and author schema are present',
     description: 'Article + Person markup attributes content for E-E-A-T and citation.',
     recommendation: 'Add Article JSON-LD with an author of type Person.',

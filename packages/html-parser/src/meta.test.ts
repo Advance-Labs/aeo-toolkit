@@ -3,6 +3,25 @@ import { describe, expect, it } from 'vitest';
 import { extractMeta, extractOpenGraph, extractTwitter } from './index.js';
 import { FIXTURE_URL, RICH_PAGE_HTML, SPARSE_PAGE_HTML } from './fixtures.js';
 
+describe('extractMeta — declared icon', () => {
+  it('resolves the first declared icon, matching the rel token rather than the whole value', () => {
+    const html =
+      '<html><head><link rel="stylesheet" href="/a.css">' +
+      '<link rel="shortcut icon" href="/MoonAinBLs.png"><link rel="icon" href="/second.svg">' +
+      '</head><body></body></html>';
+    expect(extractMeta(html, FIXTURE_URL).icon).toBe(new URL('/MoonAinBLs.png', FIXTURE_URL).href);
+  });
+
+  it('accepts apple-touch-icon on its own', () => {
+    const html = '<html><head><link rel="apple-touch-icon" href="/touch.png"></head></html>';
+    expect(extractMeta(html, FIXTURE_URL).icon).toBe(new URL('/touch.png', FIXTURE_URL).href);
+  });
+
+  it('is undefined when the page declares no icon', () => {
+    expect(extractMeta(SPARSE_PAGE_HTML, FIXTURE_URL).icon).toBeUndefined();
+  });
+});
+
 describe('extractMeta', () => {
   it('extracts title/description with lengths, canonical, robots, viewport, charset, lang, themeColor on a rich page', () => {
     const meta = extractMeta(RICH_PAGE_HTML, FIXTURE_URL);

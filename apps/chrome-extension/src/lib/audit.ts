@@ -77,7 +77,9 @@ export function buildSinglePageContext(input: BuildContextInput): {
     sitemapXml: siteFiles.sitemapXml.exists,
     llmsTxt: siteFiles.llmsTxt.exists,
     llmsFullTxt: siteFiles.llmsFullTxt.exists,
-    favicon: siteFiles.favicon.exists,
+    // The live DOM has already loaded any icon it declares, so a `<link rel="icon">` counts
+    // even when the legacy /favicon.ico path 404s, which the HEAD probe alone got wrong.
+    favicon: siteFiles.favicon.exists || parsed.meta.icon !== undefined,
   };
 
   const nowIso = new Date().toISOString();

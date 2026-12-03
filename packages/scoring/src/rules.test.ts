@@ -31,6 +31,54 @@ describe('published rule counts', () => {
   });
 });
 
+describe('aeo.article-author-schema applicability', () => {
+  const ARTICLE_RULE = 'aeo.article-author-schema';
+  const articleFinding = async (ctx: ReturnType<typeof goodContext>) => {
+    const { categories } = await runRules(ctx, aeoRules);
+    return categories.flatMap((c) => c.findings).find((f) => f.id === ARTICLE_RULE);
+  };
+  /** goodContext minus its /blog/ page and without Article/Person markup: a service site. */
+  const serviceSite = (): ReturnType<typeof goodContext> => {
+    const ctx = goodContext();
+    const notBlog = (url: string): boolean => !url.includes('/blog/');
+    return {
+      ...ctx,
+      crawl: { ...ctx.crawl, pages: ctx.crawl.pages.filter((p) => notBlog(p.url)) },
+      pages: ctx.pages.filter((p) => notBlog(p.url)),
+      structuredData: ctx.structuredData.map((r) => ({ ...r, hasArticle: false, hasPerson: false })),
+    };
+  };
+
+  it('still applies and passes on a site with articles marked up correctly', async () => {
+    expect((await articleFinding(goodContext()))?.passed).toBe(true);
+  });
+
+  it('does not apply to a crawl with no article-like page (home, about, contact...)', async () => {
+    // advancelabs.dev's first ten sitemap URLs: no page there is an article, yet the rule told
+    // the site to add Article markup to them — the misleading-markup case ADV-175 excludes.
+    expect(await articleFinding(serviceSite())).toBeUndefined();
+  });
+
+  it('applies and fails once a /blog/<slug> page is present without Article markup', async () => {
+    const ctx = goodContext();
+    const unmarked = {
+      ...ctx,
+      structuredData: ctx.structuredData.map((r) => ({ ...r, hasArticle: false })),
+    };
+    expect((await articleFinding(unmarked))?.passed).toBe(false);
+  });
+
+  it('applies when a page declares og:type=article, whatever its URL', async () => {
+    const ctx = serviceSite();
+    const [first, ...rest] = ctx.pages;
+    const withArticle = {
+      ...ctx,
+      pages: first ? [{ ...first, openGraph: { ...first.openGraph, type: 'article' } }, ...rest] : rest,
+    };
+    expect((await articleFinding(withArticle))?.passed).toBe(false);
+  });
+});
+
 describe('technicalSeoRules', () => {
   it('ships 20+ rules with unique ids across the expected categories', () => {
     expect(technicalSeoRules.length).toBeGreaterThanOrEqual(20);

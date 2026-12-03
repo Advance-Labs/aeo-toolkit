@@ -11,7 +11,7 @@ import { type Fetcher, resolveFetcher } from './fetcher.js';
 import { fetchResource } from './fetch-resource.js';
 import { parseRobotsTxt, emptyRobotsTxt } from './robots.js';
 import { parseSitemapDocument } from './sitemap.js';
-import { detectSiteFiles } from './site-files.js';
+import { detectDeclaredFavicon, detectSiteFiles } from './site-files.js';
 import { extractLinks, hostOf, sameOrigin, sameRegistrableSite } from './links.js';
 import { PerHostRateLimiter } from './rate-limit.js';
 import {
@@ -124,13 +124,27 @@ export async function crawl(rootUrl: Url, opts: CrawlRuntimeOptions): Promise<Cr
     }
   }
 
+  // --- 5. Favicon fallback: /favicon.ico is only the legacy location. When it is absent, check
+  // the icon the root page declares, which is what browsers and search results actually use. ---
+  let favicon = filePresence.favicon;
+  if (!favicon) {
+    const root = pages.find((p) => p.ok && isHtml(p.contentType) && Boolean(p.body));
+    if (root?.body) {
+      favicon = await detectDeclaredFavicon(root.body, root.finalUrl, {
+        fetcher,
+        requestTimeoutMs,
+        userAgent,
+      });
+    }
+  }
+
   return {
     rootUrl,
     https,
     pages,
     sitemap,
     robots,
-    filePresence,
+    filePresence: { ...filePresence, favicon },
     startedAt,
     finishedAt: new Date().toISOString(),
     pageCount: pages.length,

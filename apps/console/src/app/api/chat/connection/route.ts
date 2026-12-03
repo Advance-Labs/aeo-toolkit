@@ -2,8 +2,9 @@
  * GET /api/chat/connection — report whether the current browser session is connected to Google, and
  * if so, list the GSC sites and GA4 properties the token can access for the pickers.
  *
- * GA4 property listing is a stub in `@advance-labs/google-api` (returns `[]` until the Admin API is wired),
- * so the UI falls back to manual property-id entry. GSC `listSites()` is live. Node runtime only.
+ * Both listings are live: GA4 via the Admin API `accountSummaries`, GSC via `listSites()`. An empty
+ * GA4 list means the connected account has no GA4 property access, not a missing integration.
+ * Node runtime only.
  */
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';

@@ -16,9 +16,11 @@ const NAV = [
   { href: '/tools/llms-txt', label: 'llms.txt' },
   { href: '/tools/chat', label: 'GA4 + GSC' },
   { href: '/tools/graph', label: 'Graph' },
-  { href: '/mcp', label: 'MCP' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/about', label: 'About' },
+  // Under /tools/* so the links resolve on BOTH hosts: here via the rewrite in next.config.mjs,
+  // on advancelabs.dev via its /tools/:path* proxy. A bare /mcp or /pricing 404s there.
+  { href: '/tools/mcp', label: 'MCP' },
+  { href: '/tools/pricing', label: 'Pricing' },
+  { href: '/tools/about', label: 'About' },
 ];
 
 export function Header(): React.ReactElement {

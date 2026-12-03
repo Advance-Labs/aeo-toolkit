@@ -16,10 +16,9 @@ import { BILLING_ENABLED } from '@/lib/billing/stripe';
 import { getSession } from '@/lib/auth/server';
 import {
   SITE_NAME,
-  SITE_URL,
-  absolute,
   breadcrumbSchema,
   organizationSchema,
+  publicUrl,
   websiteSchema,
 } from '@/lib/seo';
 import type { Crumb } from '@/lib/seo';
@@ -30,12 +29,13 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const PAGE_PATH = '/pricing';
-const PAGE_URL = absolute(PAGE_PATH);
-const SITE_ORIGIN = SITE_URL.replace(/\/$/, '');
-const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+// Canonical home is advancelabs.dev/tools/pricing (MIRRORED_PAGES in lib/seo.ts).
+const PAGE_URL = publicUrl(PAGE_PATH);
+// Must match the node websiteSchema() emits, which is keyed to the public toolkit home.
+const WEBSITE_ID = `${publicUrl('/')}#website`;
 
 const PAGE_DESCRIPTION =
-  'Simple, transparent pricing for the AEO Toolkit. Every tool is free to start — upgrade for higher monthly limits and MCP access for Claude, Cursor, and other AI clients.';
+  'AEO Toolkit pricing: every tool is free to start. Upgrade for higher monthly limits and MCP access for Claude, Cursor, and other AI clients.';
 
 /** Visible breadcrumb trail (Home › Pricing) — mirrored 1:1 into BreadcrumbList JSON-LD. */
 const TRAIL: ReadonlyArray<Crumb> = [
@@ -56,7 +56,7 @@ const SELF_SERVE_PLANS = PLAN_ORDER.filter((id) => id !== 'managed');
 export const metadata: Metadata = {
   title: 'Pricing — Free to start, upgrade for more',
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_PATH },
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,

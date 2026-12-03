@@ -14,6 +14,12 @@ export interface MetaTags {
   charset?: string;
   lang?: string;
   themeColor?: string;
+  /**
+   * The first icon the page declares via `<link rel="icon">` (or `apple-touch-icon`), resolved.
+   * This is the favicon browsers and search results actually use; `/favicon.ico` is only the
+   * legacy fallback location, and many sites never serve it.
+   */
+  icon?: Url;
 }
 
 export interface OpenGraph {

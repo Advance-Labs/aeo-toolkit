@@ -1,7 +1,60 @@
 import { describe, it, expect } from 'vitest';
-import { detectSiteFiles } from './site-files.js';
+import { declaredIconHref, detectDeclaredFavicon, detectSiteFiles } from './site-files.js';
 import { makeFetcher, makeResponse } from './test-helpers.js';
 import type { Fetcher } from './fetcher.js';
+
+describe('declaredIconHref', () => {
+  const page = 'https://example.com/guides/x';
+
+  it('finds an icon by rel token in either attribute order and resolves it', () => {
+    expect(declaredIconHref('<link href="/i.png" rel="shortcut icon">', page)).toBe(
+      'https://example.com/i.png',
+    );
+    expect(declaredIconHref("<link rel='apple-touch-icon' href='t.png'>", page)).toBe(
+      'https://example.com/guides/t.png',
+    );
+  });
+
+  it('ignores non-icon links and returns undefined when nothing is declared', () => {
+    expect(declaredIconHref('<link rel="stylesheet" href="/a.css">', page)).toBeUndefined();
+    expect(declaredIconHref('<html><head></head></html>', page)).toBeUndefined();
+  });
+});
+
+describe('detectDeclaredFavicon', () => {
+  const page = 'https://example.com/';
+  const html = '<head><link rel="icon" href="/MoonAinBLs.png"/></head>';
+
+  it('is true when the declared icon resolves, with no /favicon.ico involved', async () => {
+    // The advancelabs.dev case: /favicon.ico 404s, but the page declares a PNG that serves.
+    const { fetcher } = makeFetcher({
+      'https://example.com/MoonAinBLs.png': { status: 200, headers: { 'content-type': 'image/png' } },
+    });
+    await expect(detectDeclaredFavicon(html, page, { fetcher })).resolves.toBe(true);
+  });
+
+  it('is false when the declared icon 404s or is really an HTML page', async () => {
+    const missing = makeFetcher({});
+    await expect(detectDeclaredFavicon(html, page, { fetcher: missing.fetcher })).resolves.toBe(false);
+    const spa = makeFetcher({
+      'https://example.com/MoonAinBLs.png': { status: 200, headers: { 'content-type': 'text/html' } },
+    });
+    await expect(detectDeclaredFavicon(html, page, { fetcher: spa.fetcher })).resolves.toBe(false);
+  });
+
+  it('treats an inline data: icon as present without making a request', async () => {
+    const { fetcher, calls } = makeFetcher({});
+    const inline = '<link rel="icon" href="data:image/svg+xml,%3Csvg%3E%3C/svg%3E">';
+    await expect(detectDeclaredFavicon(inline, page, { fetcher })).resolves.toBe(true);
+    expect(calls).toHaveLength(0);
+  });
+
+  it('is false, with no request, when the page declares no icon', async () => {
+    const { fetcher, calls } = makeFetcher({});
+    await expect(detectDeclaredFavicon('<head></head>', page, { fetcher })).resolves.toBe(false);
+    expect(calls).toHaveLength(0);
+  });
+});
 
 describe('detectSiteFiles', () => {
   it('reports presence per file based on HEAD 2xx responses', async () => {

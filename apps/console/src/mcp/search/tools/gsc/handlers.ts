@@ -30,14 +30,17 @@ import type {
   GscDecayInput,
 } from './schemas.js';
 
-/** `list_ga4_properties()` — GA4 Admin listing (currently a stub in @advance-labs/google-api). */
+/** `list_ga4_properties()` — live GA4 Admin `accountSummaries` listing. */
 export async function listGa4Properties(ctx: ToolContext): Promise<ToolResult> {
   const ga4 = await ga4For(ctx);
   const properties = await ga4.listProperties();
+  // The listing is live, so an empty result is a real answer about the connected account, not a
+  // missing integration. (A missing analytics scope surfaces as a 403 error, never as [].)
   const note =
     properties.length === 0
-      ? 'No properties returned. NOTE: GA4 Admin listing is a stub in @advance-labs/google-api ' +
-        '(0.1.0); pass an explicit propertyId to ga4_run_report meanwhile.'
+      ? 'No GA4 properties returned: the connected Google account has no access to any GA4 ' +
+        'property. Connect the account that owns the property, or pass an explicit propertyId ' +
+        'to ga4_run_report.'
       : `Found ${properties.length} GA4 properties.`;
   return jsonResult(note, { properties });
 }

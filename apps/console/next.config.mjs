@@ -41,6 +41,17 @@ export default {
       },
     ];
   },
+  // /about, /mcp and /pricing also answer under /tools/*. advancelabs.dev proxies /tools/:path*
+  // here, so these aliases are what let it serve them as first-party URLs; the pages canonical
+  // to that copy (MIRRORED_PAGES in src/lib/seo.ts). The console has no /tools/[slug] route, so
+  // plain afterFiles rewrites cannot be shadowed by a page. Keep in sync with MIRRORED_PAGES.
+  async rewrites() {
+    return [
+      { source: '/tools/about', destination: '/about' },
+      { source: '/tools/mcp', destination: '/mcp' },
+      { source: '/tools/pricing', destination: '/pricing' },
+    ];
+  },
   // Lint runs as its own Turbo task (`pnpm lint`); don't duplicate it during the build.
   eslint: { ignoreDuringBuilds: true },
   // We're an app inside a pnpm workspace. Point output file tracing at the monorepo root so Next's

@@ -41,12 +41,23 @@ export function absolute(path: string): string {
 }
 
 /**
+ * Console pages that ALSO answer under /tools/* (a rewrite in next.config.mjs), so the
+ * marketing domain's existing `/tools/:path*` proxy serves them as first-party URLs there.
+ *
+ * Added 2026-09-11. Before this they were subdomain-only, which left three problems: they
+ * self-canonicalled to aeo.advancelabs.dev (the last pages still splitting authority off the
+ * main domain), and the proxied /tools landing linked to /pricing and /mcp, which 404 on
+ * advancelabs.dev, and to /about, which there is the COMPANY about page, not this one.
+ */
+export const MIRRORED_PAGES = ['/about', '/mcp', '/pricing'] as const;
+
+/**
  * The URL a search engine should treat as the home of `path`.
  *
  * Only the surfaces that advancelabs.dev actually mirrors are remapped; everything else
- * (/about, /pricing, /mcp, /account, auth) is served from this subdomain alone and keeps its
- * own origin. Pointing a canonical at a URL that serves DIFFERENT content is a real ranking
- * bug, so the mapping stays deliberately narrow rather than blanket-rewriting the host.
+ * (/account, auth) is served from this subdomain alone and keeps its own origin. Pointing a
+ * canonical at a URL that serves DIFFERENT content is a real ranking bug, so the mapping
+ * stays deliberately narrow rather than blanket-rewriting the host.
  *
  * We consolidate via cross-domain rel=canonical rather than a 301 because advancelabs.dev
  * proxies TO this origin — redirecting back would make the proxy fetch its own redirect.
@@ -60,6 +71,11 @@ export function publicUrl(path: string): string {
   if (suffix === '/' || suffix === '/#tools') return `${PUBLIC_ORIGIN}/tools`;
 
   if (suffix === '/tools' || suffix.startsWith('/tools/')) return `${PUBLIC_ORIGIN}${suffix}`;
+
+  // /about, /mcp, /pricing (and their #anchors) live at /tools/<page> on the marketing domain.
+  for (const page of MIRRORED_PAGES) {
+    if (suffix === page || suffix.startsWith(`${page}#`)) return `${PUBLIC_ORIGIN}/tools${suffix}`;
+  }
 
   // Subdomain-only surface — keep it on this origin.
   return absolute(suffix);
@@ -227,9 +243,11 @@ export function softwareApplicationSchema(): SchemaObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    '@id': `${SITE_URL.replace(/\/$/, '')}/#software`,
+    // Keyed to the toolkit's public home, like websiteSchema(). This node ships in the layout on
+    // every page, so a subdomain url/@id here kept re-asserting the host we de-duplicate away.
+    '@id': `${publicUrl('/')}#software`,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: publicUrl('/'),
     description: SITE_DESCRIPTION,
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: 'SEO & Answer Engine Optimization',
@@ -237,7 +255,9 @@ export function softwareApplicationSchema(): SchemaObject {
     softwareVersion: '0.1.0',
     isAccessibleForFree: true,
     license: `${REPO_URL}/blob/main/LICENSE`,
-    publisher: { '@id': `${SITE_URL.replace(/\/$/, '')}/#organization` },
+    // The only Organization node either property emits is advancelabs.dev's (see
+    // organizationSchema). The old subdomain id pointed at a node that does not exist.
+    publisher: { '@id': `${PUBLIC_ORIGIN}/#organization` },
     offers: {
       '@type': 'Offer',
       price: '0',

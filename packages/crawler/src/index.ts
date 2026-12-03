@@ -16,7 +16,7 @@ export { parseRobotsTxt, emptyRobotsTxt } from './robots.js';
 export { parseSitemap, parseSitemapDocument } from './sitemap.js';
 export type { SitemapKind, ParsedSitemap } from './sitemap.js';
 
-export { detectSiteFiles } from './site-files.js';
+export { declaredIconHref, detectDeclaredFavicon, detectSiteFiles } from './site-files.js';
 export type { DetectSiteFilesOptions } from './site-files.js';
 
 export { extractLinks, sameOrigin, sameRegistrableSite, hostOf } from './links.js';

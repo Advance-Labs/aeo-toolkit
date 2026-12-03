@@ -12,10 +12,9 @@ import {
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   SITE_NAME,
-  SITE_URL,
-  absolute,
   breadcrumbSchema,
   organizationSchema,
+  publicUrl,
   websiteSchema,
 } from '@/lib/seo';
 import type { Crumb } from '@/lib/seo';
@@ -24,12 +23,14 @@ import type { McpServerMeta } from '@/lib/mcp-catalog';
 import { CopyField } from './CopyField';
 
 const PAGE_PATH = '/mcp';
-const PAGE_URL = absolute(PAGE_PATH);
-const SITE_ORIGIN = SITE_URL.replace(/\/$/, '');
-const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+// Canonical home is advancelabs.dev/tools/mcp (MIRRORED_PAGES in lib/seo.ts). The MCP
+// connection URLs on this page are machine endpoints and deliberately stay on this origin.
+const PAGE_URL = publicUrl(PAGE_PATH);
+// Must match the node websiteSchema() emits, which is keyed to the public toolkit home.
+const WEBSITE_ID = `${publicUrl('/')}#website`;
 
 const PAGE_DESCRIPTION =
-  'Connect the AEO Toolkit to Claude, Cursor, and other AI clients over the Model Context Protocol (MCP). Free, hosted MCP servers for AI visibility, backlinks, and GA4 + Search Console.';
+  'Connect the AEO Toolkit to Claude, Cursor, and other AI clients over MCP. Free hosted servers for AI visibility, backlinks, and GA4 + Search Console.';
 
 /** Visible breadcrumb trail (Home › MCP) — mirrored 1:1 into BreadcrumbList JSON-LD. */
 const TRAIL: ReadonlyArray<Crumb> = [
@@ -46,7 +47,7 @@ const TRAIL: ReadonlyArray<Crumb> = [
 export const metadata: Metadata = {
   title: 'Connect to Claude & Cursor — MCP servers',
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_PATH },
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,

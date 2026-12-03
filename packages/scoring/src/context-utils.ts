@@ -169,3 +169,43 @@ export function isSingleRootPage(ctx: ScoringContext): boolean {
   }
 }
 
+/** Path sections that conventionally hold articles: `/blog/<slug>`, `/guides/<slug>`, and so on. */
+const ARTICLE_SECTIONS = new Set([
+  'blog',
+  'guides',
+  'guide',
+  'articles',
+  'article',
+  'news',
+  'posts',
+  'post',
+  'insights',
+  'resources',
+  'learn',
+]);
+
+/** Whether a URL is an item under an article-like section (`/blog/x`, not the `/blog` index). */
+function isArticlePath(url: string): boolean {
+  try {
+    const segments = new URL(url).pathname.split('/').filter(Boolean);
+    return segments.some((s, i) => i < segments.length - 1 && ARTICLE_SECTIONS.has(s.toLowerCase()));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * True when at least one audited page looks like an article: it declares `og:type=article`, its
+ * structured data already carries an Article, or its URL is an item under a blog-like section.
+ *
+ * Gates rules that only make sense where there is editorial content. Without it, a crawl of a
+ * service business's first ten sitemap URLs (home, services, about, work...) was told to add
+ * Article markup to pages that are not articles, the same misleading-markup case ADV-175 already
+ * excluded for a lone homepage.
+ */
+export function hasArticleCandidate(ctx: ScoringContext): boolean {
+  if (ctx.pages.some((p) => p.openGraph.type?.toLowerCase() === 'article')) return true;
+  if (ctx.structuredData.some((r) => r.hasArticle)) return true;
+  return ctx.pages.some((p) => isArticlePath(p.url));
+}
+

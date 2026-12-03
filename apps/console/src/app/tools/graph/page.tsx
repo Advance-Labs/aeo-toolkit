@@ -24,7 +24,8 @@ const TRAIL = toolBreadcrumbTrail(PAGE_TITLE, PATH);
 
 export const metadata = toolMetadata({
   path: PATH,
-  title: 'Backlink Graph — Visualize Your Backlink Universe in 3D',
+  // 41 chars + the layout's " — AEO Toolkit" = 55, inside the 60 our own audit checks.
+  title: 'Backlink Graph: Visualize Backlinks in 3D',
   description:
     'Map any site’s referring domains, backlink pages, and brand mentions in an interactive 3D graph — sourced from open web indexes. Free and directional.',
   shareTitle: 'Backlink Graph — Visualize Your Backlink Universe in 3D',

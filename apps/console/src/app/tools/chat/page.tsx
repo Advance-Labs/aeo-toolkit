@@ -12,7 +12,8 @@ const TRAIL = toolBreadcrumbTrail(PAGE_TITLE, PAGE_PATH);
 
 export const metadata = toolMetadata({
   path: PAGE_PATH,
-  title: 'GA4 + Search Console Chat — Ask Your SEO Data in Plain English',
+  // 42 chars + the layout's " — AEO Toolkit" = 56, inside the 60 our own audit checks.
+  title: 'GA4 + Search Console Chat in Plain English',
   description:
     'Chat with your own GA4 and Search Console data. Connect Google read-only, bring your own LLM key, and get grounded SEO answers — no dashboards.',
   shareTitle: 'GA4 + Search Console Chat — Ask Your SEO Data in Plain English',

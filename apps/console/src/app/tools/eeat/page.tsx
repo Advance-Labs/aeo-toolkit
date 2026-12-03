@@ -12,7 +12,9 @@ const TRAIL = toolBreadcrumbTrail(PAGE_TITLE, CANONICAL_PATH);
 
 export const metadata = toolMetadata({
   path: CANONICAL_PATH,
-  title: 'E-E-A-T Scanner — Score Experience, Expertise, Authority & Trust',
+  // 41 chars + the layout's " — AEO Toolkit" = 55, inside the 60 our own audit checks. "Checker"
+  // is the word the GSC queries for this page use ("eeat checker", "eeat score checker").
+  title: 'E-E-A-T Checker: Score Your Trust Signals',
   description:
     'Free E-E-A-T checker — crawl up to 12 pages and score the Experience, Expertise, Authoritativeness, and Trust signals Google and AI engines reward.',
   shareTitle: 'E-E-A-T Scanner — Free Experience, Expertise, Authority & Trust Checker',

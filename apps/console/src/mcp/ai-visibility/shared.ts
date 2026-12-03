@@ -108,11 +108,19 @@ export interface AeoSummary {
   criticalCount: number;
   passedCount: number;
   failedCount: number;
-  /** The highest-priority AEO-relevant fixes (failed findings). */
-  topFixes: Array<Pick<Finding, 'id' | 'title' | 'severity' | 'recommendation'>>;
+  /**
+   * The highest-priority AEO-relevant fixes (failed findings), each with up to
+   * {@link MAX_AFFECTED_URLS} of the pages that failed it. Site-level rules fail when ANY crawled
+   * page does ("pages are not thin"), so without the URLs a fix reads as a verdict on the audited
+   * URL itself. That is how one 99-word index page got mistaken for a site-wide problem.
+   */
+  topFixes: Array<Pick<Finding, 'id' | 'title' | 'severity' | 'recommendation' | 'affectedUrls'>>;
 }
 
 const AEO_RELEVANT_CATEGORIES = new Set(['aeo', 'structured-data', 'content', 'metadata']);
+
+/** Enough to name the offenders without flooding an MCP client's context. */
+const MAX_AFFECTED_URLS = 5;
 
 /**
  * Distil a full audit `Score` into an AEO-focused summary: pull the AEO + schema
@@ -133,6 +141,7 @@ export function summarizeAeo(url: string, score: Score, maxFixes = 8): AeoSummar
       title: f.title,
       severity: f.severity,
       recommendation: f.recommendation,
+      ...(f.affectedUrls?.length ? { affectedUrls: f.affectedUrls.slice(0, MAX_AFFECTED_URLS) } : {}),
     }));
 
   return {

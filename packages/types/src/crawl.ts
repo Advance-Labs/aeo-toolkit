@@ -94,6 +94,10 @@ export interface SiteFilePresence {
   sitemapXml: boolean;
   llmsTxt: boolean;
   llmsFullTxt: boolean;
+  /**
+   * `/favicon.ico` resolves, OR the root page declares a `<link rel="icon">` that resolves.
+   * Probing only the legacy path reported "no favicon" for any site that declares a PNG/SVG icon.
+   */
   favicon: boolean;
 }
 
