@@ -1,0 +1,15 @@
+{
+  "name": "aeo-toolkit",
+  "version": "0.2.1",
+  "description": "Answer Engine Optimization: audit a site for AI answer engines, track whether ChatGPT, Perplexity and Gemini cite it, and work its Search Console, GA4 and Bing data.",
+  "mcpServers": {
+    "research": {
+      "httpUrl": "https://aeo.advancelabs.dev/api/mcp/research/mcp",
+      "description": "AEO audits, AI-visibility checks (your own Perplexity key) and backlink research. No sign-in."
+    },
+    "toolkit": {
+      "httpUrl": "https://aeo.advancelabs.dev/api/mcp/search/mcp",
+      "description": "Your AEO Toolkit projects, Search Console, GA4 and Bing data. Signs in with OAuth on first use."
+    }
+  }
+}
