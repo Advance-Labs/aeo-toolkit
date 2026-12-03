@@ -81,7 +81,7 @@ On 2026-11-17 the pricing page listed these limits.
 
 Two ideas explain the table.
 
-- **One check is one question asked of one engine.** The engines are Perplexity, GPT and Gemini. A scheduled question uses three checks per run. Free runs weekly and Pro and Agency run daily.
+- **One check is one question asked of one engine.** The engines are Perplexity, GPT, Gemini and Claude. A scheduled question uses four checks per run, and each plan's allowance is sized for four. Free runs weekly and Pro and Agency run daily.
 - **Allowances reset on the 1st of each month, UTC.**
 
 Pro adds shareable reports and PDF, with the AEO Toolkit footer. Agency adds white-label branding, ROI scorecards, prospect workspaces for one-off snapshots and a Clients page that lists every site in one place. Seats are shared across a workspace.
