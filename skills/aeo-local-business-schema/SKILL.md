@@ -1,6 +1,6 @@
 ---
 name: aeo-local-business-schema
-description: Add or fix LocalBusiness structured data and keep name, address and phone (NAP) consistent across a site, Google Business Profile and directories, so local searchers and AI answer engines get the right facts. Use when someone asks about "local SEO schema", "LocalBusiness JSON-LD", "opening hours markup", "NAP consistency", "service area", "show up for plumber near me in ChatGPT", or wrong hours or address appearing in answers. Works for WordPress and static HTML. Uses the aeo-research MCP server (analyze_website_aeo, check_ai_visibility) if connected.
+description: Add or fix LocalBusiness structured data and keep name, address and phone (NAP) consistent across a site, Google Business Profile and directories, so local searchers and AI answer engines get the right facts. Use when someone asks about "local SEO schema", "LocalBusiness JSON-LD", "opening hours markup", "NAP consistency", "service area", "show up for plumber near me in ChatGPT", or wrong hours or address appearing in answers. Works for WordPress and static HTML. Uses the aeo-toolkit MCP server (analyze_website_aeo, check_ai_visibility) if connected.
 ---
 
 # LocalBusiness schema and NAP consistency
@@ -100,11 +100,11 @@ Stack specifics: `references/wordpress.md`, `references/static-html.md`.
 - Rendered hours and phone in the markup equal the visible page and the Business Profile.
 - Run `check_ai_visibility` with **location-specific prompts** written like a customer, for
   example "emergency plumber in Guelph Ontario" or "best dentist near Westboro Ottawa". The
-  tool has no location parameter; the place name must be inside the prompt. It queries
-  Perplexity Sonar only and needs a Perplexity key. Each run is one sample, so repeat prompts,
-  record which sources are cited, and compare before and after rather than claiming a cause.
-  Use `compare_competitor_visibility` with the business and two or three local rivals to see who
-  is cited.
+  tool has no location parameter; the place name must be inside the prompt. It runs on the
+  engines in the user's AEO Toolkit workspace; quote only the engines it lists. Each run is one
+  sample, so repeat prompts and compare before and after rather than claiming a cause. Run the
+  same prompts with `get_visibility_report` for two or three local rivals' domains to see who is
+  cited.
 - Search a few prompts yourself and read whether the engine states the right hours and address.
   Wrong facts there usually trace to an outdated directory, not the site.
 
