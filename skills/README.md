@@ -84,7 +84,7 @@ Perplexity data, and they need the matching server.
 
 | Server | Endpoint | Auth |
 |---|---|---|
-| `aeo-research` | `https://aeo.advancelabs.dev/api/mcp/research/mcp` | none (the Perplexity tools take your own key) |
+| `aeo-research` | `https://aeo.advancelabs.dev/api/mcp/research/mcp` | none. Not bundled in the plugin; add it separately if you want its public research tools |
 | `aeo-toolkit` | `https://aeo.advancelabs.dev/api/mcp/search/mcp` | AEO Toolkit account sign-in. Google, Bing and AI keys are connected once in the account |
 
 Setup for each client is at [advancelabs.dev/mcp](https://advancelabs.dev/mcp).

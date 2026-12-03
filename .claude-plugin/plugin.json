@@ -1,8 +1,8 @@
 {
   "name": "aeo-toolkit",
   "displayName": "AEO Toolkit",
-  "version": "0.2.2",
-  "description": "Answer Engine Optimization for coding agents: 25 skills that fix every AEO Toolkit audit rule in your stack, plus the hosted AEO Research and AEO Toolkit MCP servers.",
+  "version": "0.2.3",
+  "description": "Answer Engine Optimization for coding agents: 25 skills that fix every AEO Toolkit audit rule in your stack, plus the hosted AEO Toolkit MCP server (sign in with your AEO Toolkit account).",
   "author": {
     "name": "Advance Labs",
     "url": "https://advancelabs.dev"
@@ -21,10 +21,6 @@
     "llms-txt"
   ],
   "mcpServers": {
-    "research": {
-      "type": "http",
-      "url": "https://aeo.advancelabs.dev/api/mcp/research/mcp"
-    },
     "toolkit": {
       "type": "http",
       "url": "https://aeo.advancelabs.dev/api/mcp/search/mcp"
