@@ -27,17 +27,29 @@ const ANSWERABLE_MIN_WORDS = 300;
 const QUESTION_HEADING_MIN_SHARE = 0.25;
 const BREADCRUMB_MIN_SHARE = 0.5;
 
+/** A post under a blog-like section (`/blog/<slug>`), not the section index itself. */
+// ponytail: path heuristic; read the page's <article> element if the parser starts exposing it.
+const ARTICLE_PATH = /\/(?:blog|blogs|posts?|articles?|news|guides?|insights)\/[^/?#]+/i;
+const isArticlePath = (url: string): boolean => {
+  try {
+    return ARTICLE_PATH.test(new URL(url).pathname);
+  } catch {
+    return false;
+  }
+};
+
 /**
- * Pages that are articles: Article markup, or `og:type` article without it (the page says it is an
- * article, so it should carry the markup). Structured-data reports align with pages by index in
- * every pipeline; when they do not, only the markup counts and no URL is known.
+ * Pages that are articles: Article markup, `og:type` article, or a post URL (`/blog/<slug>`). The
+ * last two say the page is an article, so it should carry the markup. Structured-data reports
+ * align with pages by index in every pipeline; when they do not, only the markup counts and no
+ * URL is known.
  */
 function articlePages(ctx: ScoringContext): Array<{ url?: ScoringContext['pages'][number]['url']; sd: ScoringContext['structuredData'][number] }> {
   const aligned = ctx.structuredData.length === ctx.pages.length && ctx.pages.length > 0;
   if (!aligned) return ctx.structuredData.filter((r) => r.hasArticle).map((sd) => ({ sd }));
   return ctx.pages
     .map((p, i) => ({ url: p.url, og: p.openGraph?.type, sd: ctx.structuredData[i]! }))
-    .filter((a) => a.sd.hasArticle || a.og?.toLowerCase() === 'article')
+    .filter((a) => a.sd.hasArticle || a.og?.toLowerCase() === 'article' || isArticlePath(a.url))
     .map(({ url, sd }) => ({ url, sd }));
 }
 

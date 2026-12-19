@@ -29,6 +29,13 @@ function report(overrides: Partial<StructuredDataReport>): StructuredDataReport 
   };
 }
 
+/** perPage with no page on a post URL (the fixture has /blog/post-1), so only markup and og:type count. */
+function noPosts(reports: Array<Partial<StructuredDataReport>>): ScoringContext {
+  const ctx = perPage(reports);
+  for (const p of ctx.pages) p.url = p.url.replace('/blog/post-1', '/team') as typeof p.url;
+  return ctx;
+}
+
 /** goodContext with one structured-data report per page, in page order. */
 function perPage(reports: Array<Partial<StructuredDataReport>>): ScoringContext {
   const ctx = goodContext();
@@ -66,13 +73,22 @@ describe('scoring fixes', () => {
     expect(run('aeo.article-author-schema', attributed).passed).toBe(true);
   });
 
+  it('article author: a post URL without markup counts as an article; a section index does not', () => {
+    const ctx = noPosts([{}, {}, {}, {}, {}]);
+    ctx.pages[2]!.url = 'https://good.example.com/blog/' as typeof ctx.pages[2]['url'];
+    expect(rule('aeo.article-author-schema').appliesTo!(ctx)).toBe(false);
+    ctx.pages[2]!.url = 'https://good.example.com/blog/month-end-close/' as typeof ctx.pages[2]['url'];
+    expect(rule('aeo.article-author-schema').appliesTo!(ctx)).toBe(true);
+    expect(run('aeo.article-author-schema', ctx).affectedUrls).toEqual([ctx.pages[2]!.url]);
+  });
+
   it('article author: no article in the sample means the rule does not apply', () => {
-    const ctx = perPage([{}, { hasPerson: true }, {}, {}, {}]);
+    const ctx = noPosts([{}, { hasPerson: true }, {}, {}, {}]);
     expect(rule('aeo.article-author-schema').appliesTo!(ctx)).toBe(false);
   });
 
   it('article author: og:type article without markup fails and names the page', () => {
-    const ctx = perPage([{}, {}, {}, {}, {}]);
+    const ctx = noPosts([{}, {}, {}, {}, {}]);
     ctx.pages[3]!.openGraph = { ...ctx.pages[3]!.openGraph, type: 'article' };
     expect(rule('aeo.article-author-schema').appliesTo!(ctx)).toBe(true);
     const out = run('aeo.article-author-schema', ctx);
