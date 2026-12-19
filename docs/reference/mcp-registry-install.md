@@ -9,9 +9,9 @@ The AEO Toolkit runs two hosted MCP servers. They are listed in the official
 There is nothing to install locally: each server is a Streamable-HTTP endpoint, and you point your
 client at its URL.
 
-**aeo-research has 12 tools and AEO Toolkit has 71 (72 distinct).** No tool edits your site. Every
+**aeo-research has 12 tools and AEO Toolkit has 73 (74 distinct).** No tool edits your site. Every
 research tool is read-only. Some AEO Toolkit tools act on your account and are annotated
-`readOnlyHint: false`, such as the tools that save to your dashboard, submit URLs, change a project,
+`readOnlyHint: false`, such as the tools that save to your dashboard, submit URLs, change or delete a project,
 start a crawl or fetch fresh data. The [tool reference](tools.md) lists them.
 
 ## The servers

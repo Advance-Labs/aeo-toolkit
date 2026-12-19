@@ -59,6 +59,7 @@ Almost. No tool edits your site, your Search Console, your GA4 property or your 
 
 - `check_ai_visibility`, `get_visibility_report` and `discover_ranking_prompts` on the aeo-toolkit server save results to your dashboard and draw on your monthly allowance.
 - `submit_indexnow` and `submit_to_bing` send URLs to IndexNow and Bing.
+- Project, keyword, crawl and report tools change your AEO Toolkit workspace. `delete_project` deletes a project and its history; it only does so on a second call that carries the confirmation code from the first, so an agent has to show you what it will delete before it can.
 
 Everything on the aeo-research server is read-only.
 

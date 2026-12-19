@@ -1,11 +1,11 @@
 ---
 title: Tool reference
 description: >-
-  The hosted platform (six browser tools, two MCP servers with 72 distinct tools, a content agent) and the open Chrome extension, and which parts live in this repo.
+  The hosted platform (six browser tools, two MCP servers with 74 distinct tools, a content agent) and the open Chrome extension, and which parts live in this repo.
 ---
 
 The hosted platform is proprietary and moved to a private repository on 2026-10-20: **six browser
-tools**, **two MCP servers** with 72 distinct tools, and a scheduled content agent, all served from
+tools**, **two MCP servers** with 74 distinct tools, and a scheduled content agent, all served from
 advancelabs.dev. This repo holds the open core: the six npm packages, the Chrome extension
 (`apps/chrome-extension`) and the skills. Routes and engines below describe the hosted platform; its
 code is not in this repo.
@@ -30,7 +30,7 @@ Free, no sign-up, hosted at [advancelabs.dev/tools](https://advancelabs.dev/tool
 ## MCP servers — 2
 
 Served by the hosted platform as Streamable-HTTP route handlers via the `mcp-handler` adapter.
-**Research has 12 tools and AEO Toolkit has 71; 72 distinct tools in total.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
+**Research has 12 tools and AEO Toolkit has 73; 74 distinct tools in total.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
 Every research tool is **read-only**. No tool edits your site. Some AEO Toolkit tools act on your
 account and say so in their annotations (`readOnlyHint: false`):
 
@@ -38,6 +38,7 @@ account and say so in their annotations (`readOnlyHint: false`):
 - `submit_indexnow` and `submit_to_bing` submit URLs to IndexNow and Bing.
 - `install_ai_crawler_collector` creates your collector key if you have none (it never rotates one).
 - `create_project`, `update_project` and `set_project_sources` change a project in your workspace.
+- `delete_project` permanently deletes a project with its prompts, runs, checks and audits. It takes two calls: the first only previews and returns a confirmation code, and the second must pass that code. Agents should ask you before the second call. Codes expire after about an hour.
 - `add_keywords` starts tracking keywords. `remove_keywords` stops tracking them and deletes their stored volume history.
 - `check_rank_now`, `refresh_link_profile` and `refresh_competitor_traffic` fetch fresh data from a data provider. They use a small data budget, not AI checks, and each is limited to once a day or once a month.
 - `run_site_crawl` starts a crawl and `set_auto_crawl` switches the weekly crawl. Both are for workspace owners.
@@ -71,7 +72,7 @@ is required — the bare `/api/mcp/<slug>` returns the adapter's own "Not found"
 | Server | Endpoint | Auth | Tools |
 |---|---|---|---|
 | Research | `/api/mcp/research/mcp` | none | `analyze_website_aeo`, `check_ai_visibility`, `discover_ranking_prompts`, `get_visibility_report`, `compare_competitor_visibility`, `find_prospects`, `find_mentions`, `extract_contact_info`, `check_page_history`, `generate_outreach_email`, `verify_page_links`, `find_competitor_link_sources` |
-| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 71: the 21 search tools and the 3 AI crawler tools; the 5 project tools plus `list_workspaces`; the 5 visibility, audit and explanation tools; the 6 keyword and rank tools; the 5 link-index tools; the 5 indexing tools; the 7 backlink and outreach tools; the 3 traffic tools; the 4 crawl tools; the 5 report tools; and `get_gsc_query_history`, which may be switched off on the hosted server |
+| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 73: the 21 search tools and the 3 AI crawler tools; the 6 project tools plus `list_workspaces`; the 6 visibility, audit and explanation tools; the 6 keyword and rank tools; the 5 link-index tools; the 5 indexing tools; the 7 backlink and outreach tools; the 3 traffic tools; the 4 crawl tools; the 5 report tools; and `get_gsc_query_history`, which may be switched off on the hosted server |
 
 The account server kept the search server's URL. `/api/mcp/toolkit/mcp` (the old signed-in server) and
 `/api/mcp/ga-gsc/mcp` still work as compatibility aliases, so existing client configs need no change.
@@ -129,7 +130,7 @@ Google-only rather than failing outright.
 > `insufficient_data` — never as zero clicks, which would manufacture a confident verdict out of
 > an API failure.
 
-### Project tools (on the AEO Toolkit server): 5 tools
+### Project tools (on the AEO Toolkit server): 6 tools
 
 These manage the sites a workspace tracks. None of them uses checks.
 
@@ -138,14 +139,16 @@ These manage the sites a workspace tracks. None of them uses checks.
 | `list_projects` | The sites a workspace tracks, with brand terms, competitors and how many of the plan's project slots are used. Read-only |
 | `create_project` | Starts tracking a site, as New project does in the dashboard. Uses one project slot. Brand terms are read from the home page when it can be fetched. Search Console, GA4 and Bing sources are still picked in Project settings, or with `set_project_sources` |
 | `update_project` | Renames a project or sets its brand terms and competitors, as Project settings does. Uses no checks |
+| `delete_project` | Permanently deletes a project with its prompts, runs, checks and audits, as Delete project does in Project settings. Frees a project slot. Two calls: without `confirm` it only previews and returns a confirmation code; with `confirm` set to that code it deletes. Codes expire after about an hour. Uses no checks |
 | `get_project_sources` | Which Search Console site, GA4 property and Bing site a project uses, whether Google and Bing are connected, and the sites and properties you can choose from. Read-only |
 | `set_project_sources` | Chooses the Search Console site, GA4 property or Bing site for a project, as Project settings does. Only values Google or Bing lists for the workspace are accepted. Workspace owners only. Fields you leave out stay as they are |
 
-### Visibility, audit and explanation tools (on the AEO Toolkit server): 5 tools
+### Visibility, audit and explanation tools (on the AEO Toolkit server): 6 tools
 
 | Tool | Notes |
 |---|---|
 | `check_ai_visibility` | Asks the AI engines a prompt and shows whether your site is cited, and at what rank. Counts against your monthly checks and is saved to your dashboard |
+| `get_tracked_prompts` | The prompts a site tracks in your dashboard, with the latest finished result from each AI engine: whether the answer named or linked the site, its rank, and which tracked competitors were named. Asks no engine, so it is the free way to see current results. Checks made through MCP are not included. Read-only, uses no checks |
 | `get_visibility_report` | Checks 1 to 5 prompts across the AI engines for a site. Counts against your monthly checks and is saved to your dashboard |
 | `discover_ranking_prompts` | Suggests prompts a site should aim to be cited for. Uses one prompt suggestion. Nothing is run or saved |
 | `analyze_website_aeo` | Crawls a URL and scores it with prioritized fixes. Uses one audit. A tracked site's home page is saved to its project's Audits |

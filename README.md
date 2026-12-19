@@ -35,7 +35,7 @@ Want the data underneath? **[DataForAEO](https://dataforaeo.dev)** is data for A
 
 The hosted side is **six browser tools** (technical audit, E-E-A-T scan, llms.txt generator,
 GA4 + GSC chat, backlink graph, authority) and **two MCP servers** (`research`, `toolkit`)
-exposing 72 distinct tools to Claude or any MCP client. They are proprietary and run on
+exposing 74 distinct tools to Claude or any MCP client. They are proprietary and run on
 advancelabs.dev. This repo is the open core: the audit engine packages, the
 [Chrome extension](apps/chrome-extension) and the [skills](skills). See
 [`docs/reference/tools.md`](docs/reference/tools.md) for the full map.
@@ -172,7 +172,7 @@ in CI). The fixes cover AI crawler access, server rendering, llms.txt, indexabil
 and author markup, answer-first content, metadata, freshness, trust signals and citation earning,
 plus measurement workflows on Search Console, Bing, GA4 and Perplexity.
 
-One command installs all the skills **and** the two MCP servers into Claude Code:
+One command installs all the skills **and** the AEO Toolkit MCP server into Claude Code:
 
 ```bash
 /plugin install aeo-toolkit --marketplace Advance-Labs/aeo-toolkit
@@ -189,8 +189,9 @@ The `toolkit` server asks you to sign in to your AEO Toolkit account on first us
 copy any `skills/<name>/` directory into their own skills folder. Every skill is also published
 as a readable guide at **[advancelabs.dev/docs/aeo-toolkit/skills](https://advancelabs.dev/docs/aeo-toolkit/skills)**.
 
-> Already added the servers with `claude mcp add`? The plugin registers its own copies
-> (`plugin:aeo-toolkit:*`), so remove the manual ones to avoid duplicate tools.
+> Already added the AEO Toolkit server with `claude mcp add`? The plugin registers its own copy
+> (`plugin:aeo-toolkit:toolkit`), so remove the manual one to avoid duplicate tools. Add
+> `aeo-research` by hand if you want it; the plugin does not install it.
 
 ---
 
@@ -228,7 +229,7 @@ Drop `--scope user` to register them in the current project only. Check the resu
 | Server | Tools | Credentials |
 |---|---|---|
 | `aeo-research` | 12 | None to connect. AEO audits and backlink research need nothing; citation checks take a Perplexity key per request. |
-| `aeo-toolkit` | 40 | Sign in with your AEO Toolkit account: the client opens a browser on first use (in Claude Code, `/mcp` → Authenticate). Google, Bing and AI provider keys come from the account. Search Console, GA4, Bing, saved visibility checks, keyword volumes, AI-assistant crawler demand (the counter is free on every plan) and backlink research. Legacy BYOK (a Google token as `Authorization: Bearer`, an optional `x-bing-api-key`) still works for the Search Console, GA4 and Bing tools. |
+| `aeo-toolkit` | 73 | Sign in with your AEO Toolkit account: the client opens a browser on first use (in Claude Code, `/mcp` → Authenticate). Google, Bing and AI provider keys come from the account. Search Console, GA4, Bing, saved visibility checks, keyword volumes, AI-assistant crawler demand (the counter is free on every plan) and backlink research. Legacy BYOK (a Google token as `Authorization: Bearer`, an optional `x-bing-api-key`) still works for the Search Console, GA4 and Bing tools. |
 
 Three things that trip people up:
 
@@ -238,9 +239,12 @@ Three things that trip people up:
   request with a 401 pointing at `/.well-known/oauth-protected-resource/api/mcp/search/mcp`; its
   authorization server is `/api/mcp/oauth`. The ROOT `/.well-known/oauth-*` documents deliberately
   return 404, because `aeo-research` needs no login.
-- **No tool edits your site.** Every `aeo-research` tool is read-only. Five `aeo-toolkit` tools act
-  on your account and are annotated as such: three visibility tools save checks to your dashboard
-  (and use plan quota), and `submit_indexnow` and `submit_to_bing` submit URLs.
+- **No tool edits your site.** Every `aeo-research` tool is read-only. Some `aeo-toolkit` tools act
+  on your account and are annotated `readOnlyHint: false`: visibility checks save to your dashboard
+  (and use plan quota), `submit_indexnow` and `submit_to_bing` submit URLs, and project, keyword,
+  crawl and report tools change your workspace. `delete_project` is the only one that deletes a
+  project; it takes two calls, the second with a confirmation code from the first. The full list is in
+  [the tool reference](docs/reference/tools.md).
 
 The research server replaced two servers on 2026-11-14: `aeo-visibility` (`/api/mcp/ai-visibility/mcp`)
 and `aeo-backlink` (`/api/mcp/backlink/mcp`). Both URLs still work and serve their own tools, so
