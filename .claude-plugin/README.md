@@ -33,8 +33,9 @@ The MCP server is hosted by Advance Labs at `aeo.advancelabs.dev` and signs in w
 account. You never paste an API key into Claude. Most tools read; the ones that write are annotated (`readOnlyHint: false`)
 and only change your own AEO Toolkit workspace (projects, tracked keywords, crawls, reports and share
 links, saved visibility checks, link and traffic refreshes), except two that act for you outside it:
-asking IndexNow or Bing to recrawl URLs on your own site. Removing keywords, revoking a share link and
-replacing the AI-crawler collector key are marked destructive. No tool changes your website or your
+asking IndexNow or Bing to recrawl URLs on your own site. Deleting a project, removing keywords,
+revoking a share link and replacing the AI-crawler collector key are marked destructive.
+`delete_project` deletes only on a second call carrying the confirmation code the first call returns. No tool changes your website or your
 Google or Bing account settings.
 
 | Server | Auth | What a call sends | What it does with it |
