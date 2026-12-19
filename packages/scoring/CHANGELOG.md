@@ -1,5 +1,11 @@
 # @advance-labs/scoring
 
+## 0.6.2
+
+### Patch Changes
+
+- ff9ff68: `aeo.article-author-schema` no longer fails when the crawled sample holds no article. It applies only when a page has Article markup or `og:type` article, and a failure now lists the article pages that lack Article markup with a Person author.
+
 ## 0.6.1
 
 ### Patch Changes
