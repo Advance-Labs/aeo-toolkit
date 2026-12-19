@@ -66,6 +66,20 @@ describe('scoring fixes', () => {
     expect(run('aeo.article-author-schema', attributed).passed).toBe(true);
   });
 
+  it('article author: no article in the sample means the rule does not apply', () => {
+    const ctx = perPage([{}, { hasPerson: true }, {}, {}, {}]);
+    expect(rule('aeo.article-author-schema').appliesTo!(ctx)).toBe(false);
+  });
+
+  it('article author: og:type article without markup fails and names the page', () => {
+    const ctx = perPage([{}, {}, {}, {}, {}]);
+    ctx.pages[3]!.openGraph = { ...ctx.pages[3]!.openGraph, type: 'article' };
+    expect(rule('aeo.article-author-schema').appliesTo!(ctx)).toBe(true);
+    const out = run('aeo.article-author-schema', ctx);
+    expect(out.passed).toBe(false);
+    expect(out.affectedUrls).toEqual([ctx.pages[3]!.url]);
+  });
+
   it('a JSON-LD parse failure is not structured data', () => {
     const ctx = goodContext();
     ctx.structuredData = [

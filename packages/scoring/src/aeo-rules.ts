@@ -27,6 +27,20 @@ const ANSWERABLE_MIN_WORDS = 300;
 const QUESTION_HEADING_MIN_SHARE = 0.25;
 const BREADCRUMB_MIN_SHARE = 0.5;
 
+/**
+ * Pages that are articles: Article markup, or `og:type` article without it (the page says it is an
+ * article, so it should carry the markup). Structured-data reports align with pages by index in
+ * every pipeline; when they do not, only the markup counts and no URL is known.
+ */
+function articlePages(ctx: ScoringContext): Array<{ url?: ScoringContext['pages'][number]['url']; sd: ScoringContext['structuredData'][number] }> {
+  const aligned = ctx.structuredData.length === ctx.pages.length && ctx.pages.length > 0;
+  if (!aligned) return ctx.structuredData.filter((r) => r.hasArticle).map((sd) => ({ sd }));
+  return ctx.pages
+    .map((p, i) => ({ url: p.url, og: p.openGraph?.type, sd: ctx.structuredData[i]! }))
+    .filter((a) => a.sd.hasArticle || a.og?.toLowerCase() === 'article')
+    .map(({ url, sd }) => ({ url, sd }));
+}
+
 /** Whether a URL is a site root (`/`), which has no breadcrumb trail of its own. */
 function isRootUrl(url: string): boolean {
   try {
@@ -190,7 +204,10 @@ export const aeoRules: Rule[] = [
     weight: 5,
     // A homepage is not an article. Marking one up as `Article` to satisfy this rule would
     // be actively misleading markup, so the rule does not apply there. See ADV-175.
-    appliesTo: (ctx) => !isSingleRootPage(ctx),
+    // Nor does it apply when the crawled sample holds no article: a 10-page sample of a site
+    // whose posts are marked up correctly, or a site with no posts at all, used to fail it with
+    // no page to point at (2026-12-19, advancelabs.dev).
+    appliesTo: (ctx) => !isSingleRootPage(ctx) && articlePages(ctx).length > 0,
     title: 'Article and author schema are present',
     description: 'Article + Person markup attributes content for E-E-A-T and citation.',
     recommendation: 'Add Article JSON-LD with an author of type Person.',
@@ -200,16 +217,14 @@ export const aeoRules: Rule[] = [
       // /about, say) used to pass while no article named an author.
       // ponytail: "a Person on the same page" stands in for "the Article's author is a Person";
       // read item.properties.author if an unrelated Person on article pages starts passing it.
-      const articlePages = ctx.structuredData.filter((r) => r.hasArticle);
-      if (articlePages.length === 0)
-        return { passed: false, detail: 'Article: no, Author/Person: no article to attribute.' };
-      const unattributed = articlePages.filter((r) => !r.hasPerson).length;
-      return unattributed === 0
-        ? { passed: true }
-        : {
-            passed: false,
-            detail: `${unattributed} of ${articlePages.length} pages with Article markup have no Person author.`,
-          };
+      const articles = articlePages(ctx);
+      const failing = articles.filter((a) => !(a.sd.hasArticle && a.sd.hasPerson));
+      if (failing.length === 0) return { passed: true };
+      return {
+        passed: false,
+        detail: `${failing.length} of ${articles.length} article pages lack Article markup with a Person author.`,
+        ...(failing.some((a) => a.url) ? { affectedUrls: failing.flatMap((a) => (a.url ? [a.url] : [])) } : {}),
+      };
     },
   },
   {
