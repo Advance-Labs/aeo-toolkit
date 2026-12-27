@@ -2,8 +2,8 @@
 #
 # The repo root is too big to be a directory-listed plugin (the directory caps plugin files at
 # 5 MiB, and installers would download apps/ and packages/ for nothing). So the plugin ships from a
-# branch that holds ONLY what the plugin is: the manifest, the skills, a README, the license and
-# the icon. skills/ on main stays the single source; this branch is rebuilt from it and never
+# branch that holds ONLY what the plugin is: the manifest, the skills, a README and the license.
+# No icon: the directory refuses one while skill text names image files (Verified publishers get custom icons). skills/ on main stays the single source; this branch is rebuilt from it and never
 # edited by hand. The Claude directory listing and .claude-plugin/marketplace.json point at it.
 name: Plugin branch
 
@@ -41,7 +41,6 @@ jobs:
           cp .claude-plugin/plugin.json "$out/.claude-plugin/plugin.json"
           cp .claude-plugin/README.md "$out/README.md"
           cp LICENSE "$out/LICENSE"
-          cp .claude-plugin/icon.png "$out/.claude-plugin/icon.png"
           find "$out" \( -name .DS_Store -o -name Thumbs.db -o -name desktop.ini \) -delete
           echo "files: $(find "$out" -type f | wc -l)  size: $(du -sk "$out" | cut -f1) KiB"
 
