@@ -61,16 +61,9 @@ it.
 
 ## Install
 
-Skills are plain directories. Copy the ones you want into your skills folder:
-
-```bash
-# Claude Code, for one project
-mkdir -p .claude/skills
-cp -r path/to/aeo-toolkit/skills/aeo* .claude/skills/
-
-# or for every project
-cp -r path/to/aeo-toolkit/skills/* ~/.claude/skills/
-```
+Install AEO Toolkit from the plugin directory, or follow the setup guide at
+https://advancelabs.dev/docs/aeo-toolkit/skills. Each skill is a plain directory of Markdown, so you can
+also copy only the ones you want into your own skills folder.
 
 They activate on their own when a request matches the `description` in the frontmatter. You
 do not need to name the skill.
@@ -78,7 +71,7 @@ do not need to name the skill.
 ## MCP servers: helpful, mostly optional
 
 The `aeo-*` skills work without any MCP server. Each **Detect** step has a no-MCP fallback, for
-example `curl` or view-source. Connecting the servers makes detection and verification faster
+example fetching the page or using view-source. Connecting the servers makes detection and verification faster
 and more complete. The `seo-*` and measurement skills read Search Console, GA4, Bing or
 Perplexity data, and they need the matching server.
 
@@ -117,10 +110,8 @@ The frontmatter `description` decides whether the skill activates, so write it a
 this* (including the phrase "Use when"), not as a title.
 
 Behavioural evals live in `evals/skills/<skill>/`: a small broken site plus the prompt a user
-would type. CI checks that every fixture really fails its target rules. To run the agents, use
-`SKILL_EVALS=1 pnpm --filter @advance-labs/chrome-extension exec vitest run src/lib/skill-evals.test.ts`.
-Each run copies the site and only the skill under test into a temp dir, runs `claude -p`, and
-re-audits. Add an eval when you add a skill whose rules can be checked on a single page.
+would type. CI checks that every fixture really fails its target rules. How to run them is in
+`evals/README.md`. Add an eval when you add a skill whose rules can be checked on a single page.
 
 Two tests keep the skills honest:
 - `packages/scoring/src/skills-map.test.ts` here checks rule ownership.

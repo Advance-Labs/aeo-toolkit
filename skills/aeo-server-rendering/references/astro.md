@@ -30,5 +30,5 @@ sends HTML. Only `client:only` and browser-side fetching leave it empty.
 <details><summary>Shipping</summary><p>Orders ship within 2 days.</p></details>
 ```
 
-**Verify** with `astro build`, then grep the output: `grep -l "your headline" dist/pricing/index.html`.
+**Verify:** build the site, then search `dist/pricing/index.html` for your headline.
 That file is exactly what a non-JS crawler is served.

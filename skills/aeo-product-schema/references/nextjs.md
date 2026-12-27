@@ -30,13 +30,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: escapeForScript(JSON.stringify(jsonLd)) }}
       />
       {/* visible product UI using the same `product` */}
     </>
   );
 }
 ```
+
+`escapeForScript` is a one-line helper you write once: it replaces every less-than sign with its JSON
+unicode escape (a backslash, the letter u, then 003c), so a closing script tag inside the data cannot
+end the block early. Do not skip it when any value comes from users or a CMS.
 
 Build it from the same object that renders the visible price. If the page is cached or
 statically generated, make sure revalidation covers price and stock, or markup goes stale.

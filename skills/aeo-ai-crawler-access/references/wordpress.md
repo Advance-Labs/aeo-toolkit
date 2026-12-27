@@ -3,23 +3,30 @@
 WordPress serves a **virtual** `/robots.txt` unless a physical `robots.txt` exists in the web
 root. A physical file wins and ignores everything below.
 
-Add rules through the `robots_txt` filter (parameters: `$output`, `$public`):
+Add rules through the `robots_txt` filter, in a small must-use plugin or the child theme. The filter
+passes two parameters: the current file text, and whether the site is public. Register it with
+priority 20 and 2 accepted arguments. In the callback:
 
-```php
-// in a small mu-plugin or the theme's functions.php
-add_filter( 'robots_txt', function ( $output, $public ) {
-    if ( ! $public ) {
-        return $output; // site set to "discourage search engines": leave it alone
-    }
-    $output .= "\nUser-agent: OAI-SearchBot\nAllow: /\n";
-    $output .= "User-agent: Claude-SearchBot\nAllow: /\n";
-    $output .= "User-agent: PerplexityBot\nAllow: /\n";
-    // Training opt-out. Remove if the owner is happy to be trained on.
-    foreach ( array( 'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended' ) as $bot ) {
-        $output .= "\nUser-agent: {$bot}\nDisallow: /\n";
-    }
-    return $output;
-}, 20, 2 );
+1. If the site is not public ("discourage search engines" is on), return the text unchanged.
+2. Otherwise append these groups, one blank line between them, and return the result:
+
+```
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+# Training opt-out. Remove if the owner is happy to be trained on.
+User-agent: GPTBot
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: Applebot-Extended
+Disallow: /
 ```
 
 - Settings, Reading, "Discourage search engines from indexing this site" makes WordPress emit

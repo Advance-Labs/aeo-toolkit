@@ -30,5 +30,4 @@ priority over the SPA rewrite rule; check the rewrite is `/* -> /index.html` as 
 Put `<title>`, meta description, canonical and JSON-LD in the prerendered HTML too. Setting them
 only with `react-helmet` at runtime leaves them out of the served document.
 
-**Verify:** `curl -s https://example.com/some/route | grep -c "your headline"` for a deep
-route, not just `/`.
+**Verify:** the served HTML of a deep route contains your headline, not just that of `/`.

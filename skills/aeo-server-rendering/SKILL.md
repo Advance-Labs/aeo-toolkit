@@ -1,6 +1,6 @@
 ---
 name: aeo-server-rendering
-description: Make sure a page's real content is in the HTML the server sends, not built by JavaScript afterward. Use when someone asks "why can't ChatGPT or Perplexity read my site", "AI crawlers see an empty page", "do I need SSR for AEO", "my React or Vite SPA isn't being cited", "prerender my site", "view source is empty", or when the audit fails aeo.content-server-rendered. Covers testing with curl, SSR/SSG/prerender per framework, and content that only appears after hydration (tabs, accordions, client-fetched text). Uses the aeo-toolkit MCP server if connected; works without it.
+description: Make sure a page's real content is in the HTML the server sends, not built by JavaScript afterward. Use when someone asks "why can't ChatGPT or Perplexity read my site", "AI crawlers see an empty page", "do I need SSR for AEO", "my React or Vite SPA isn't being cited", "prerender my site", "view source is empty", or when the audit fails aeo.content-server-rendered. Covers testing the served HTML, SSR/SSG/prerender per framework, and content that only appears after hydration (tabs, accordions, client-fetched text). Uses the aeo-toolkit MCP server if connected; works without it.
 ---
 
 # Content must be in the initial HTML
@@ -45,16 +45,11 @@ With the MCP server: call `analyze_website_aeo` and read the detail line for the
 
 Without it, compare what the server sends with what a browser shows:
 
-```bash
-# What a non-JS crawler sees
-curl -s https://example.com/pricing | sed -e 's/<script[^>]*>.*<\/script>//g' | head -80
-# Is a phrase you can see in the browser present in the raw HTML?
-curl -s https://example.com/pricing | grep -ci "your exact visible headline"
-# Word count of the served HTML (rough)
-curl -s https://example.com/pricing | sed -e 's/<[^>]*>/ /g' | wc -w
-```
+1. Fetch the page without running JavaScript. That is what a non-JS crawler sees.
+2. Search that HTML for a phrase you can see in the browser, such as the exact headline.
+3. Remove the scripts and tags and count the words left. A rough count is enough.
 
-`0` matches, or a body that is only `<div id="root"></div>` plus scripts, confirms it. View
+No match, or a body that is only `<div id="root"></div>` plus scripts, confirms it. View
 Source in a browser (not Inspect Element, which shows the rendered DOM) shows the same thing.
 Do it for a few page types, not just the home page: marketing pages are often fine while the
 blog or docs are client-rendered.
@@ -93,7 +88,7 @@ Then read the recipe for the stack: `references/nextjs.md`, `references/astro.md
 
 ## Verify
 
-1. Re-run the `curl | grep` check above. The headline and body text appear in the raw HTML.
+1. Repeat the served-HTML check above. The headline and body text appear in the raw HTML.
 2. Re-run `analyze_website_aeo`; `aeo.content-server-rendered` passes. Check `tech.content-not-thin`
    did not newly fail (it can after rendering changes the word count).
 3. Spot-check three page types, including one deep URL (not only `/`), and a page with tabs or
@@ -106,7 +101,7 @@ Then read the recipe for the stack: `references/nextjs.md`, `references/astro.md
   mislead you.
 - Server-rendering the shell but not the data: the page has a header and footer in the HTML,
   so it is not an "empty shell", yet the article body is still fetched by the client. The rule
-  may pass while the page is still empty of content. Check the body text with the grep above.
+  may pass while the page is still empty of content. Search the served HTML for the body text too.
 - Hydration mismatches when server and client output differ (dates, random ids, `window`
   checks). Fix the mismatch; do not suppress the warning and ship.
 - Prerendering at build time makes a snapshot. If content changes between builds, set a rebuild

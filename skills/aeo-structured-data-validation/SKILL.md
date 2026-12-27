@@ -79,12 +79,7 @@ How the audit defines the words, from `packages/schema-validator`:
 With the MCP server: `analyze_website_aeo` and read both rules plus the structured-data detail
 on the failing page.
 
-Without it, save the served HTML and list its JSON-LD blocks:
-
-```bash
-curl -s https://example.com/page -o page.html
-grep -o '<script type="application/ld+json">.*' page.html
-```
+Without it, save the page's served HTML and pull out every `application/ld+json` script block.
 
 Then paste the page's code into https://validator.schema.org and read each item's errors.
 
@@ -124,10 +119,11 @@ Fixes, by cause:
 1. **Invalid JSON.** Find the block, run it through any JSON parser (`JSON.parse`), fix the
    reported position. Generate JSON-LD with `JSON.stringify` (or the language's encoder) from an
    object; do not build it by string concatenation.
-2. **HTML entities inside the script.** A script body is not HTML-decoded. `&amp;`, `&quot;` and
-   `&#39;` appear literally in the strings, and `\"` is the only way to include a quote. Write
-   the real character. Escape `<` as `<` when the content is user-controlled, so a
-   `</script>` in a string cannot break out of the tag.
+2. **HTML entities inside the script.** A script body is not HTML-decoded. Entities for the ampersand,
+   quote and apostrophe appear literally in the strings, and a backslash before a quote is the only way to
+   include one. Write the real character. When the content is user-controlled, replace each less-than
+   sign with its JSON unicode escape (a backslash, the letter u, then 003c), so a `</script>` in a string
+   cannot break out of the tag.
 3. **Missing required property.** Output the property from real data, or omit the whole node
    when the data does not exist. Do not emit empty strings.
 4. **Duplicate and conflicting blocks.** Identify every source (view-source, search for
@@ -154,10 +150,10 @@ no stack-specific causes beyond the above; see the recipes in the other schema s
 
 ## Verify
 
-1. Re-run `analyze_website_aeo` or the validator script on each page type (home, article,
+1. Re-run `analyze_website_aeo` or the validator on each page type (home, article,
    product, FAQ). `tech.structured-data-present` and `tech.structured-data-valid` should
    pass, and no item should be `(unparsed)`.
-2. Count the blocks: `curl -s URL | grep -c 'application/ld+json'`. It should equal the number
+2. Count the `application/ld+json` blocks in the served HTML. It should equal the number
    you intend.
 3. Run the Rich Results Test and the Schema Markup Validator on one URL per template. Errors
    must be zero; read warnings and decide.

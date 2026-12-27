@@ -91,8 +91,8 @@ dates correctly after the content has actually been updated.
 ## Implement
 
 1. **Source dates from the content, never the clock.** The right inputs are the CMS "modified" field,
-   a frontmatter `updated:` field, or the last git commit that touched the content file (for example
-   `git log -1 --format=%cI -- path/to/post.md`). Beware that a git commit date moves when someone
+   a frontmatter `updated:` field, or the date version control last recorded for the content file.
+   Beware that a version-control date moves when someone
    reformats or renames a file; use a frontmatter field if you need control.
 2. **One source feeds all three places.** Compute the date once per page, then render the visible
    date, the JSON-LD and the sitemap `lastmod` from the same value. That removes drift by design.
@@ -121,7 +121,7 @@ principle: find where the sitemap is generated and replace `new Date()` with the
 
 ## Verify
 
-1. Re-run the sitemap grep. Dates should vary across URLs, none in the future, none all equal.
+1. Re-read the sitemap's lastmod values. Dates should vary across URLs, none in the future, none all equal.
 2. Pick three pages. Confirm the visible date, JSON-LD date and sitemap lastmod agree.
 3. Re-run `analyze_website_aeo` and confirm `aeo.content-freshness` is no longer in `topFixes`.
    Check the sitemap rule by hand as described above.

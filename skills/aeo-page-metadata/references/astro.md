@@ -10,7 +10,7 @@ built-in metadata API. Metadata lives in a layout or a `<Head>` component that e
 // src/layouts/Base.astro
 interface Props { title: string; description: string; image?: string; type?: 'website' | 'article'; }
 const { title, description, image = '/og-default.png', type = 'website' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);   // needs `site` in astro.config
+const canonical = new URL(Astro.url.pathname, Astro.site);   // needs `site` in the Astro config
 const ogImage = new URL(image, Astro.site);
 ---
 <html lang="en">
@@ -37,7 +37,7 @@ should fail, not ship a generic one.
 
 ## Specifics
 
-- Set `site` in `astro.config.*`. Without it `Astro.site` is undefined and the canonical and OG
+- Set `site` in the Astro config. Without it `Astro.site` is undefined and the canonical and OG
   URLs break.
 - `lang`: for multilingual sites compute it from the route (the Astro i18n recipe derives it from
   `Astro.url`) rather than hard-coding `en`.
@@ -51,5 +51,5 @@ should fail, not ship a generic one.
 
 ## Verify
 
-Run `astro build` only if the user asks (heavy on small machines). Otherwise inspect the deployed
-page with `curl` and look at the `<head>`.
+Run a full build only if the user asks (heavy on small machines). Otherwise fetch the deployed page
+and look at the `<head>`.

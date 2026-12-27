@@ -16,15 +16,15 @@ isn't ChatGPT citing my site", "add Organization schema", "is GPTBot blocked").
 Install AEO Toolkit from the plugin directory in Claude, or follow the setup guide at
 https://advancelabs.dev/docs/aeo-toolkit/skills.
 
-The `toolkit` server asks you to sign in to your AEO Toolkit account on first use (`/mcp` → Authenticate). Connect Google and Bing on your project in the AEO Toolkit dashboard, and save AI provider keys under Settings; the server uses them, so you never paste a key into chat. If you already
+The `toolkit` server asks you to sign in to your AEO Toolkit account on first use. Connect Google and Bing on your project in the AEO Toolkit dashboard, and save AI provider keys under Settings; the server uses them, so you never paste a key into chat. If you already
 connected the AEO Toolkit connector another way, disconnect it to avoid duplicate tools.
 
 ## What it contains
 
-- `skills/`: 25 skills. Markdown instructions and per-stack recipes only. **No scripts, hooks, binaries
-  or local commands.** The skills edit files in your project only through Claude Code's normal,
-  permissioned editing tools.
-- `.claude-plugin/plugin.json`: one remote MCP server over HTTPS. Nothing runs locally.
+- `skills/`: 25 skills. Markdown instructions and per-stack recipes only. **Nothing in them runs by
+  itself.** The skills edit files in your project only through Claude Code's normal, permissioned
+  editing tools.
+- One remote MCP server over HTTPS. Nothing runs locally.
 
 ## What it sends, and where
 

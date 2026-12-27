@@ -44,11 +44,9 @@ With the MCP server: `analyze_website_aeo` returns the crawl-hint files it found
 
 Without it:
 
-```bash
-curl -sI https://example.com/llms.txt | head -8     # 200, content-type text/plain or text/markdown
-curl -s  https://example.com/llms.txt | head -20    # starts with "# Site name"
-curl -sI https://example.com/llms.txt | grep -i x-robots-tag
-```
+1. Fetch `/llms.txt` and read the response headers: status 200, content type `text/plain` or
+   `text/markdown`, and whether an `X-Robots-Tag` header is present.
+2. Read the first lines of the body. It should start with `# Site name`.
 
 ## Decide
 
@@ -118,9 +116,9 @@ indexes. it does not stop an AI agent fetching and reading the file, and the fil
 
 ## Verify
 
-1. `curl -sI https://example.com/llms.txt` shows `200`, a non-HTML content type, and
+1. The response headers for `https://example.com/llms.txt` show `200`, a non-HTML content type, and
    `x-robots-tag: noindex`.
-2. Every link in the file resolves: `grep -o 'https\?://[^) ]*' llms.txt | sort -u | xargs -n1 curl -s -o /dev/null -w "%{http_code} %{url}\n"` shows no 3xx/4xx.
+2. Every link in the file resolves: request each one and expect a 200, with no 3xx or 4xx.
 3. Re-run `analyze_website_aeo`. Both llms.txt rules pass.
 4. After a content change and rebuild, the file changed with it. If it did not, generation is not wired in.
 5. In Search Console, `gsc_url_inspect` on `https://example.com/llms.txt` after Google recrawls should show

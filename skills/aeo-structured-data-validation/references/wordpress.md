@@ -29,5 +29,5 @@ producing a complete graph is the classic cause of `aeo.entity-identity-consiste
 - Multisite: check each site separately.
 
 ## Verify
-Use the validator script from the main skill against saved HTML from the live URL, then the Rich
+Run the validator from the main skill against saved HTML from the live URL, then the Rich
 Results Test and Schema Markup Validator on the same URL.

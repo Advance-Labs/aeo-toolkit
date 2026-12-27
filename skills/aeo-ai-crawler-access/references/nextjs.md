@@ -28,4 +28,4 @@ export default function robots(): MetadataRoute.Robots {
 - On Vercel, also check Firewall rules and Attack Challenge Mode, which challenge bots at the
   edge regardless of robots.txt.
 
-Verify: `curl -s https://<prod-host>/robots.txt`.
+Verify: fetch `/robots.txt` from the production host and read it.

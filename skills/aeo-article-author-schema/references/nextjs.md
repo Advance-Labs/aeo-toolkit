@@ -14,22 +14,23 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const post = await getPost(slug);
   const author = await getAuthor(post.authorSlug);
-  const url = `${SITE}/blog/${slug}`;
-  const personId = `${SITE}/authors/${author.slug}#person`;
+  const url = SITE + '/blog/' + slug;
+  const authorUrl = SITE + '/authors/' + author.slug;
+  const personId = authorUrl + '#person';
 
   return (
     <article>
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@graph': [
-          { '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.title,
+          { '@type': 'BlogPosting', '@id': url + '#article', headline: post.title,
             url, mainEntityOfPage: { '@id': url },
             datePublished: post.publishedAt,          // ISO 8601 with offset
             dateModified: post.updatedAt ?? post.publishedAt,
             image: post.images, author: { '@id': personId }, publisher: { '@id': ORG_ID },
-            isPartOf: { '@id': `${SITE}/#website` } },
+            isPartOf: { '@id': SITE + '/#website' } },
           { '@type': 'Person', '@id': personId, name: author.name,
-            url: `${SITE}/authors/${author.slug}`, sameAs: author.links },
+            url: authorUrl, sameAs: author.links },
         ],
       }} />
       {/* visible byline from the same `author` object */}
@@ -40,5 +41,5 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
 
 Notes: store timestamps as ISO strings with an offset, not `Date.toString()`. Do not default
 `dateModified` to `new Date()`. For MDX/CMS content, map frontmatter fields; if `updatedAt` is
-absent, omit or reuse `publishedAt`. Check the output with `curl`, since a client component
+absent, omit or reuse `publishedAt`. Check the served HTML (view source), since a client component
 would hide the script from non-JS crawlers.
