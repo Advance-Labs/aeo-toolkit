@@ -64,10 +64,12 @@ With the MCP servers:
 Without MCP:
 
 ```bash
-curl -sI https://example.com/page | grep -iE "^HTTP|location|x-robots-tag"   # status, redirect, header noindex
-curl -s  https://example.com/page | grep -iE "rel=\"canonical\"|name=\"robots\"|hreflang"
+curl -s -D headers.txt https://example.com/page -o page.html
+grep -iE "^HTTP|location|x-robots-tag" headers.txt   # status, redirect, header noindex
+grep -iE "rel=\"canonical\"|name=\"robots\"|hreflang" page.html
 curl -sIL -o /dev/null -w "%{num_redirects} hops, final %{url_effective}\n" http://example.com/page
-curl -s https://example.com/sitemap.xml | grep -c "<loc>"
+curl -s https://example.com/sitemap.xml -o sitemap.xml
+grep -c "<loc>" sitemap.xml
 ```
 
 Search Console's Page indexing report and URL Inspection are the manual equivalents.

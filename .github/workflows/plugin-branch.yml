@@ -14,7 +14,6 @@ on:
       - 'skills/**'
       - '.claude-plugin/**'
       - 'LICENSE'
-      - 'brand/mark-512.png'
       - '.github/workflows/plugin-branch.yml'
   workflow_dispatch:
 
@@ -37,12 +36,12 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/plugin"
-          mkdir -p "$out/.claude-plugin" "$out/brand"
+          mkdir -p "$out/.claude-plugin"
           cp -R skills "$out/skills"
           cp .claude-plugin/plugin.json "$out/.claude-plugin/plugin.json"
           cp .claude-plugin/README.md "$out/README.md"
           cp LICENSE "$out/LICENSE"
-          cp brand/mark-512.png "$out/brand/mark-512.png"
+          cp .claude-plugin/icon.png "$out/.claude-plugin/icon.png"
           find "$out" \( -name .DS_Store -o -name Thumbs.db -o -name desktop.ini \) -delete
           echo "files: $(find "$out" -type f | wc -l)  size: $(du -sk "$out" | cut -f1) KiB"
 

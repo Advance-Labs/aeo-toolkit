@@ -79,21 +79,16 @@ How the audit defines the words, from `packages/schema-validator`:
 With the MCP server: `analyze_website_aeo` and read both rules plus the structured-data detail
 on the failing page.
 
-Without it, the validator is a library (there is no CLI). Install it in a scratch directory and
-run it over saved HTML:
+Without it, save the served HTML and list its JSON-LD blocks:
 
 ```bash
 curl -s https://example.com/page -o page.html
-npm install @advance-labs/schema-validator
-node --input-type=module -e "
-import { analyzeStructuredData } from '@advance-labs/schema-validator';
-import { readFileSync } from 'node:fs';
-const r = analyzeStructuredData(readFileSync('page.html', 'utf8'), 'https://example.com/page');
-console.log({ total: r.totalItems, invalid: r.invalidCount, types: r.typesPresent });
-for (const i of r.items) console.log(i.format, i.type || '(unparsed)', i.valid ? 'ok' : 'INVALID', i.missingRequired, i.warnings);"
+grep -o '<script type="application/ld+json">.*' page.html
 ```
 
-An `(unparsed)` item means invalid JSON; look at that block by hand. Fetch the page the way a
+Then paste the page's code into https://validator.schema.org and read each item's errors.
+
+A block the validator can't parse is invalid JSON; look at it by hand. Fetch the page the way a
 crawler does (no JavaScript), because the audit sees the served HTML; if the markup is only
 injected client-side, `present` fails here even though Google's renderer might see it
 (see `aeo-server-rendering`).

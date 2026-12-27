@@ -50,4 +50,4 @@ Render every panel with `hidden={active !== id}`, not `{active === id && panel}`
 the Server Component output.
 
 **Verify** against the production build, not `next dev`: `next build && next start`, then
-`curl -s localhost:3000/your-page | grep -c "your headline"`. Dev mode can differ.
+view the source of `localhost:3000/your-page` and search for your headline. Dev mode can differ.

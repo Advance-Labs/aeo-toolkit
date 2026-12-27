@@ -1,6 +1,7 @@
 # Astro 5
 
-**Sitemap:** `npx astro add sitemap`, and set `site` in `astro.config.mjs`. The integration
+**Sitemap:** add Astro's official `@astrojs/sitemap` integration
+(https://docs.astro.build/en/guides/integrations-guide/sitemap/), and set `site` in `astro.config.mjs`. The integration
 needs `site` to build.
 
 ```js
