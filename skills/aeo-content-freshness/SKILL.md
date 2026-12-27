@@ -57,16 +57,9 @@ outside what the tool summarizes), so check the sitemap by hand.
 
 **Without it.**
 
-```bash
-# Dates in sitemap
-curl -sL https://example.com/sitemap.xml -o sitemap.xml
-grep -oE '<lastmod>[^<]+' sitemap.xml | sort | uniq -c | sort -rn | head
-# Dates in a page's JSON-LD
-curl -sL https://example.com/post -o post.html
-grep -oE '"(dateModified|datePublished)"\s*:\s*"[^"]+"' post.html
-# Visible date
-grep -iE 'updated|published|<time' post.html
-```
+- Open `/sitemap.xml` and list the `<lastmod>` values. Count how often each one repeats.
+- Open the page source and find `dateModified` and `datePublished` in the JSON-LD.
+- Read the visible date on the page: a "Published" or "Updated" line, or a `<time>` element.
 
 A single value repeated across the whole sitemap, a value equal to today, or a value in the future
 is a bug. For a given post, the visible date, the JSON-LD date and the sitemap lastmod should
