@@ -35,9 +35,9 @@ Disallow: /
 }
 ```
 
-- `site` must be set in the Astro config, otherwise `site` is undefined here and the
-  `@astrojs/sitemap` integration refuses to build. The integration writes `sitemap-index.xml`
-  and `sitemap-0.xml`.
+- `site` must be set in the Astro config, otherwise `site` is undefined here and
+  Astro's official sitemap integration refuses to build. It writes `sitemap-index.xml` and
+  `sitemap-0.xml`.
 - Do not keep both `public/robots.txt` and `src/pages/robots.txt.ts`.
 - If the host is Cloudflare Pages/Workers, check the AI Crawl Control policy as described in
   the main skill. It can add its own `Disallow` lines on top of yours.

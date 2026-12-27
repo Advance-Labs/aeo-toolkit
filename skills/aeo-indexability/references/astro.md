@@ -1,25 +1,13 @@
 # Astro 5
 
-**Sitemap:** add Astro's official `@astrojs/sitemap` integration
-(https://docs.astro.build/en/guides/integrations-guide/sitemap/), and set `site` in the Astro config. The integration
-needs `site` to build.
+**Sitemap:** use Astro's official sitemap integration. The steps are in the
+[Astro sitemap guide](https://docs.astro.build/en/guides/integrations-guide/sitemap/). In the Astro config:
 
-```js
-// the Astro config file
-import { defineConfig } from 'astro/config'
-import sitemap from '@astrojs/sitemap'
-
-export default defineConfig({
-  site: 'https://example.com',
-  integrations: [
-    sitemap({
-      filter: (page) => !page.includes('/thank-you/'),
-      // lastmod: only set if you have a real per-page date; a single build-time value is the
-      // antipattern the audit flags. Check the integration docs for per-page serialize().
-    }),
-  ],
-})
-```
+- Set `site` to the production URL. The integration needs it to build.
+- List the sitemap integration under `integrations`.
+- Give it a `filter` that leaves out pages you do not want indexed, such as `/thank-you/`.
+- Set `lastmod` only if you have a real date for each page. One build-time value for every page is
+  the antipattern the audit flags. The guide covers `serialize()` for per-page dates.
 
 It writes `sitemap-index.xml` and `sitemap-0.xml`. Reference `sitemap-index.xml` in robots.txt.
 
