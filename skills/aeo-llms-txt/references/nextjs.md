@@ -1,40 +1,18 @@
 # Next.js (App Router)
 
-A route handler at `app/llms.txt/route.ts` builds the file from the same source as the sitemap.
+Build the file from the same list of pages as the sitemap, so the two cannot drift.
 
-```ts
-// app/llms.txt/route.ts
-import { getAllPages } from '@/lib/content' // your own manifest: { title, path, summary }[]
+1. Add a route file in the `app` folder for the path `/llms.txt`. It answers `GET` requests.
+2. Read your pages from the same function `app/sitemap.ts` uses. Each page needs a title, a path and a
+   one-sentence summary.
+3. Write the text in the format shown in the main skill: the site name as the title, a one-line quote
+   that says what the site is, then a section with one link line per page. Use full URLs.
+4. Return it as plain text in UTF-8, and add the response header `X-Robots-Tag` with the value
+   `noindex`.
+5. Make the route static, so it is built once per deploy. If pages change between deploys, let it
+   refresh on a timer instead.
 
-export const dynamic = 'force-static' // build once; use revalidate for ISR
+A static `public/llms.txt` also works. Then set the same `X-Robots-Tag` response header for that path in
+the Next.js config.
 
-export async function GET() {
-  const pages = await getAllPages()
-  const body = [
-    '# Example Co',
-    '',
-    '> Example Co makes invoicing software for small agencies in Canada.',
-    '',
-    '## Docs',
-    ...pages.map((p) => mdLink(p.title, 'https://example.com' + p.path, p.summary)),
-    '',
-  ].join('\n')
-
-  return new Response(body, {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'X-Robots-Tag': 'noindex',
-    },
-  })
-}
-```
-
-`mdLink(title, url, summary)` is your own small helper. It returns one list line: a dash, the title as a
-Markdown link to the URL, a colon, then the summary.
-
-Share `getAllPages()` with `app/sitemap.ts` so they cannot drift.
-
-If you prefer a static file in `public/llms.txt`, use the custom response headers option in the Next.js
-config file. Match the path `/llms.txt` and send `X-Robots-Tag` with the value `noindex`.
-
-Check that no login or redirect rule catches `/llms.txt`.
+Open `/llms.txt` on the live site and check that no login page or redirect gets in the way.
