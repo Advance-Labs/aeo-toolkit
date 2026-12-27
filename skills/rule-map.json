@@ -1,5 +1,5 @@
 {
-  "$comment": "Every scoring rule id -> the one skill that teaches how to fix it. Enforced by packages/scoring/src/skills-map.test.ts.",
+  "comment": "Every scoring rule id -> the one skill that teaches how to fix it. Enforced by packages/scoring/src/skills-map.test.ts.",
   "rules": {
     "aeo.ai-bots-allowed": "aeo-ai-crawler-access",
     "aeo.answerable-content": "aeo-answer-first-content",

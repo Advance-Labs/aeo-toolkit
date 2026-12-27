@@ -1,11 +1,11 @@
 # Astro 5
 
 **Sitemap:** add Astro's official `@astrojs/sitemap` integration
-(https://docs.astro.build/en/guides/integrations-guide/sitemap/), and set `site` in `astro.config.mjs`. The integration
+(https://docs.astro.build/en/guides/integrations-guide/sitemap/), and set `site` in the Astro config. The integration
 needs `site` to build.
 
 ```js
-// astro.config.mjs
+// the Astro config file
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 
@@ -28,7 +28,7 @@ Use `Astro.site`, not `Astro.url.origin`, so preview hosts never leak into produ
 
 **Redirects:** static redirects in config; they output meta-refresh HTML pages on static
 builds, which is weaker than a server 301. On a host with its own redirect file (`_redirects`,
-`vercel.json`), prefer the host-level 301.
+the Vercel project config), prefer the host-level 301.
 
 ```js
 redirects: { '/old-page': '/new-page' }

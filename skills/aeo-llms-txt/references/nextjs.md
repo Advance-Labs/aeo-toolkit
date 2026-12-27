@@ -16,7 +16,7 @@ export async function GET() {
     '> Example Co makes invoicing software for small agencies in Canada.',
     '',
     '## Docs',
-    ...pages.map((p) => `- [${p.title}](https://example.com${p.path}): ${p.summary}`),
+    ...pages.map((p) => mdLink(p.title, 'https://example.com' + p.path, p.summary)),
     '',
   ].join('\n')
 
@@ -29,9 +29,12 @@ export async function GET() {
 }
 ```
 
+`mdLink(title, url, summary)` is your own small helper. It returns one list line: a dash, the title as a
+Markdown link to the URL, a colon, then the summary.
+
 Share `getAllPages()` with `app/sitemap.ts` so they cannot drift.
 
-If you prefer a static file in `public/llms.txt`, add the header in `next.config.ts`:
+If you prefer a static file in `public/llms.txt`, add the header in the Next.js config file:
 
 ```ts
 async headers() {

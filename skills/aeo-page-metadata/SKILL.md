@@ -62,11 +62,8 @@ Details that change how you fix things:
   `tech.open-graph-complete`, `tech.twitter-card`, `tech.viewport-mobile` or `tech.unique-titles`
   (social, mobile and indexing categories). The crawl is also capped at 10 pages.
 
-**Without the MCP server**, spot-check with curl:
-
-```bash
-curl -sL https://example.com/page | grep -oiE '<(title|meta|html|link rel="canonical")[^>]*>?[^<]*' | head -40
-```
+**Without the MCP server**, spot-check the served HTML of a page: read its `html` tag, `title`, every
+`meta` tag and the canonical link.
 
 For site-wide checks run a crawler of your choice or the scoring package against the crawl output.
 
@@ -125,7 +122,7 @@ Per-stack recipes: read the file for the project's stack.
 ## Verify
 
 1. Re-run `analyze_website_aeo` and confirm the metadata rules left `topFixes`. For the rules it
-   does not summarize, re-check with curl on the affected pages.
+   does not summarize, re-check the served HTML of the affected pages.
 2. View source (not DevTools) on a rendered page. The tags must be in the HTML the server sends.
    Tags injected by client-side JavaScript may never be seen by crawlers and link-preview bots.
 3. Test a link preview with a sharing debugger from the platform in question.

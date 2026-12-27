@@ -33,7 +33,7 @@ supports `\b`. Add words for the site's market when they mean the same thing, su
    page dimension because the fix happens on the page, not on the query.
 3. Apply the regex to the query string, case-insensitive. The tool returns all rows, so
    filter them yourself. On a large property the result can be too large to read inline.
-   Write it to a file and filter it with `jq` or a short script.
+   Write it to a file and filter it there.
 4. Also total all impressions, so you can report what share of the site's search
    visibility is high-intent. A low share is a finding in itself.
 

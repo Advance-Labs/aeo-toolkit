@@ -32,11 +32,7 @@ Notes:
 - `og:image` and `og:url` should be absolute URLs.
 - Every `<img>` needs an `alt` attribute. `alt=""` means decorative. Omitting the attribute counts
   as missing in the audit.
-- With many hand-written pages, check duplicates with a one-liner over the built files:
-
-```bash
-grep -rhoE '<title>[^<]*' --include=*.html . | sort | uniq -d
-```
-
+- With many hand-written pages, collect the `<title>` of every built HTML file and look for any that
+  appear more than once.
 - If a template copies one page's head into all pages, the duplicate-title and duplicate-description
   problems follow immediately. Search for the template.

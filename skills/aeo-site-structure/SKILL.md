@@ -53,24 +53,15 @@ if it failed (it sits in the aeo category). It does not list `tech.internal-link
 unless it fails; the E-E-A-T rules are not in its summary at all. For indexing status of suspected
 orphans, call `gsc_url_inspect` on up to 25 URLs and read `coverageState`.
 
-**Without it.** Check breadcrumbs:
-
-```bash
-curl -sL https://example.com/shop/shoes/runner | grep -c 'BreadcrumbList'
-curl -sL https://example.com/shop/shoes/runner | grep -oE '"@type"\s*:\s*"BreadcrumbList"'
-```
+**Without it.** Check breadcrumbs: fetch a deep page (for example a product page) and look in the served
+HTML for a JSON-LD node whose `@type` is `BreadcrumbList`.
 
 Find orphans on a small site: take the sitemap URLs, and for each one search the other pages for a
 link to it. A URL that appears in the sitemap but is linked from no page (other than itself) is an
 orphan.
 
-```bash
-# URLs in the sitemap
-curl -sL https://example.com/sitemap.xml | grep -oE '<loc>[^<]+' | sed 's/<loc>//' > /tmp/urls.txt
-# For one URL, how many sitemap pages link to it?
-target=/guides/pricing
-while read u; do curl -sL "$u" | grep -q "href=\"$target\"" && echo "$u"; done < /tmp/urls.txt | wc -l
-```
+List every `<loc>` in the sitemap. For each target path, fetch the other sitemap pages and count how many
+contain a link to it.
 
 On larger sites use a crawler that reports inlinks per URL and filter for zero or one.
 

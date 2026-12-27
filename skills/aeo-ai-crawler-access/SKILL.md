@@ -39,17 +39,17 @@ access per bot.
 
 Without it:
 
-```bash
-curl -sI https://example.com/robots.txt | head -5      # 200 and not text/html
-curl -s  https://example.com/robots.txt
-# Does the CDN treat bots differently from robots.txt? Compare status codes:
-curl -s -o /dev/null -w "%{http_code}\n" -A "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot" https://example.com/
-curl -s -o /dev/null -w "%{http_code}\n" -A "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)" https://example.com/
-```
+1. Fetch `/robots.txt` and look at the response headers. Expect status 200 and a content type that is
+   not `text/html`. Then read the body.
+2. Check whether the CDN treats bots differently from robots.txt. Request the home page once with a
+   normal browser user agent, then again with a bot's user agent, and compare the status codes. Use
+   the full strings the vendors publish:
+   - GPTBot: `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot`
+   - PerplexityBot: `Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)`
 
 A 403, 429 or a challenge page for a bot while a normal browser gets 200 means something in
 front of the site is blocking it, whatever robots.txt says. Caveat: a CDN that verifies bots
-by IP range will let the real bot through and block your spoofed curl, so a `200` here proves
+by IP range will let the real bot through and block your imitation, so a `200` here proves
 little and a `403` is a hint, not proof. Server logs and the CDN's bot analytics are the real
 evidence.
 
@@ -163,7 +163,7 @@ Per-stack file recipes: read `references/nextjs.md`, `references/astro.md`,
 
 ## Verify
 
-1. `curl -s https://example.com/robots.txt` shows the groups you intended, as text/plain.
+1. Fetching `https://example.com/robots.txt` shows the groups you intended, as text/plain.
 2. Re-run `analyze_website_aeo`. `tech.robots-present` should pass. `aeo.ai-bots-allowed`
    should pass if you allowed all five key bots; if you chose option 2 or 3 it will fail
    by design, and the report should say which bots are blocked on purpose.

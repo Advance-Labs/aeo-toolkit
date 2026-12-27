@@ -1,10 +1,11 @@
 # Structured data validation in Next.js
 
 - Emit JSON-LD as a native `<script type="application/ld+json">` in a server component, with
-  `JSON.stringify(data).replace(/</g, '\\u003c')` (Next.js JSON-LD guide, verified 2026-11-13).
+  `JSON.stringify(data)` and every less-than sign replaced by its JSON unicode escape: a backslash, the
+  letter u, then 003c (Next.js JSON-LD guide, verified 2026-11-13).
   Building the string yourself is how invalid JSON gets in.
-- Validate the output, not the component: `curl -s http://localhost:3000/path` against a
-  production build (`next build && next start`), since dev rendering can differ.
+- Validate the output, not the component: fetch the page from a production build, since dev rendering
+  can differ.
 - Common duplicates: a root `layout.tsx` that emits an Organization plus a page that emits its
   own with a different `@id`, or a third-party SEO package (`next-seo`) running alongside hand
   written blocks. Pick one.
