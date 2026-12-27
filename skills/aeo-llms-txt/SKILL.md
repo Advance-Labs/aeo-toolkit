@@ -103,12 +103,6 @@ sitemap, from the same content list, so the two cannot disagree. Where a manifes
 already exists (CMS, MDX frontmatter, route list), loop over it. Per-stack code:
 `references/nextjs.md`, `references/astro.md`, `references/static-html.md` (also WordPress).
 
-The Advance Labs `create-llms-txt` npm package (`npm create llms-txt`) writes a starter file by
-reading a project's routes, supports Next, Astro, SvelteKit, Nuxt, WordPress themes and plain
-HTML, and never overwrites an existing file. It is separate from this toolkit's packages and its
-output is a starting point: review the summary and prune it. Its output includes extra sections
-beyond the minimal format above.
-
 **Serve it with `X-Robots-Tag: noindex`.** Otherwise Google can index the file, and because it
 repeats your page titles and descriptions it can compete with the real pages in results. We saw
 this on advancelabs.dev: our own `/llms.txt` was showing up for queries that our llms.txt
@@ -147,5 +141,4 @@ indexes. it does not stop an AI agent fetching and reading the file, and the fil
 - llmstxt.org specification, v2, modified August 10, 2026 (format, subpath files, "Optional" section, `.md` page variants; the page does not define llms-full.txt): https://llmstxt.org/ (verified 2026-11-13)
 - John Mueller on llms.txt and noindex, as reported by Search Engine Roundtable (primary post is on Bluesky and could not be fetched here): https://www.seroundtable.com/google-noindex-llms-txt-39798.html and https://www.seroundtable.com/google-ai-llms-txt-39607.html (verified 2026-11-13 via search results and one page fetch; secondary reporting)
 - Google, AI features and your website (no additional requirements for AI Overviews): https://developers.google.com/search/docs/appearance/ai-features (verified 2026-11-13)
-- npm package `create-llms-txt` 1.0.0 (published 2026-09-24 by Advance Labs Inc.): https://www.npmjs.com/package/create-llms-txt (verified 2026-11-13 via the npm registry)
 - Adoption claims in the llmstxt.org page (thousands of sites, OpenAI/Anthropic/Gemini publishing their own) are the spec author's, not independently checked.

@@ -59,11 +59,13 @@ outside what the tool summarizes), so check the sitemap by hand.
 
 ```bash
 # Dates in sitemap
-curl -sL https://example.com/sitemap.xml | grep -oE '<lastmod>[^<]+' | sort | uniq -c | sort -rn | head
+curl -sL https://example.com/sitemap.xml -o sitemap.xml
+grep -oE '<lastmod>[^<]+' sitemap.xml | sort | uniq -c | sort -rn | head
 # Dates in a page's JSON-LD
-curl -sL https://example.com/post | grep -oE '"(dateModified|datePublished)"\s*:\s*"[^"]+"'
+curl -sL https://example.com/post -o post.html
+grep -oE '"(dateModified|datePublished)"\s*:\s*"[^"]+"' post.html
 # Visible date
-curl -sL https://example.com/post | grep -iE 'updated|published|<time'
+grep -iE 'updated|published|<time' post.html
 ```
 
 A single value repeated across the whole sitemap, a value equal to today, or a value in the future

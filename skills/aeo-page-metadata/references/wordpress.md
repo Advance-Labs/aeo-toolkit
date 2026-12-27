@@ -43,5 +43,5 @@ images by hand, and for decorative images leave the alt empty but ensure the the
 
 ## Verify
 
-`curl -sL` the page and read the `<head>`. Caching plugins can serve stale HTML; purge the cache
+View the page source and read the `<head>`. Caching plugins can serve stale HTML; purge the cache
 after changes before concluding the edit failed.

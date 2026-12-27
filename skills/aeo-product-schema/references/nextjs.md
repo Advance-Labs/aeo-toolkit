@@ -40,4 +40,4 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
 Build it from the same object that renders the visible price. If the page is cached or
 statically generated, make sure revalidation covers price and stock, or markup goes stale.
-Verify the markup is in the server-rendered HTML (`curl`), not injected client-side.
+Verify the markup is in the server-rendered HTML (view source), not injected client-side.
