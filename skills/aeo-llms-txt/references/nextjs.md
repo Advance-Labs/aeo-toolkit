@@ -34,12 +34,7 @@ Markdown link to the URL, a colon, then the summary.
 
 Share `getAllPages()` with `app/sitemap.ts` so they cannot drift.
 
-If you prefer a static file in `public/llms.txt`, add the header in the Next.js config file:
+If you prefer a static file in `public/llms.txt`, use the custom response headers option in the Next.js
+config file. Match the path `/llms.txt` and send `X-Robots-Tag` with the value `noindex`.
 
-```ts
-async headers() {
-  return [{ source: '/llms.txt', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] }]
-}
-```
-
-Check auth/redirect middleware does not catch `/llms.txt`.
+Check that no login or redirect rule catches `/llms.txt`.
