@@ -27,7 +27,7 @@ The browser audit tools need no account and no card. The Free plan is $0 with no
 
 Prices are in US dollars, per workspace. One check is one question asked of one engine. Pro adds shareable reports and PDF. Agency adds white-label client reports, ROI scorecards, prospect workspaces and a Clients page. Limits for Google rankings, backlinks, traffic estimates and full crawls are in the [dashboard tour](dashboard-tour.md#plans-and-limits). The Free plan includes the MCP servers.
 
-Two things cost you money outside the plan. On the aeo-research server, citation checks use your own Perplexity API key, and outreach drafts use your own model provider key. Done-for-you AI search maintenance is a separate service, scoped on a call.
+Outreach drafts use your own AI provider key, saved in your account. The aeo-research server costs nothing and takes no key. Done-for-you AI search maintenance is a separate service, scoped on a call.
 
 ![Free, Pro and Agency plans on the pricing page, at 0, 29 and 99 dollars a month, each with its list of included limits.](../assets/pricing-plans.webp)
 
@@ -45,7 +45,7 @@ Two things cost you money outside the plan. On the aeo-research server, citation
 
 It depends on where you run the check.
 
-- **aeo-research server tools** (`check_ai_visibility`, `get_visibility_report`, `compare_competitor_visibility`, `discover_ranking_prompts`) query **Perplexity Sonar only**, with your own Perplexity key. A result means "cited by Perplexity".
+- **The aeo-research server** does not check AI answers. It audits pages and researches links.
 - **The dashboard** asks each question of Perplexity, GPT, Gemini and Claude, each with live web search. It also measures Google AI Overviews and Google AI Mode. These are API answers, not screenshots of the consumer apps. GPT and Gemini answer through a Perplexity web-search tool, and Claude answers through Anthropic's own web search, so they show whether those models name you when they have search results, not what the consumer apps show. [How visibility is calculated](how-visibility-is-calculated.md) has the detail.
 - **The aeo-toolkit server's** visibility tools run against the engines configured for your workspace and save the result to your dashboard.
 
@@ -67,7 +67,7 @@ Everything on the aeo-research server is read-only.
 
 From the [privacy policy](https://aeo.advancelabs.dev/privacy):
 
-- **aeo-research server:** stores no results and keeps no record of your calls beyond the host's standard request logs. Keys you pass are used for that request only and are not saved or logged.
+- **aeo-research server:** stores no results and keeps no record of your calls beyond the host's standard request logs. It takes no keys.
 - **aeo-toolkit server and dashboard:** your email, the sites, questions and competitors you add, the results of checks and audits, and usage counts. Google connection tokens, Bing keys and saved AI provider keys are stored encrypted.
 - **Search Console, GA4 and Bing reports:** fetched when you ask and not kept. The one exception is one weekly number per AI assistant for the GA4 property you pick for a project.
 - **Chrome extension:** sends nothing about the page you audit. Its only network requests go to the audited site's own `robots.txt`, `sitemap.xml` and `llms.txt`.

@@ -30,7 +30,7 @@ Free, no sign-up, hosted at [advancelabs.dev/tools](https://advancelabs.dev/tool
 ## MCP servers — 2
 
 Served by the hosted platform as Streamable-HTTP route handlers via the `mcp-handler` adapter.
-**Research has 12 tools and AEO Toolkit has 73; 74 distinct tools in total.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
+**Research has 7 tools, none taking an API key, and AEO Toolkit has 74, including those 7.** The connection page is [`/mcp`](https://advancelabs.dev/mcp).
 Every research tool is **read-only**. No tool edits your site. Some AEO Toolkit tools act on your
 account and say so in their annotations (`readOnlyHint: false`):
 
@@ -71,8 +71,8 @@ is required — the bare `/api/mcp/<slug>` returns the adapter's own "Not found"
 
 | Server | Endpoint | Auth | Tools |
 |---|---|---|---|
-| Research | `/api/mcp/research/mcp` | none | `analyze_website_aeo`, `check_ai_visibility`, `discover_ranking_prompts`, `get_visibility_report`, `compare_competitor_visibility`, `find_prospects`, `find_mentions`, `extract_contact_info`, `check_page_history`, `generate_outreach_email`, `verify_page_links`, `find_competitor_link_sources` |
-| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 73: the 21 search tools and the 3 AI crawler tools; the 6 project tools plus `list_workspaces`; the 6 visibility, audit and explanation tools; the 6 keyword and rank tools; the 5 link-index tools; the 5 indexing tools; the 7 backlink and outreach tools; the 3 traffic tools; the 4 crawl tools; the 5 report tools; and `get_gsc_query_history`, which may be switched off on the hosted server |
+| Research | `/api/mcp/research/mcp` | none | `analyze_website_aeo`, `find_mentions`, `find_prospects`, `find_competitor_link_sources`, `verify_page_links`, `extract_contact_info`, `check_page_history` |
+| AEO Toolkit (account) | `/api/mcp/search/mcp` | AEO Toolkit account sign-in (OAuth); Google, Bing and AI keys come from the account. Legacy Google BYOK + `x-bing-api-key` still work for the search tools | 74: the 21 search tools and the 3 AI crawler tools; the 6 project tools plus `list_workspaces`; the 7 visibility, audit and explanation tools; the 6 keyword and rank tools; the 5 link-index tools; the 5 indexing tools; the 7 backlink and outreach tools; the 3 traffic tools; the 4 crawl tools; the 5 report tools; and `get_gsc_query_history`, which may be switched off on the hosted server |
 
 The account server kept the search server's URL. `/api/mcp/toolkit/mcp` (the old signed-in server) and
 `/api/mcp/ga-gsc/mcp` still work as compatibility aliases, so existing client configs need no change.

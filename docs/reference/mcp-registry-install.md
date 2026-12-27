@@ -9,7 +9,7 @@ The AEO Toolkit runs two hosted MCP servers. They are listed in the official
 There is nothing to install locally: each server is a Streamable-HTTP endpoint, and you point your
 client at its URL.
 
-**aeo-research has 12 tools and AEO Toolkit has 73 (74 distinct).** No tool edits your site. Every
+**aeo-research has 7 tools and AEO Toolkit has 74.** Every aeo-research tool is also on AEO Toolkit. No tool edits your site. Every
 research tool is read-only. Some AEO Toolkit tools act on your account and are annotated
 `readOnlyHint: false`, such as the tools that save to your dashboard, submit URLs, change or delete a project,
 start a crawl or fetch fresh data. The [tool reference](tools.md) lists them.
@@ -18,17 +18,15 @@ start a crawl or fetch fresh data. The [tool reference](tools.md) lists them.
 
 | Registry name | Endpoint | Tools | Sign-in |
 |---|---|---|---|
-| `dev.advancelabs/aeo-research` | `https://aeo.advancelabs.dev/api/mcp/research/mcp` | 12 | None |
-| `dev.advancelabs/aeo-search` (title "AEO Toolkit") | `https://aeo.advancelabs.dev/api/mcp/search/mcp` | 71 | OAuth 2.1 with the AEO Toolkit account |
+| `dev.advancelabs/aeo-research` | `https://aeo.advancelabs.dev/api/mcp/research/mcp` | 7 | None |
+| `dev.advancelabs/aeo-search` (title "AEO Toolkit") | `https://aeo.advancelabs.dev/api/mcp/search/mcp` | 74 | OAuth 2.1 with the AEO Toolkit account |
 
-**aeo-research** has the five visibility tools (`analyze_website_aeo`, `check_ai_visibility`,
-`discover_ranking_prompts`, `get_visibility_report`, `compare_competitor_visibility`) and the seven
-backlink tools (`find_mentions`, `find_prospects`, `find_competitor_link_sources`,
-`verify_page_links`, `extract_contact_info`, `check_page_history`, `generate_outreach_email`). Its
-visibility tools query Perplexity with your own Perplexity key.
+**aeo-research** has the AEO audit (`analyze_website_aeo`) and six backlink tools (`find_mentions`,
+`find_prospects`, `find_competitor_link_sources`, `verify_page_links`, `extract_contact_info`,
+`check_page_history`). None of them takes an API key.
 
 **AEO Toolkit** adds Google Search Console, GA4 and Bing Webmaster data, saved visibility checks on
-your workspace's engines, keyword volumes, indexing tools and the same backlink tools. The full
+your workspace's engines, keyword volumes, indexing tools, outreach drafts and the same backlink tools. The full
 list is in the [tool reference](tools.md).
 
 The registry still shows `dev.advancelabs/aeo-visibility` and `dev.advancelabs/aeo-backlink`. They
@@ -97,9 +95,7 @@ client then opens a browser to sign in to AEO Toolkit. Google and Bing come from
 your AEO Toolkit project, and AI provider keys from the account settings. A raw Google token as
 `Authorization: Bearer` and a Bing key in `x-bing-api-key` still work for the search tools.
 
-**aeo-research** needs no sign-in. The visibility tools take your own Perplexity API key as a
-tool argument. Six of the seven backlink tools take no key; `generate_outreach_email` takes your
-own model API key. Keys are used for that request only and are never stored or logged.
+**aeo-research** needs no sign-in and takes no API key.
 
 ## Compatibility alias
 
