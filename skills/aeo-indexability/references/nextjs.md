@@ -10,7 +10,7 @@ import { getAllPages } from '@/lib/content' // { path, updatedAt: Date }[]
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = await getAllPages()
   return pages.map((p) => ({
-    url: `https://example.com${p.path}`,
+    url: 'https://example.com' + p.path,
     lastModified: p.updatedAt, // the content's edit date, never new Date()
   }))
 }
@@ -26,18 +26,18 @@ export const metadata = { alternates: { canonical: '/pricing' } }
 // or per dynamic route:
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  return { alternates: { canonical: `/blog/${slug}` } }
+  return { alternates: { canonical: '/blog/' + slug } }
 }
 ```
 
 With `metadataBase: new URL('https://example.com')` this renders an absolute canonical.
 
 **noindex:** `export const metadata = { robots: { index: false, follow: true } }` on the page.
-Search the codebase for `index: false` and for `X-Robots-Tag` in `next.config` and middleware
+Search the codebase for `index: false` and for `X-Robots-Tag` in the Next.js config and middleware
 when something is unexpectedly noindex. Preview deployments often set noindex by design; make
 sure that logic keys off the environment, not a flag that reaches production.
 
-**Redirects** in `next.config.ts`; use `permanent: true` (308) and point at the final URL:
+**Redirects** in the Next.js config file; use `permanent: true` (308) and point at the final URL:
 
 ```ts
 async redirects() {
@@ -46,6 +46,6 @@ async redirects() {
 ```
 
 Check for a loop between a trailing-slash setting (`trailingSlash`) and a redirect rule that
-adds or removes the slash. `curl -sIL` on the URL shows it.
+adds or removes the slash. Following the URL's redirects one at a time shows it.
 
 **hreflang:** `alternates: { languages: { 'en-CA': '/en-ca', 'fr-CA': '/fr-ca' } }` in metadata.

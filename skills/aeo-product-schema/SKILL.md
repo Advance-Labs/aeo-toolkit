@@ -31,8 +31,7 @@ measurable proxy is whether engines cite the product page for shopper questions 
 ## Detect
 
 1. Call `analyze_website_aeo` on a product URL and read its structured-data findings.
-2. Inspect the page itself: `curl -s URL | grep -o '<script type="application/ld+json">.*'`
-   or view source and search `ld+json`. Also run Google's Rich Results Test and
+2. Inspect the page itself: view source and search for `ld+json`. Also run Google's Rich Results Test and
    validator.schema.org.
 3. Look for these problems: no Product node; two Product nodes (theme plus an SEO plugin);
    price or availability that differs from the visible page; `offers` missing `priceCurrency`;

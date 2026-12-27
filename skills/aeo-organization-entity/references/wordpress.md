@@ -30,11 +30,6 @@ Organization node too; extend it with the `rank_math/json_ld` filter.
 - Verify what is actually served (view-source, or the validator), because caching and
   optimisation plugins sometimes serve stale markup.
 
-Filter sketch (put in a small must-use plugin or child theme, not the parent theme):
-
-```php
-add_filter('wpseo_schema_organization', function ($data) {
-    $data['sameAs'][] = 'https://www.wikidata.org/wiki/Q0000000'; // only if the item is real
-    return $data;
-});
-```
+Using the Yoast filter: in a small must-use plugin or child theme (not the parent theme), add a callback
+on `wpseo_schema_organization`. It receives the node as an array. Append the profile URL to its `sameAs`
+list (a Wikidata URL only if the item is real) and return the array.

@@ -45,8 +45,9 @@ found but did not parse still counts on its URL alone. And the checks only see p
 reached (12 for E-E-A-T), so a footer-only link on a deep page can be missed.
 
 With the MCP server: call `analyze_website_aeo` with the site URL and read which of these IDs
-fail. Without it: `curl -sI https://example.com/about` for each path, `curl -sI http://example.com`
-(expect a redirect to https), and `curl -s URL | grep -i 'rel="canonical"'` on a few pages.
+fail. Without it: request each path (for example `https://example.com/about`) and check it returns 200,
+request `http://example.com` and expect a redirect to https, and look for the `rel="canonical"` link
+in the served HTML of a few pages.
 
 ## Decide
 
@@ -84,7 +85,7 @@ site work; apply the stack's normal canonical and footer mechanism.
 
 ## Verify
 
-Re-run `analyze_website_aeo` (or the curl checks) and confirm the six IDs above now pass. Passing
+Re-run `analyze_website_aeo` (or the manual checks) and confirm the six IDs above now pass. Passing
 means the URL patterns resolve with a 200 and appear in the crawl. Then read the pages yourself:
 a pass on an empty page is not a fix.
 

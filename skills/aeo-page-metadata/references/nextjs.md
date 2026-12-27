@@ -35,7 +35,7 @@ import type { Metadata } from 'next';
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);            // your data call
-  const url = `/guides/${slug}`;
+  const url = '/guides/' + slug;
   return {
     title: post.title,                          // gets the " | Acme" template
     description: post.summary,

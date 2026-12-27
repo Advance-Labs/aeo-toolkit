@@ -34,8 +34,8 @@ for human readers.
 
 ## Detect
 
-Rule IDs this skill owns, with what the audit actually checks (from `@advance-labs/scoring` and
-`@advance-labs/html-parser`):
+Rule IDs this skill owns, with what the audit actually checks (from the open-source AEO
+Toolkit scoring and HTML parser packages):
 
 | Rule | Passes when | Read it carefully |
 |---|---|---|
@@ -56,9 +56,7 @@ failed but not which page. Use the fallback below to find the pages.
 
 **Without it.** Fetch the page and read the outline:
 
-```bash
-curl -sL https://example.com/guide | grep -oiE '<h[1-6][^>]*>.*?</h[1-6]>' | sed -E 's/<[^>]+>//g'
-```
+list every h1 to h6 in the served HTML, in order, with its level and text (strip any tags inside it).
 
 Look at the heading list the way a reader would. Then read the first paragraph under each heading.
 
@@ -116,7 +114,7 @@ that is not visible on the page.
 
 ## Verify
 
-1. Re-run `analyze_website_aeo` (or re-read the outline with the curl command) and confirm the
+1. Re-run `analyze_website_aeo` (or re-read the heading outline) and confirm the
    owned rules that failed now pass. Remember the audit caps at 10 pages and several rules are
    site-wide, so a pass may come from other pages.
 2. Check outline validity yourself: one h1, no level skipped on the way down.

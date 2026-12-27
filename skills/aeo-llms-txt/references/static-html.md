@@ -16,26 +16,16 @@ location = /llms.txt { add_header X-Robots-Tag "noindex"; }
 </Files>
 ```
 
-Netlify / Cloudflare Pages: `_headers` file, see `astro.md`. Vercel: `vercel.json` headers.
+Netlify / Cloudflare Pages: `_headers` file, see `astro.md`. Vercel: `headers` in the project config.
 
 **WordPress.** A physical `llms.txt` in the web root is served as-is; add the header at the
-server as above. To generate dynamically, serve it from a rewrite and emit the header in PHP:
+server as above. To generate it dynamically, use the `template_redirect` action in a small must-use plugin:
 
-```php
-add_action( 'template_redirect', function () {
-    if ( untrailingslashit( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) ) !== '/llms.txt' ) {
-        return;
-    }
-    status_header( 200 );
-    header( 'Content-Type: text/plain; charset=utf-8' );
-    header( 'X-Robots-Tag: noindex' );
-    echo "# " . get_bloginfo( 'name' ) . "\n\n> " . get_bloginfo( 'description' ) . "\n\n## Pages\n";
-    foreach ( get_pages() as $p ) {
-        echo '- [' . $p->post_title . '](' . get_permalink( $p ) . ")\n";
-    }
-    exit;
-} );
-```
+1. Return early unless the request path is exactly `/llms.txt`.
+2. Send status 200, `Content-Type: text/plain; charset=utf-8` and `X-Robots-Tag: noindex`.
+3. Print the site name as an h1, the site description as a blockquote, then a `## Pages` heading.
+4. Loop over `get_pages()` and print one Markdown list link per page, from its title and permalink.
+5. Exit, so the theme does not render after it.
 
 A physical file is simpler and more predictable than the dynamic route. Some SEO plugins may
 generate this file themselves (not verified here); if one does, use it and add the header.

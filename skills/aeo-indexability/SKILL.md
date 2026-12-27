@@ -138,7 +138,7 @@ Bing coverage is worth fixing for Copilot and Bing alone.
 3. `bing_index_health` with `url`, then `DocumentSize > 0`. Do not read `isPageIndexed`.
 4. `engine_divergence` or `compare_engines` a few weeks later. The Google-vs-Bing gap for the fixed
    pages should narrow.
-5. Spot-check redirects: `curl -sIL` shows one hop and a 200 at the end.
+5. Spot-check redirects: following each old URL shows one hop and a 200 at the end.
 
 ## Pitfalls
 

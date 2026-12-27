@@ -46,7 +46,7 @@ can't show, run that skill's own **Detect** step:
 - The AEO Toolkit Chrome extension runs every rule on the open tab. Crawl-wide rules are skipped
   in single-page mode.
 - The audit tool at advancelabs.dev/tools/audit runs the hosted audit.
-- `@advance-labs/scoring` is a library with no CLI. Use it only if you are already writing code
+- The open-source AEO Toolkit scoring package is a library with no CLI. Use it only if you are already writing code
   that builds a `ScoringContext`.
 - If none of these is possible, work from the user's report. Rule IDs are the same everywhere.
 

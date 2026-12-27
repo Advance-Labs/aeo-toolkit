@@ -34,7 +34,7 @@ with no overlap.
   so rewriting it will not help. Look instead at seasonality, a SERP layout change, an AI
   Overview absorbing clicks, or falling demand for the query.
 - **`lostRank: null`** — no comparable position, usually because the page drew no impressions
-  in one window. Check whether it was deindexed, redirected, or newly published rather than
+  in one of the two periods. Check whether it was deindexed, redirected, or newly published rather than
   treating it as decay.
 
 Confusing the first two wastes the most time. Rewriting a page that never lost rank is work

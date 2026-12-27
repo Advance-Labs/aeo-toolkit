@@ -58,14 +58,10 @@ With the MCP server: call `analyze_website_aeo` on the homepage and a second sub
 is one, and read the three rule results. The `detail` string on the consistency rule says
 whether the disagreement is in `@id` or `url`.
 
-Without it, fetch each page and list the Organization nodes:
+Without it, fetch each page's served HTML, pull out every `application/ld+json` script block, and list
+the Organization nodes.
 
-```bash
-curl -s https://example.com/ -o page.html
-grep -o '<script type="application/ld+json">.*' page.html
-```
-
-Run it against the homepage of every host that belongs to the company, then compare `@id`,
+Do this for the homepage of every host that belongs to the company, then compare `@id`,
 `url` and `name` by eye.
 
 ## Decide
@@ -180,7 +176,7 @@ or `references/static-html.md` for the one that matches the project.
 
 ## Verify
 
-1. Re-run `analyze_website_aeo` (or the validator command above) on the homepage and on every
+1. Re-run `analyze_website_aeo` (or repeat the manual check above) on the homepage and on every
    other host.
 2. `aeo.organization-schema` and `eeat.auth.organization-schema` should be `pass`.
 3. `aeo.entity-identity-consistent` should be `pass`. If it still fails, read the detail: it

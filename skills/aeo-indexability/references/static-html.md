@@ -28,14 +28,15 @@ for non-HTML files.
 ```nginx
 # nginx
 location = /old-page { return 301 https://example.com/new-page; }
-server { listen 80; server_name example.com www.example.com; return 301 https://example.com$request_uri; }
 ```
 ```apache
-# .htaccess
+# Apache per-directory config
 Redirect 301 /old-page https://example.com/new-page
 ```
 
-**IndexNow:** put a key file at the root (`https://example.com/<key>.txt` containing the key),
-then `curl "https://api.indexnow.org/indexnow?url=https://example.com/new-page&key=<key>"`
-after each deploy for changed URLs. Check the current format on indexnow.org before scripting a
+For http to https, add a port 80 server block that returns a 301 to the same path on the https host.
+
+**IndexNow:** put a key file at the root (`https://example.com/<key>.txt` containing the key), then
+after each deploy send a GET request per changed URL to `https://api.indexnow.org/indexnow` with two
+query parameters: `url` (the changed page) and `key`. Check the current format on indexnow.org before scripting a
 batch POST.

@@ -9,7 +9,7 @@ import type { APIRoute } from 'astro'
 
 export const GET: APIRoute = ({ site }) => {
   const sitemap = new URL('sitemap-index.xml', site)
-  const body = `User-agent: *
+  const rules = `User-agent: *
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -29,13 +29,13 @@ Disallow: /
 User-agent: Applebot-Extended
 Disallow: /
 
-Sitemap: ${sitemap.href}
 `
+  const body = rules + 'Sitemap: ' + sitemap.href + '\n'
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
 }
 ```
 
-- `site` must be set in `astro.config.mjs`, otherwise `site` is undefined here and the
+- `site` must be set in the Astro config, otherwise `site` is undefined here and the
   `@astrojs/sitemap` integration refuses to build. The integration writes `sitemap-index.xml`
   and `sitemap-0.xml`.
 - Do not keep both `public/robots.txt` and `src/pages/robots.txt.ts`.

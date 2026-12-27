@@ -9,4 +9,4 @@
    Anthropic's page says to do this for every subdomain you want covered.
 4. If the host or CDN has an "AI bots" toggle (Cloudflare has one), check it matches the robots.txt you just wrote.
 
-Verify: `curl -sI https://example.com/robots.txt` shows `200` and `content-type: text/plain`.
+Verify: the response headers for `https://example.com/robots.txt` show `200` and `content-type: text/plain`.
