@@ -61,15 +61,8 @@ whether the disagreement is in `@id` or `url`.
 Without it, fetch each page and list the Organization nodes:
 
 ```bash
-curl -s https://example.com/ | grep -o '<script type="application/ld+json">.*' | head
-# or run the toolkit's validator over saved HTML:
 curl -s https://example.com/ -o page.html
-npm i @advance-labs/schema-validator   # in a scratch directory
-node --input-type=module -e "
-import { analyzeStructuredData } from '@advance-labs/schema-validator';
-import { readFileSync } from 'node:fs';
-const r = analyzeStructuredData(readFileSync('page.html', 'utf8'), 'https://example.com/');
-console.log(JSON.stringify(r.items, null, 2));"
+grep -o '<script type="application/ld+json">.*' page.html
 ```
 
 Run it against the homepage of every host that belongs to the company, then compare `@id`,

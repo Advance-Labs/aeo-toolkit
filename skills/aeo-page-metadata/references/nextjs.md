@@ -73,4 +73,4 @@ Use `next/image` with an explicit `alt` prop; omit nothing. Decorative image: `a
 
 ## Verify
 
-View source of a built page (`curl` the production or `next start` output), not the dev overlay.
+View source of a built page (the production or `next start` output), not the dev overlay.

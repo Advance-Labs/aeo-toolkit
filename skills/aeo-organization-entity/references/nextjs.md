@@ -61,6 +61,6 @@ export default function Home() {
 - Do not build `url` or `@id` from `window.location` or the request host; preview deployments
   then publish `*.vercel.app` identities. Use an env var for the canonical origin.
 - Multiple apps or subdomains in one monorepo: import the same `entity.ts` from a shared package.
-- Confirm the script is in the server HTML (`curl -s URL | grep ld+json`); a client-only
+- Confirm the script is in the server HTML (view source and search for `ld+json`); a client-only
   component that injects it after hydration is visible to Google but not to crawlers that do not
   run JavaScript.
