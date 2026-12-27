@@ -16,15 +16,16 @@ Find credible sites worth approaching. Draft honest outreach. Confirm the links 
 
 ## Tools and skills
 
-Seven backlink tools on the **aeo-research** server, no sign-in:
+Six backlink tools on the **aeo-research** server, no sign-in and no key:
 
 - `find_competitor_link_sources` approximates pages that link to a competitor, from free web-search signals. It is not a full backlink index.
 - `find_mentions` splits mentions of a brand into linked and unlinked.
 - `find_prospects` finds guest-post, resource-page and roundup targets for a topic.
 - `check_page_history` returns a Wayback Machine timeline, so you can see whether a site is established.
 - `extract_contact_info` reads emails and social handles from one page.
-- `generate_outreach_email` drafts a short email with your own model provider key.
 - `verify_page_links` checks whether a page links to your domain, with anchor text and `rel` values.
+
+One more is on the signed-in **aeo-toolkit** server: `generate_outreach_email` drafts a short email with the AI provider key saved in your account.
 
 **Limits.** `find_mentions` and `find_competitor_link_sources` get their results from web search. The results are approximate and are not a full backlink index. They will miss links that search does not surface, so treat what they return as leads and check each page yourself.
 
@@ -36,7 +37,7 @@ The method is in the [`aeo-citation-earning` skill](../../skills/aeo-citation-ea
 
 ## Steps
 
-1. Run `compare_competitor_visibility` (see [Perplexity citations vs competitors](perplexity-citations-vs-competitors.md)) to find rivals that are cited where you are not.
+1. Compare citation rates (see [AI citations vs competitors](perplexity-citations-vs-competitors.md)) to find rivals that are cited where you are not.
 2. Call `find_competitor_link_sources` on those rivals. Read the pages. Treat them as leads.
 3. Call `find_mentions` with your brand and domain. Unlinked mentions are the easiest request.
 4. Call `find_prospects` with your topic. Use `check_page_history` to drop link farms and brand-new sites.
@@ -49,13 +50,13 @@ The method is in the [`aeo-citation-earning` skill](../../skills/aeo-citation-ea
 
 A ranked list of targets with the evidence for each, a draft email per target, and a verified yes or no for each link.
 
-These tools sit on the research server, which needs no sign-in.
+Everything except the draft works on the research server, which needs no sign-in.
 
-![The two MCP servers. The backlink tools are among the 12 on aeo-research, which needs no sign-in.](../assets/diagram-mcp-servers.svg)
+![The two MCP servers. Six backlink tools are among the 7 on aeo-research, which needs no sign-in.](../assets/diagram-mcp-servers.svg)
 
 ## Limits
 
 - No tool can promise a citation. Report before and after citation rates with the number of runs, as in the Perplexity use case.
 - Contact harvesting must follow anti-spam law, for example CASL in Canada. Use a contact only for a reason tied to their content, identify yourself and honour opt-outs.
 - If money or product changes hands, the link must carry `rel="sponsored"`.
-- On the aeo-research server, `generate_outreach_email` needs your own model key on each call. On the aeo-toolkit server it can use a key saved in your workspace settings.
+- `generate_outreach_email` is only on the aeo-toolkit server. It uses the AI provider key saved in your account.

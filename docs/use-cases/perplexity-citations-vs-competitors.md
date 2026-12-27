@@ -1,14 +1,14 @@
 ---
-title: Perplexity citations vs competitors
+title: AI citations vs competitors
 description: >-
-  How an in-house SEO checks whether Perplexity cites their brand for buyer questions, compared with named competitors, using the aeo-research tools.
+  How an in-house SEO checks whether AI answers cite their brand for buyer questions, compared with named competitors, using the aeo-toolkit tools.
 sidebar:
   order: 2
 ---
 
 ## Who it is for
 
-An in-house SEO or marketer who wants to know whether Perplexity cites their site for the questions buyers ask, and how that compares with competitors.
+An in-house SEO or marketer who wants to know whether AI answers cite their site for the questions buyers ask, and how that compares with competitors.
 
 ## The job
 
@@ -16,14 +16,13 @@ Build a fixed set of buyer prompts. Take a baseline. Compare citation share with
 
 ## Tools and skills
 
-All on the **aeo-research** server, no sign-in:
+All on the **aeo-toolkit** server, signed in with your AEO Toolkit account:
 
-- `discover_ranking_prompts` suggests prompts for a topic. It can live-test a few (`testCount`, 0 to 10).
-- `get_visibility_report` runs an AEO crawl plus per-prompt citation checks and returns an overall citation rate.
-- `check_ai_visibility` checks one prompt against one URL.
-- `compare_competitor_visibility` runs one prompt and ranks two or more URLs by whether and where each is cited.
+- `discover_ranking_prompts` suggests prompts for a domain and topic. It runs no checks.
+- `get_visibility_report` checks 1 to 5 prompts across the AI engines for a site.
+- `check_ai_visibility` checks one prompt for one site.
 
-Every one of these queries **Perplexity Sonar only**, with your own Perplexity API key passed on each call. The key is used for that request and is not stored or logged. A result means "cited by Perplexity". It does not speak for any other assistant.
+These run on the engines your workspace uses, count against your monthly checks and are saved to your dashboard. You paste no key. They were also on the aeo-research server until 2026-12-27, with your own Perplexity key; that server now takes no keys.
 
 The method is in the [`aeo-visibility-tracking` skill](../../skills/aeo-visibility-tracking/SKILL.md).
 
@@ -31,16 +30,16 @@ The method is in the [`aeo-visibility-tracking` skill](../../skills/aeo-visibili
 
 1. Write 15 to 30 prompts from real customer questions. Add candidates from `discover_ranking_prompts`, then review them. Mix problem, comparison, category and a few branded prompts.
 2. Freeze the list and date it. Changing prompts between runs breaks the comparison.
-3. Run `get_visibility_report` with your URL, the prompts and your Perplexity key. Record, per prompt, whether you were cited and at what rank.
+3. Run `get_visibility_report` with your domain and the prompts, up to 5 at a time. Record, per prompt and engine, whether you were cited and at what rank.
 4. Run the same set once or twice more the same week. The gap between runs is your noise floor.
-5. For the prompts that matter, call `compare_competitor_visibility` with your URL and your competitors' URLs. Compare how many prompts each domain is cited for across the set, not a single answer.
+5. For the prompts that matter, run the same report for each competitor's domain. Compare how many prompts each domain is cited for across the set, not a single answer.
 6. Fix the site, then re-run the frozen set every week or two. Log each fix with its date.
 
 ## What you get
 
 - A citation count with its denominator, for example "cited in 9 of 24 prompts".
-- The rank of each citation, and which other domains were cited.
-- A competitor table for the prompts you chose.
+- The rank of each citation.
+- A competitor comparison for the prompts you chose.
 
 The dashboard keeps the same question over time. In this sample workspace, a ranking shows how many of 24 answers named each domain, and a panel lists runs that came from an MCP client.
 
@@ -49,6 +48,6 @@ The dashboard keeps the same question over time. In this sample workspace, a ran
 ## Limits
 
 - One call is one sample. Answers vary, so judge a change only against your own noise floor.
-- "Cited" means a URL on your host appears in Perplexity's citation list. It does not mean the answer recommends you.
+- "Cited" means a URL on your host appears in the answer's citation list. It does not mean the answer recommends you.
 - Report branded and unbranded prompts separately. Branded prompts inflate a blended rate.
-- Do not describe these results as ChatGPT, Claude or Gemini visibility. The aeo-toolkit server and the hosted dashboard use a different set of engines, covered in [Buyer questions](../guides/buyer-questions.md#which-ai-engines-does-it-measure).
+- Name the engine with each result. What each one measures is in [Buyer questions](../guides/buyer-questions.md#which-ai-engines-does-it-measure).
