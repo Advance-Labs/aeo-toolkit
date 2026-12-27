@@ -1,7 +1,7 @@
 {
   "name": "aeo-toolkit",
   "displayName": "AEO Toolkit",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Answer Engine Optimization for coding agents: 25 skills that fix every AEO Toolkit audit rule in your stack, plus the hosted AEO Toolkit MCP server (sign in with your AEO Toolkit account).",
   "author": {
     "name": "Advance Labs",
@@ -10,7 +10,6 @@
   "homepage": "https://advancelabs.dev/docs/aeo-toolkit/skills",
   "repository": "https://github.com/Advance-Labs/aeo-toolkit",
   "license": "Apache-2.0",
-  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://aeo.advancelabs.dev/privacy",
   "keywords": [
     "aeo",
